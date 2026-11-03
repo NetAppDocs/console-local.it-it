@@ -44,7 +44,7 @@ NOTE: L'agente della Console riserva l'intervallo di UID e GID da 19000 a 19200.
 
 NetApp Console local deployment utilizza uno spazio di indirizzi fisso per la comunicazione tra i servizi. Gli intervalli IP 10.42.0.0/16 e 10.43.0.0/16 sono utilizzati per la rete interna. Prima di distribuire Console local deployment, assicurati che questi intervalli IP non siano assegnati ad altre istanze di macchine virtuali, ambiti DHCP, record DNS o pool VIP del bilanciatore di carico sulle VLAN rese disponibili per Console local deployment.
 
-Vedi l'articolo della Knowledge Base "Agent IP conflict with existing network" per le istruzioni su come cambiare l'indirizzo IP delle interfacce dell'agente.
+link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Scopri come modificare l'indirizzo IP delle interfacce della VM."^]
 
 Hypervisor:: È necessario un hypervisor bare metal o hosted certificato per eseguire un sistema operativo supportato.
 
