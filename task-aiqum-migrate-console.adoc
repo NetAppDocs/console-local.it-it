@@ -40,6 +40,8 @@ Raccogli i seguenti dettagli per poter connettere la distribuzione locale di Con
 
 Assicurati che la distribuzione locale di Console possa raggiungere l'istanza di Unified Manager e i cluster.
 
+Assicurati che il numero di sistemi in Unified Manager sia inferiore al limite per la dimensione di distribuzione locale della tua Console link:task-console-local-increase-vm-size.html["Scopri le dimensioni di implementazione"].
+
 La distribuzione locale tramite console supporta la migrazione da Unified Manager 9.13 o versioni successive e la migrazione di cluster che eseguono ONTAP 9.12 o versioni successive.
 
 
@@ -72,7 +74,7 @@ La distribuzione locale della console si connette a Unified Manager e individua 
 +
 Se il rilevamento non riesce e esci dalla procedura guidata, seleziona *Rediscover* per l'esecuzione nella tabella *Migration* per rilevare di nuovo le risorse.
 
-. Nella pagina *Rivedi e convalida le risorse*, esamina ogni sezione e aggiorna le selezioni secondo necessità. Per impostazione predefinita, Console local deployment seleziona tutte le risorse idonee.
+. Nella pagina *Rivedi e convalida le risorse*, esamina ogni sezione e aggiorna le selezioni secondo necessità. Per impostazione predefinita, la distribuzione locale di Console seleziona tutte le risorse idonee. Se il numero di sistemi in Unified Manager raggiunge il limite per le dimensioni della distribuzione locale di Console, la procedura guidata visualizza un errore.
 +
 .. In *Clusters*, immetti la password amministratore di ONTAP per ogni cluster che desideri migrare. Il nome utente predefinito è `admin`. Se il nome utente è vuoto, immettilo. Deseleziona la check box per qualsiasi cluster che non desideri migrare.
 +
