@@ -152,6 +152,9 @@ Il tipo di grafico influisce su quanto velocemente puoi interpretare tendenze, c
 
 I modelli di prestazioni si concentrano su latenza, throughput e segnali di utilizzo che indicano la pressione del carico di lavoro.
 
+
+NOTE: Se hai effettuato la migrazione da Active IQ Unified Manager, alcuni grafici mostrano la cronologia importata. link:reference-aiqum-metrics-mapping.html["Scopri quali grafici mostrano i dati storici importati e quali dati storici non vengono trasferiti."]
+
 [cols="25,20,55"]
 |===
 | Modello | Tipo di grafico | Descrizione 

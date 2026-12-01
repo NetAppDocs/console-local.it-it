@@ -1,0 +1,179 @@
+---
+sidebar: sidebar 
+permalink: task-upgrade-console-local.html 
+keywords: NetApp Console local deployment upgrade, ISO upgrade, vCenter, vSphere, VM maintenance console, quiesced snapshot, deployment size, minimum disk size, disk requirements, etcd disk, Hard disk 6, 10 GiB disk 
+summary: 'Aggiorna la distribuzione locale di NetApp Console montando un"ISO sulla VM e utilizzando la console di manutenzione.' 
+---
+= Aggiorna la distribuzione locale di NetApp Console con un'ISO
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Applica una nuova release di distribuzione locale di NetApp Console con un'immagine ISO e conserva uno snapshot della VM nel caso in cui tu debba eseguire un ripristino.
+
+L'immagine ISO di aggiornamento aggiorna contemporaneamente il sistema operativo della macchina virtuale e il software di distribuzione locale di Console.
+
+Non puoi accedere all'interfaccia web di distribuzione locale di Console durante l'aggiornamento. La VM si riavvia automaticamente al termine dell'aggiornamento. Non spegnere la VM.
+
+
+
+[[prepare-to-upgrade-netapp-console-local-deployment]]
+== Preparati ad aggiornare la distribuzione locale di NetApp Console
+
+Esamina le dimensioni minime di implementazione, le limitazioni note e i requisiti di accesso per evitare un'interruzione dell'aggiornamento che puoi prevenire.
+
+[WARNING]
+====
+Un aggiornamento alla versione 5.1.0 o successiva blocca automaticamente le porte in entrata al di fuori dell'elenco consentito, inclusa la porta TCP 9083. Prima di eseguire l'aggiornamento, identifica le integrazioni e i processi di gestione che usano le porte bloccate. L'aggiornamento non ti avvisa delle connessioni che usano porte bloccate. Sposta l'accesso web su HTTPS sulla porta TCP 443 e sposta le altre dipendenze su porte supportate. NetApp non supporta eccezioni all'elenco consentito.
+
+Rivedi link:reference-ports-on-prem.html#blocked-inbound-ports["porte in entrata bloccate per la distribuzione locale di NetApp Console"].
+
+====
+* Dopo l'aggiornamento da MVP GA, pianifica una dimensione di implementazione Media. Un aggiornamento non modifica le vCPU o la memoria della VM.
+* Rivedi link:reference-local-known-limitations.html["limitazioni note per la distribuzione locale di Console"].
+* Verifica che non siano in corso operazioni di NetApp Backup and Recovery.
+* Assicurati di disporre delle autorizzazioni vCenter necessarie per caricare un'immagine ISO, creare uno snapshot di una macchina virtuale, modificare le impostazioni della macchina virtuale e accedere alla console web della macchina virtuale.
+* Recupera la `maint` password dell'utente.
++
+
+NOTE: Hai impostato la password di manutenzione quando hai distribuito l'OVA. link:task-install-console-local-ova.html["Scopri la distribuzione locale di NetApp Console in VMware vCenter"].
+
+* Se prevedi di migrare da Active IQ Unified Manager (Unified Manager) dopo aver eseguito l'upgrade alla release 5.1.0, pianifica di aggiungere il ruolo Console operations admin a un utente che ha già il ruolo Organization admin. link:#assign-console-operations-admin-before-migration["Scopri cosa fare dopo aver eseguito l'aggiornamento"].
+
+
+
+
+[[download-the-netapp-console-local-deployment-upgrade-iso]]
+== Scarica l'ISO di aggiornamento per la distribuzione locale di NetApp Console
+
+Scarica l'ISO di aggiornamento in modo che la console di manutenzione possa verificarla e applicare la nuova versione.
+
+.Passaggi
+. Scarica l'ISO di distribuzione locale di Console da  https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["Sito di supporto NetApp"^].
+
+
+
+
+[[check-the-vm-size-and-add-the-disks-before-you-upgrade]]
+== Verifica le dimensioni della macchina virtuale e aggiungi i dischi prima di aggiornare
+
+Conferma le dimensioni della macchina virtuale, aumenta lo spazio su disco del provisioner e aggiungi il nuovo disco in modo che l'aggiornamento non si interrompa.
+
+.Passaggi
+. Nel vSphere Client, seleziona la VM di distribuzione locale di Console.
+. Verifica che la VM disponga di almeno 16 vCPU riservate e 64 GB di memoria riservata, ovvero la dimensione di distribuzione Medium. In caso contrario, link:task-console-local-increase-vm-size.html["aumenta le dimensioni della VM"].
+. Elimina tutti gli snapshot sulla VM. VMware non consente di espandere un disco se esiste uno snapshot.
+. Fai clic con il pulsante destro del mouse sulla macchina virtuale e seleziona *Modifica impostazioni*.
+. Imposta *Disco rigido 4* su `645` GB, quindi seleziona *OK*. Non modificare gli altri dischi.
++
+L'aggiornamento si interrompe se il disco del provisioner è inferiore a 645 GB. Non puoi aumentare la dimensione del disco dal menu di aggiornamento.
+
+. Nel vSphere Client, seleziona *Launch Web Console*, quindi accedi con il `maint`nome utente e la password di manutenzione.
+. Premi `1` per aprire il menu *System Configuration*, quindi premi `2` per selezionare *Increase disk size*.
+. Verifica che il volume del provisioner sia di circa 645 GB. Puoi visualizzare la dimensione in *Modifica impostazioni*, nell'elenco dei dischi rigidi.
+. In *Modifica impostazioni*, aggiungi un nuovo disco rigido da 10 GiB sullo stesso controller dei dischi esistenti, quindi seleziona *OK*.
++
+Non formattare il disco e non eseguire una nuova scansione dalla macchina virtuale guest. Aggiungi un solo disco da 10 GiB. L'appliance non può rilevare il disco finché non parte l'aggiornamento.
+
+
+
+
+
+[[create-a-snapshot-of-the-netapp-console-local-deployment-vm]]
+== Crea uno snapshot della VM di distribuzione locale di NetApp Console
+
+Crea uno snapshot della VM in stato di quiescenza in modo da avere un punto di ripristino noto nel caso in cui l'aggiornamento non vada a buon fine.
+
+L'aggiornamento sposta il database etcd su un nuovo disco e la console di manutenzione non può riportarlo indietro. Crea uno Snapshot prima di avviare l'aggiornamento.
+
+.Passaggi
+. Nel vSphere Client, seleziona la VM di distribuzione locale di Console.
+. Apri l'azione snapshot e seleziona *Take Snapshot*.
+. Inserisci un nome e una descrizione che identifichino lo snapshot come punto di ripristino pre-aggiornamento.
+. Abilita la quiescenza del file system guest se VMware Tools e il tuo ambiente lo supportano.
+. Crea lo snapshot e verifica che appaia nell'elenco degli snapshot della VM.
+
+
+
+
+[[upgrade-netapp-console-local-deployment-from-the-vm-maintenance-console]]
+== Aggiorna la distribuzione locale di NetApp Console dalla console di manutenzione della VM
+
+Applica l'ISO verificata dalla console di manutenzione della VM in modo che la distribuzione locale di Console torni online con la nuova release.
+
+.Passaggi
+. Carica l'immagine ISO di aggiornamento in un archivio di contenuti di vCenter o in un datastore a cui la VM di distribuzione locale di Console può accedere.
+. Verifica che la console web della VM visualizzi *Welcome to NetApp Console Local* nello stato dell'applicazione.
+. Nel vSphere Client, seleziona la VM di distribuzione locale di Console.
+. Monta l'ISO:
++
+.. Fai clic con il pulsante destro del mouse sulla macchina virtuale e seleziona *Modifica impostazioni*.
+.. Seleziona l'unità CD/DVD e scegli l'opzione ISO dell'archivio di contenuti o del datastore appropriata.
+.. Individua e seleziona l'immagine ISO di aggiornamento.
+.. Abilita *Connesso* e seleziona *OK*.
+
+
+. Seleziona *Avvia console Web*.
+. Accedi con il `maint` nome utente e la password di manutenzione.
+. Premi  `1` per aprire il menu *Configurazione di sistema*.
+. Premi Invio `3` per selezionare *Upgrade*.
+. Verifica di aver montato l'ISO corretta e di aver eseguito il backup della VM, quindi inserisci `y` a ogni prompt per avviare l'aggiornamento.
++
+La console di manutenzione verifica l'immagine ISO prima di applicare l'aggiornamento. Se la verifica non riesce, assicurati che l'unità CD/DVD virtuale contenga un'immagine ISO di aggiornamento valida.
+
++
+L'aggiornamento cerca innanzitutto il nuovo disco da 10 GiB e vi sposta il database etcd. Lascia in esecuzione l'aggiornamento.
+
+. Attendi che la console di manutenzione segnali l'avvenuto aggiornamento, quindi attendi che la macchina virtuale si riavvii automaticamente. Non spegnere la macchina virtuale.
+. Verifica l'aggiornamento:
++
+.. Nel vSphere Client, conferma che lo stato di alimentazione della VM sia *On*.
+.. Verifica di poter accedere all'interfaccia web di distribuzione locale della Console.
+.. Verifica che le tue integrazioni e i processi di gestione funzionino tramite porte approvate.
+
+
+. Smonta l'immagine ISO di aggiornamento:
++
+.. Fai clic con il pulsante destro del mouse sulla macchina virtuale e seleziona *Modifica impostazioni*.
+.. Seleziona l'unità CD/DVD e scollega l'immagine ISO oppure seleziona *Client Device*.
+.. Seleziona *OK*.
+
+
+
+
+.Risultato
+La distribuzione locale di NetApp Console esegue l'upgrade alla nuova release. Conserva lo Snapshot pre-upgrade finché non confermi che la distribuzione locale di Console funzioni correttamente. Quindi rimuovi lo Snapshot in base ai criteri di conservazione della tua organizzazione.
+
+
+
+[[fix-an-upgrade-that-stops]]
+== Correggi un upgrade che si blocca
+
+Risolvi il problema del disco che ha interrotto l'aggiornamento, quindi esegui nuovamente l'aggiornamento con la stessa ISO.
+
+* Se la console di manutenzione segnala il codice di uscita 4 e mostra "Upgrade Failed: control plane disk is missing.", il nuovo disco da 10 GiB non è presente. Aggiungi *Hard disk 6* (10 GiB) nel vSphere Client e non rieseguirne la scansione. Esegui di nuovo *Upgrade* con la stessa ISO.
+* Se la console di manutenzione segnala il codice di uscita 3 e mostra "Upgrade Failed: provisioner disk is smaller than 645 GB.", *Hard disk 4* è inferiore a 645 GB. Espandi *Hard disk 4*, esegui *Increase disk size* e poi esegui di nuovo *Upgrade* con la stessa ISO.
+
+
+
+
+[[assign-the-console-operations-admin-role-before-you-migrate-from-unified-manager]]
+[[assign-console-operations-admin-before-migration]]
+== Assegna il ruolo di amministratore delle operazioni di Console prima di eseguire la migrazione da Unified Manager
+
+Prima di iniziare, assegna all'utente che esegue la migrazione il ruolo Console operations admin, in modo che la migrazione non sia bloccata da autorizzazioni mancanti.
+
+Dopo l'aggiornamento alla versione 5.1.0, puoi eseguire la migrazione da Unified Manager alla distribuzione locale di Console. Aggiungi il ruolo di amministratore delle operazioni di Console prima di eseguire la migrazione. La sequenza è questa: aggiorna, aggiungi il ruolo e quindi esegui la migrazione.
+
+Le nuove installazioni della release 5.1.0 non richiedono questo passaggio, perché il primo utente che accede riceve automaticamente i ruoli Organization admin e Console operations admin. link:task-aiqum-migrate-console.html#before-you-begin["Scopri i ruoli che devi migrare"].
+
+.Passaggi
+. Completa l'aggiornamento descritto in questo argomento e verifica di poter accedere all'interfaccia web di distribuzione locale di Console.
+. Aggiungi il ruolo Console operations admin a un utente che ha già il ruolo Organization admin, in modo che possa eseguire la migrazione e poi concedere l'accesso e creare ulteriori fleet. Usa il ruolo Super admin solo se la tua organizzazione lo usa già. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Scopri come aggiungere un ruolo di accesso a un membro esistente"].
+. Accedi con quell'utente e avvia la migrazione. link:task-aiqum-migrate-console.html["Scopri come migrare da Unified Manager alla distribuzione locale di Console"].
+

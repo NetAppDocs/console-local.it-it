@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-upgrades.html 
+keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local 
+summary: 'Monitora la conformità della versione di ONTAP, l"esposizione alle vulnerabilità e la preparazione e l"avanzamento dell"aggiornamento in tutta la tua flotta nella distribuzione locale di NetApp Console.' 
+---
+= Scopri gli aggiornamenti di ONTAP nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console local deployment ti offre una vista unificata della conformità della versione di ONTAP, dell'esposizione alle vulnerabilità e della preparazione all'upgrade nell'intera flotta, così puoi pianificare e monitorare gli aggiornamenti di ONTAP senza dover confrontare manualmente gli avvisi di sicurezza con un foglio di calcolo dei sistemi.
+
+
+NOTE: Questa documentazione relativa agli aggiornamenti di ONTAP nella distribuzione locale di NetApp Console viene fornita come anteprima tecnologica. Con questa offerta di anteprima, NetApp si riserva il diritto di modificare i dettagli, i contenuti e le tempistiche dell'offerta prima della disponibilità generale.
+
+Senza una visione d'insieme dell'intera flotta, identificare quali sistemi sono esposti a una determinata vulnerabilità significa verificare gli avvisi di sicurezza rispetto alla versione corrente di ciascun sistema, uno alla volta, e non esiste una visione consolidata di quali sistemi sono pronti per l'aggiornamento o di cosa potrebbe impedirne il completamento.
+
+Usa gli aggiornamenti di ONTAP nella distribuzione locale di Console per:
+
+* Visualizza la distribuzione delle versioni di ONTAP e la disponibilità all'aggiornamento in tutti i sistemi della tua flotta.
+* Identifica quali sistemi sono esposti a vulnerabilità note (CVE) e quanti sistemi o flotte sono interessati.
+* Prima di eseguire l'aggiornamento, verifica la preparazione all'aggiornamento di ciascun sistema e risolvi eventuali blocchi.
+* Monitora lo stato degli aggiornamenti in corso e consulta la cronologia degli aggiornamenti.
+
+
+
+NOTE: Gli aggiornamenti per i sistemi StorageGRID e E-Series non sono supportati. Questa pagina riguarda esclusivamente gli aggiornamenti di ONTAP.
+
+
+
+[[upgrades-dashboard]]
+== Dashboard degli aggiornamenti
+
+La dashboard Aggiornamenti ti offre una panoramica giornaliera dello stato di aggiornamento della flotta. Dal selettore di ambito, puoi visualizzare l'intera organizzazione o filtrare per una flotta specifica.
+
+Il pannello di controllo mostra:
+
+* *Prontezza*: Quanti sistemi sono pronti per l'aggiornamento e quanti sono bloccati.
+* *Vulnerabilità*: Quante CVE aperte interessano la tua flotta e quanti sistemi presentano vulnerabilità critiche.
+* *Aggiornamenti in corso*: Indica quanti aggiornamenti sono attualmente in corso e quanti sono in pausa.
+* Un riepilogo per flotta che mostra il rapporto di elementi pronti per l'aggiornamento, il numero di vulnerabilità critiche e il numero di aggiornamenti in corso per ciascuna flotta.
+* Un riepilogo delle vulnerabilità a livello di flotta, comprensivo del numero di CVE aperti, delle flotte e dei sistemi interessati e di una classificazione per gravità (Critica, Alta, Media, Bassa).
+* Distribuzione della versione di ONTAP e dell'hardware in tutta la flotta.
+
+
+
+
+[[ontap-upgrades-page]]
+== Pagina degli aggiornamenti di ONTAP
+
+La pagina degli aggiornamenti di ONTAP è il punto in cui puoi verificare la disponibilità all'aggiornamento, monitorare gli aggiornamenti in corso e consultare la cronologia degli aggiornamenti. Include tre schede:
+
+* *Prontezza*: elenca ogni sistema con la versione corrente e di destinazione di ONTAP, le vulnerabilità note e la prontezza per l'aggiornamento (Pronto o Bloccato). Un sistema è bloccato finché non risolvi eventuali problemi di prontezza.
+* *Upgrade in progress* (Aggiornamento in corso): elenca i sistemi attualmente in fase di aggiornamento, inclusa la fase corrente (come il download dell'immagine di aggiornamento o l'installazione di ONTAP), gli eventuali problemi riscontrati e il tempo trascorso.
+* *Cronologia degli aggiornamenti*: elenca gli aggiornamenti completati e non riusciti, inclusi l'esito e gli eventuali problemi riscontrati.
+
+
+.Informazioni correlate
+* link:task-ontap-upgrades-monitor.html["Monitora la preparazione e lo stato dell'aggiornamento di ONTAP"]
+* link:reference-ontap-upgrade-status.html["Scopri i valori dello stato di aggiornamento di ONTAP"]
+

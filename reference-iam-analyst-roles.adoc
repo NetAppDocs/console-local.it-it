@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-analyst-roles.html 
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local 
-summary: Puoi assegnare il ruolo di analista del supporto operativo agli utenti per consentire loro di accedere ad avvisi e monitoraggio. Gli utenti con questo ruolo possono anche aprire casi di supporto. 
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles 
+summary: 'Il ruolo di analista del supporto operativo ti consente di accedere al monitoraggio di avvisi, notifiche e attività di audit nell"implementazione locale di NetApp Console.' 
 ---
-= Ruolo di analista del supporto operativo per l'accesso nella distribuzione locale di NetApp Console
+= Ruolo di analista del supporto operativo per la distribuzione locale di NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,12 +14,17 @@ summary: Puoi assegnare il ruolo di analista del supporto operativo agli utenti 
 
 
 [role="lead"]
-Nella distribuzione locale di NetApp Console, puoi assegnare agli utenti il ruolo di Operational support analyst per consentire loro l'accesso agli avvisi e al monitoraggio.
+Il ruolo di analista del supporto operativo nella distribuzione locale di NetApp Console offre ai membri l'accesso necessario per monitorare avvisi, notifiche e attività di audit.
+
+link:concept-iam-choose-roles.html#application-role-examples["Scopri come scegliere i ruoli per la gestione e il monitoraggio dello storage"].
 
 
 
-[[operational-support-analyst]]
-== Analista del supporto operativo
+[[operations-support-analyst-permissions]]
+[[operations-support-analyst]]
+== Autorizzazioni dell'analista del supporto alle operazioni
+
+Esamina le autorizzazioni dell'analista del supporto operativo per confermare quali azioni possono eseguire i membri che monitorano avvisi, notifiche e attività di audit.
 
 [cols="1,2"]
 |===
@@ -32,5 +37,5 @@ Nella distribuzione locale di NetApp Console, puoi assegnare agli utenti il ruol
 | Visualizza la pagina Audit e le notifiche | Sì 
 
 
-| Visualizza, scarica e configura gli avvisi | Sì 
+| Visualizza e scarica gli avvisi e configura le regole di notifica degli avvisi | Sì 
 |===

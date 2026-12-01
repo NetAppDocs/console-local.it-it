@@ -16,6 +16,8 @@ summary: 'Dopo esserti registrato alla distribuzione locale di NetApp Console, p
 [role="lead"]
 Puoi accedere alla distribuzione locale della NetApp Console dopo che l'amministratore della tua organizzazione ti ha invitato al tuo account utente dell'organizzazione della distribuzione locale della Console. Per accedere, usa l'indirizzo email associato al tuo login.
 
+Se sei il primo utente ad accedere a una nuova distribuzione, riceverai automaticamente i ruoli *Amministratore dell'organizzazione* e *Amministratore delle operazioni della console* e nessun altro link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["Scopri cosa può fare il primo utente"].
+
 Se accedi ma non vedi alcuna risorsa, contatta l'amministratore dell'organizzazione. link:task-user-settings.html#contact-admin["Contatta l'amministratore della tua organizzazione"].
 
 .Passaggi

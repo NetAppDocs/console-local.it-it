@@ -2,19 +2,20 @@
 :allow-uri-read: 
 
 
+.Passaggi
 . Seleziona *Amministrazione > Credenziali*.
-. Seleziona *Aggiungi credenziali* e segui i passaggi della procedura guidata.
+. Seleziona *Credenziali cloud*.
+. Seleziona *Aggiungi credenziali*.
+. Seleziona *Microsoft Azure* e la distribuzione locale di Console come posizione delle credenziali.
+. Inserisci il nome della credenziale e le seguenti informazioni del service principal:
 +
-.. *Posizione delle credenziali*: Seleziona *Microsoft Azure > Agent*.
-.. *Definisci le credenziali*: Inserisci le informazioni relative all'entità servizio Microsoft Entra che concede le autorizzazioni richieste:
-+
-*** ID applicazione (client)
-*** ID directory (tenant)
-*** Client Secret
+** ID applicazione (client)
+** ID directory (tenant)
+** Segreto client
 
 
-.. *Abbonamento al Marketplace*: associa un abbonamento al Marketplace a queste credenziali abbonandoti ora o selezionando un abbonamento esistente.
-.. *Rivedi*: Conferma i dettagli relativi alle nuove credenziali e seleziona *Aggiungi*.
+. Rivedi le informazioni e seleziona *Aggiungi*.
 
 
-
+.Risultato
+La distribuzione locale di Console memorizza le credenziali. Non visualizza il client secret dopo aver aggiunto le credenziali.

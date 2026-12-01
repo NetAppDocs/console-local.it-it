@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-console-operations-roles.html 
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles 
+summary: 'I ruoli operativi della console separano la configurazione dall"accesso in sola lettura alle impostazioni di posta elettronica, proxy, notifiche e migrazione nella distribuzione locale di NetApp Console.' 
+---
+= Ruoli operativi della console per la distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+I ruoli operativi della console controllano chi può configurare e chi può solo visualizzare le impostazioni di email, proxy, recapito delle notifiche e migrazione nella distribuzione locale di NetApp Console.
+
+Il primo utente che accede alla distribuzione locale di Console riceve automaticamente i ruoli di amministratore dell'organizzazione e amministratore delle operazioni di Console, in modo da poter configurare tutto nella pagina Console > Configurazioni di sistema, inclusa la migrazione da Active IQ Unified Manager. Per concedere queste autorizzazioni a un altro utente, aggiungi a tale utente il ruolo di amministratore delle operazioni di Console. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Scopri come aggiungere un ruolo di accesso a un membro esistente"].
+
+link:concept-iam-choose-roles.html#platform-role-examples["Scopri come scegliere i ruoli per amministrare la distribuzione locale di Console"].
+
+
+
+[[console-operations-role-permissions]]
+== Autorizzazioni del ruolo per le operazioni della console
+
+Confronta le autorizzazioni "Console operations admin" e "Console operations viewer" per stabilire chi configura la pagina Console > System configurations e chi può solo visualizzarla.
+
+[cols="2,1,1"]
+|===
+| Permesso | [[console-operations-admin]]Amministrazione delle operazioni della console | [[console-operations-viewer]]Visualizzatore delle operazioni della console 
+
+
+| Visualizza la configurazione di email e proxy | Sì | Sì 
+
+
+| Configura le impostazioni di recapito delle notifiche e del proxy | Sì | No 
+
+
+| Visualizza gli avvisi di configurazione di Console | Sì | No 
+
+
+| Visualizza gli avvisi di migrazione di Console | Sì | Sì 
+
+
+| Visualizza la configurazione della migrazione | Sì | Sì 
+
+
+| Configura le impostazioni di migrazione | Sì | No 
+|===

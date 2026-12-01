@@ -1,0 +1,37 @@
+---
+sidebar: sidebar 
+permalink: task-autosupport-enable.html 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
+summary: Configura AutoSupport nella distribuzione locale di NetApp Console per inviare i log e gli avvisi del sistema storage al supporto NetApp e modificare la pianificazione dei messaggi. 
+---
+= Configura AutoSupport
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Configura AutoSupport nella distribuzione locale di NetApp Console per inviare automaticamente i log e gli avvisi del sistema storage al supporto NetApp per il monitoraggio proattivo e la risoluzione dei problemi.
+
+Puoi anche inviare manualmente messaggi AutoSupport secondo necessità. link:task-get-help.html["Scopri come inviare manualmente i file di registro da condividere con il supporto di NetApp"].
+
+
+NOTE: La distribuzione locale della Console abilita AutoSupport automaticamente. Usa questa attività per rivedere la configurazione o modificare il momento di invio dei messaggi.
+
+.Ruoli richiesti
+Super amministratore o amministratore delle operazioni di Console. link:reference-iam-console-operations-roles.html["Scopri i ruoli operativi di Console"].
+
+.Prima di iniziare
+* Consenti alla VM di distribuzione locale di Console di raggiungere `https://support.netapp.com/put/AsupPut` tramite HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["Scopri l'URL outbound richiesto per AutoSupport"].
+
+
+.Passaggi
+. Seleziona *Administration > Console* per visualizzare la pagina delle configurazioni di sistema.
+. Seleziona *Modifica* nel riquadro *messaggi di AutoSupport* per aprire la pagina di configurazione di AutoSupport.
+. Rivedi le impostazioni di AutoSupport.
+. Per modificare le impostazioni, aggiorna la check box che abilita i messaggi AutoSupport oppure il giorno e l'ora di invio.
+. Seleziona *Salva* per salvare la configurazione di AutoSupport.
+

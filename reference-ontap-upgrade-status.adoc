@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: reference-ontap-upgrade-status.html 
+keywords: ontap upgrade status, upgrade progress, upgrade history, precheck, postcheck, netapp console local 
+summary: 'Riferimento per i valori di stato visualizzati per gli aggiornamenti di ONTAP in corso e nella cronologia degli aggiornamenti nell"implementazione locale di NetApp Console.' 
+---
+= Valori dello stato di aggiornamento di ONTAP nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Esamina i valori di stato mostrati per gli aggiornamenti ONTAP nelle schede "Aggiornamento in corso" e "Cronologia aggiornamenti".
+
+
+
+[[upgrade-in-progress-status-values]]
+== Valori di stato dell'aggiornamento in corso
+
+[cols="25,75"]
+|===
+| Stato | Descrizione 
+
+
+| Download dell'immagine | L'immagine di aggiornamento di ONTAP è in fase di download o di preparazione per il sistema. 
+
+
+| Installazione di ONTAP | L'aggiornamento di ONTAP è in fase di applicazione al sistema. 
+
+
+| Controlli preliminari sospesi | L'aggiornamento è sospeso durante i controlli preliminari. Esamina il problema prima di riprendere. 
+
+
+| Postchecks sospesi | L'aggiornamento è sospeso durante i controlli post-aggiornamento. Esamina il problema prima di riprendere. 
+|===
+
+
+[[upgrade-history-status-values]]
+== Valori dello stato della cronologia degli aggiornamenti
+
+[cols="25,75"]
+|===
+| Stato | Descrizione 
+
+
+| Completato | L'aggiornamento è stato completato con successo. 
+
+
+| Caricamento dell'immagine non riuscito | Impossibile caricare o predisporre l'immagine di aggiornamento nel sistema. 
+
+
+| Verifica preliminare fallita | Un controllo preliminare prima dell'aggiornamento non è riuscito prima che l'aggiornamento potesse procedere. 
+
+
+| Aggiornamento ONTAP non riuscito | L'aggiornamento di ONTAP non è stato completato. 
+
+
+| Controllo post-verifica non riuscito | Un controllo post-aggiornamento non è riuscito dopo il completamento dell'aggiornamento di ONTAP. 
+|===
+.Informazioni correlate
+* link:concept-ontap-upgrades.html["Scopri gli aggiornamenti di ONTAP"]
+* link:task-ontap-upgrades-monitor.html["Monitora la preparazione e lo stato dell'aggiornamento di ONTAP"]
+

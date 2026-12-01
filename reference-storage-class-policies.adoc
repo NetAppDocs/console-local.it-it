@@ -14,7 +14,7 @@ summary: Consulta i criteri di classe di archiviazione definiti dal sistema disp
 
 
 [role="lead"]
-NetApp Console deployment locale include criteri definiti dal sistema per tutti e quattro i tipi di criteri. Usa questo riferimento per identificare quale criterio si adatta meglio ai requisiti del tuo carico di lavoro quando crei o personalizzi una classe di archiviazione.
+La distribuzione locale di NetApp Console include le policy definite dal sistema per tutti e quattro i tipi di policy. Identifica la policy più adatta ai requisiti del tuo carico di lavoro quando crei o personalizzi una classe di storage.
 
 
 
@@ -34,7 +34,8 @@ Valore:: Usa per carichi di lavoro sensibili ai costi, come directory home, cond
 [[capacity-policies]]
 == Politiche di capacità
 
-Crescita automatica della capacità:: Da utilizzare per carichi di lavoro di produzione che devono espandersi automaticamente per evitare errori dovuti all'esaurimento dello spazio.
+Predefinito:: Usalo per carichi di lavoro generici in cui il comportamento predefinito della piattaforma in termini di capacità è accettabile.
+Produzione:: Usalo per i carichi di lavoro di produzione.
 
 
 
@@ -42,9 +43,9 @@ Crescita automatica della capacità:: Da utilizzare per carichi di lavoro di pro
 [[security-policies]]
 == Politiche di sicurezza
 
-Crittografia a riposo:: Usa per carichi di lavoro di produzione in cui la crittografia è richiesta per la conformità.
-Protezione contro i ransomware:: Da utilizzare per carichi di lavoro contenenti dati sensibili o business-critical che richiedono una protezione attiva contro i ransomware.
-Sicurezza standard:: Da utilizzare per carichi di lavoro in cui il comportamento di sicurezza predefinito della piattaforma è accettabile.
+Anti-ransomware:: Da utilizzare per carichi di lavoro contenenti dati sensibili o business-critical che richiedono protezione dal ransomware.
+Predefinito:: Usalo per carichi di lavoro per cui il comportamento di sicurezza predefinito della piattaforma è accettabile.
+Produzione:: Usalo per i carichi di lavoro di produzione.
 
 
 
@@ -52,8 +53,6 @@ Sicurezza standard:: Da utilizzare per carichi di lavoro in cui il comportamento
 [[data-protection-policies]]
 == Politiche di protezione dei dati
 
-predefinito:: Usa per carichi di lavoro standard che richiedono punti di ripristino a breve termine senza l’onere della conservazione a lungo termine.
-orario su 3 mesi:: Da utilizzare per carichi di lavoro regolamentati o critici per l'attività aziendale che richiedono punti di ripristino intraday granulari e tre mesi di conservazione storica.
-Recupero di 30 giorni:: Usa per carichi di lavoro standard che richiedono punti di ripristino a breve termine senza l’onere della conservazione a lungo termine.
-Recupero di 90 giorni:: Da utilizzare per carichi di lavoro regolamentati o critici per l'attività aziendale che richiedono punti di ripristino intraday granulari e tre mesi di conservazione storica.
+Predefinito:: Usa per carichi di lavoro standard che richiedono punti di ripristino a breve termine senza l’onere della conservazione a lungo termine.
+3 mesi - oraria:: Da utilizzare per carichi di lavoro regolamentati o critici per l'attività aziendale che richiedono punti di ripristino intraday granulari e tre mesi di conservazione dei dati storici.
 

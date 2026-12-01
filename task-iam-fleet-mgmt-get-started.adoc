@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-fleet-mgmt-get-started.html 
 keywords: iam, quick start, get started, get started with iam, identity and access management 
-summary: Configura identità e accesso nella distribuzione locale di NetApp Console creando la tua gerarchia di cartelle e flotte, aggiungendo membri, aggiungendo risorse e posizionando tali risorse nelle flotte corrette. 
+summary: Configura identità e accesso nella distribuzione locale di NetApp Console creando cartelle e fleet, aggiungendo risorse e membri con i ruoli necessari. 
 ---
 = Inizia a utilizzare identità e accesso nella distribuzione locale di NetApp Console
 :hardbreaks:
@@ -14,45 +14,58 @@ summary: Configura identità e accesso nella distribuzione locale di NetApp Cons
 
 
 [role="lead"]
-Nella distribuzione locale di NetApp Console, configura la gerarchia di cartelle e flotte, aggiungi membri e autorizzazioni iniziali, e aggiungi e posiziona le risorse nelle flotte corrette in modo che i team giusti possano accedervi e gestirle.
+Crea cartelle e fleet, aggiungi risorse e assegna ai membri i ruoli necessari nella distribuzione locale di NetApp Console.
 
 .Ruoli di accesso richiesti
-Super amministratore, amministratore dell'organizzazione o amministratore di cartella o di flotta. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+Amministratore dell'organizzazione o Super admin. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
 
-Hai bisogno del ruolo di *Organization admin* o *Super admin* per completare la configurazione iniziale. Dopo la configurazione, gestisci risorse, accesso dei membri e accesso alla fleet man mano che la tua organizzazione cambia.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Uno"]Aggiungi o scopri risorse
+
+[[sign-in-for-the-first-time]]
+== Effettua il primo accesso
+
+Il primo utente che accede alla distribuzione locale di NetApp Console riceve automaticamente solo i ruoli *Organization admin* e *Console operations admin*. Con questi ruoli, puoi aggiungere altri membri e configurare tutto nella pagina Console > System configurations, ad esempio l'email server richiesto per aggiungere membri. Puoi anche eseguire la migrazione da Active IQ Unified Manager senza aggiungere un ruolo. link:task-aiqum-migrate-console.html["Scopri come migrare da Active IQ Unified Manager"].
+
+Dopo aver aggiunto altri amministratori, decidi se il primo utente mantiene questi ruoli o se li trasferisci a uno o più altri utenti link:concept-iam-choose-roles.html#plan-first-user-roles["Scopri come scegliere i ruoli di accesso"].
+
+
+
+[[set-up-your-organization]]
+== Configura la tua organizzazione
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Uno"]Crea la tua gerarchia di cartelle e flotte
 [role="quick-margin-para"]
-Aggiungi i sistemi alla distribuzione locale di NetApp Console. Durante la configurazione iniziale, in genere aggiungi i sistemi mentre è selezionata la flotta predefinita.
-
-[role="quick-margin-para"]
-Scopri come creare o individuare risorse:
-
-[role="quick-margin-list"]
-* https://docs.netapp.com/us-en/storage-management-ontap-onprem/index.html["Cluster ONTAP on-premises"^]
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Due"]Crea la tua gerarchia di cartelle e flotte
-[role="quick-margin-para"]
-Crea ulteriori fleet e cartelle che corrispondano alla gerarchia della tua azienda.
+Crea cartelle e fleet che corrispondano alla struttura della tua azienda. La distribuzione locale di Console crea una fleet predefinita, quindi le piccole organizzazioni possono saltare questo passaggio.
 
 [role="quick-margin-para"]
 link:task-iam-manage-folders-fleets.html["Scopri come organizzare le tue risorse con cartelle e fleet"].
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Tre"]Associa le risorse alle flotte corrette
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Due"] Aggiungi risorse alle flotte giuste
 [role="quick-margin-para"]
-L'aggiunta o la scoperta di un sistema nella distribuzione locale di NetApp Console associa automaticamente la risorsa alla fleet attualmente selezionata. Per rendere un sistema disponibile ai team giusti, associane uno alle fleet appropriate nella tua gerarchia.
+Seleziona la flotta e poi aggiungi i tuoi sistemi. La distribuzione locale di Console inserisce automaticamente ogni sistema nella flotta selezionata. Durante la configurazione iniziale, in genere viene selezionata la flotta predefinita. Per rendere un sistema disponibile ad altre flotte, associalo a queste ultime.
 
 [role="quick-margin-list"]
-* link:task-iam-manage-resources.html["Scopri come gestire le risorse in cartelle e fleet"].
+* link:task-add-systems.html["Aggiungi i sistemi storage alla distribuzione locale di NetApp Console"]
+* link:task-iam-manage-resources.html["Scopri come gestire le risorse in cartelle e fleet"]
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Quattro"]Aggiungi membri e assegna le autorizzazioni iniziali
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Tre"] Aggiungi membri e assegna ruoli
 [role="quick-margin-para"]
-Aggiungi membri e assegna loro ruoli a livello di organizzazione, cartella o flotta in base a ciò che gestiscono.
+Aggiungi membri e assegna loro ruoli a livello di organizzazione, cartella o flotta, in base a ciò che gestisce ciascun membro.
+
+
+NOTE: Prima di aggiungere membri, configura un server di posta elettronica, poiché la distribuzione locale della Console invia gli inviti tramite esso. Per aggiungere utenti o gruppi di directory, integra anche il tuo servizio di directory. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Scopri come configurare un server di posta elettronica"]. link:task-iam-active-directory-integrate.html["Scopri come integrarti con il tuo servizio di directory"].
 
 [role="quick-margin-para"]
-link:task-iam-manage-members-permissions.html["Scopri come gestire i membri e le loro autorizzazioni"].
+Definisci prima i ruoli e poi aggiungi i membri:
+
+[role="quick-margin-list"]
+* link:concept-iam-choose-roles.html["Scegli i ruoli di accesso per gli utenti della distribuzione locale di NetApp Console"]
+* link:task-iam-manage-members-permissions.html["Scopri come gestire i membri e le loro autorizzazioni"]
+
+
+[role="quick-margin-para"]
+Per consentire a un altro utente di completare la configurazione di una flotta specifica, assegna a tale utente il ruolo di *Folder or fleet admin*.
 
 
 

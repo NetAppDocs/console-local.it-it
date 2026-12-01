@@ -1,0 +1,70 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-labels-roles.html 
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles 
+summary: 'I ruoli di amministratore delle etichette e utente delle etichette separano la governance delle etichette dall"applicazione delle etichette approvate alle risorse di storage nella distribuzione locale di NetApp Console.' 
+---
+= Ruoli dell'etichetta per la distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+I ruoli delle etichette nella distribuzione locale di NetApp Console controllano chi gestisce la governance delle etichette e chi applica le etichette approvate alle risorse di storage.
+
+link:concept-iam-choose-roles.html#application-role-examples["Scopri come scegliere i ruoli per la gestione e il monitoraggio dello storage"].
+
+
+
+[[label-role-responsibilities]]
+== Responsabilità del ruolo dell'etichetta
+
+* [[label-admin]]*Amministratore delle etichette*: Possiede il catalogo delle etichette e le regole di etichettatura. Può creare e gestire etichette e regole di etichettatura e può applicare etichette alle risorse di storage. Assegnato solo a livello di organizzazione.
+* [[label-user]]*Utente etichette*: Progettato per l'operatività quotidiana. Può applicare etichette esistenti alle risorse di storage, ma non può creare etichette o regole di etichettatura. Può essere assegnato a livello di organizzazione, cartella o flotta per definire l'ambito delle risorse di storage che può etichettare.
+
+
+
+
+[[label-role-permissions]]
+== Autorizzazioni del ruolo dell'etichetta
+
+Confronta le autorizzazioni di Label admin e Label user per stabilire chi gestisce il catalogo e le regole delle etichette e chi applica le etichette approvate alle risorse di storage.
+
+[cols="40,20a,20a"]
+|===
+| Caratteristica e azione | Amministratore etichette | Etichetta utente 
+
+
+3+| *Catalogo etichette* 
+
+
+| Crea, modifica o elimina un'etichetta  a| 
+Sì
+ a| 
+No
+
+
+
+3+| *Regole di etichettatura* 
+
+
+| Creare, modificare, eliminare, abilitare o disabilitare una regola di etichettatura  a| 
+Sì
+ a| 
+No
+
+
+
+3+| *Applica le etichette* 
+
+
+| Applicare un'etichetta esistente durante il rilevamento del sistema, durante il provisioning o dall'inventario  a| 
+Sì
+ a| 
+Sì
+
+|===

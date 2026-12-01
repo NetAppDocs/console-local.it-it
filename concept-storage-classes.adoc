@@ -68,7 +68,7 @@ Le problematiche si suddividono in due categorie:
 * *Non conformità delle performance*: il comportamento in fase di esecuzione del carico di lavoro non soddisfa più l'intento di performance della classe di storage (ad esempio, pressione prolungata in prossimità di un limite QoS o aumento della latenza di coda).
 
 
-Una vista di analisi spiega cosa è cambiato e perché. Potrebbero essere disponibili azioni di correzione guidate (per esempio, *Fix It*) per aiutarti a ripristinare la conformità. Alcune correzioni possono essere applicate direttamente, mentre altre potrebbero richiedere di allineare il carico di lavoro a una diversa classe di archiviazione per ripristinare il comportamento previsto.
+Una vista di analisi spiega cosa è cambiato e perché. Potrebbero essere disponibili azioni di correzione guidate (ad esempio, *Rivedi e correggi*) per aiutarti a ripristinare la conformità. Alcune correzioni possono essere applicate direttamente, mentre altre potrebbero richiedere l'allineamento del carico di lavoro a una diversa classe di storage per ripristinare il comportamento previsto.
 
 .Dove indagare
 Di solito puoi analizzare le deviazioni e le non conformità da una di queste posizioni (la disponibilità dipende dalla tua configurazione e dalle autorizzazioni):
@@ -88,10 +88,10 @@ I seguenti passaggi descrivono il processo per utilizzare le classi di archiviaz
 
 . *Crea criteri per le classi di archiviazione* - I criteri definiscono le singole dimensioni del comportamento dello storage (obiettivi di performance, impostazioni di capacità, requisiti di sicurezza, pianificazioni di protezione dei dati). Crea i criteri prima di creare una classe di archiviazione.
 . *Crea una classe di archiviazione* - Assembla una classe di archiviazione combinando una policy per ogni categoria applicabile. Puoi utilizzare una classe di archiviazione predefinita o crearne una personalizzata in base agli standard della tua organizzazione.
-. *Associa la classe di archiviazione a una flotta* - Dopo aver creato una classe di archiviazione, associala alla flotta in cui verrà utilizzata per il provisioning e il monitoraggio della conformità.
 . *Provisioning dello storage tramite la classe di storage* - Quando esegui il provisioning di un volume o di una LUN, seleziona una classe di storage invece di configurare le singole impostazioni. Il deployment locale di NetApp Console utilizza la classe per consigliare il posizionamento nel cluster più adatto, quindi esegue il provisioning con le impostazioni definite nella classe.
+. *Associare una classe di storage a un volume esistente* - Puoi associare una classe di storage a un volume che non ne ha, spostare il volume in una classe diversa oppure rimuovere l'associazione. link:task-storage-class-volume-associate.html["Scopri come associare una classe di storage a un volume"].
 . *Monitora i carichi di lavoro per rilevare eventuali deviazioni* - Il deployment locale della Console valuta continuamente ciascun carico di lavoro rispetto agli standard codificati nella sua storage class. Se si verifica una deviazione della configurazione o una non conformità delle performance, il problema viene segnalato e potrebbe essere generato un avviso.
-. *Correggi la deriva per ripristinare la conformità* - Quando viene rilevata una deriva o una non conformità delle performance, puoi seguire i passaggi guidati per correggere manualmente il problema, lasciare che la distribuzione locale della Console risolva automaticamente le condizioni di deriva comuni oppure dissociare un workload dalla sua storage class se devi modificarne le impostazioni.
+. *Correggi le deviazioni per ripristinare la conformità* - Quando viene rilevata una deviazione, puoi seguire i passaggi guidati per correggere manualmente il problema oppure attivare la correzione di autogrow o della policy di Snapshot in modo che la distribuzione locale di Console corregga tale deviazione link:task-storage-class-drift-remediate.html["Scopri come rimediare alla deriva della storage class"].
 
 
 
@@ -99,7 +99,7 @@ I seguenti passaggi descrivono il processo per utilizzare le classi di archiviaz
 [[how-storage-classes-work-with-fleets]]
 == Come funzionano le classi di archiviazione con le flotte
 
-Le classi di storage sono associate alle fleet. Quando associ una classe di storage a una fleet, quella classe diventa disponibile per tutto il provisioning all'interno della fleet. Questo garantisce che ogni workload sottoposto a provisioning nella fleet segua gli stessi standard, rendendo le fleet il modo principale per imporre un comportamento di storage coerente tra cluster correlati.
+Esegui il provisioning di un volume o di una LUN in una fleet e puoi selezionare una classe di storage per quel carico di lavoro. La distribuzione locale di Console usa la classe per classificare i sistemi nella fleet e applica le policy della classe al volume o alla LUN. Puoi anche associare una classe di storage a un volume già esistente e rimuovere questa associazione in un secondo momento. La classe di storage rimane associata a quel carico di lavoro.
 
 link:concept-manage-storage.html["Scopri la gestione della flotta nella distribuzione locale di NetApp Console"].
 
@@ -110,6 +110,7 @@ link:concept-manage-storage.html["Scopri la gestione della flotta nella distribu
 
 * link:concept-manage-storage.html["Scopri la gestione della flotta nella distribuzione locale di NetApp Console"].
 * link:task-storage-class-manage.html["Gestisci classi e criteri di archiviazione"].
+* link:task-storage-class-volume-associate.html["Scopri come associare una classe di storage a un volume"].
 * link:task-provisioning-manual.html["Effettua il provisioning dello storage manualmente"]
 * link:task-provisioning-automated.html["Effettua il provisioning dello storage automaticamente"]
 * link:task-provisioning-agentic.html["Effettua il provisioning dello storage con l'assistenza dell'IA"]

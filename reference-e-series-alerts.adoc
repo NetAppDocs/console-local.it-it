@@ -1,0 +1,249 @@
+---
+sidebar: sidebar 
+permalink: reference-e-series-alerts.html 
+keywords: E-Series alerts, MEL alerts, alert categories, disk pool, drive failure, netapp console local 
+summary: Riferimento per gli avvisi E-Series monitorati nella distribuzione locale di NetApp Console, organizzati per categoria di impatto. 
+---
+= Riferimento agli avvisi di E-Series nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Questo riferimento elenca gli avvisi E-Series che la distribuzione locale di NetApp Console monitora per le principali condizioni di integrità, organizzati per area di impatto.
+
+Le sezioni seguenti raggruppano gli avvisi per area di impatto e ordinano ciascuna tabella alfabeticamente in base al nome dell'avviso.
+
+
+
+[[availability-alerts]]
+== Avvisi di disponibilità
+
+Questi avvisi possono influire sull'accesso all'array di storage, a un volume o a un'unità.
+
+[cols="35,15,50"]
+|===
+| Nome dell'allerta | Gravità | Descrizione 
+
+
+| Bypass generico | Critico | Unità bypassata 
+
+
+| Failover del canale | Critico | Singolo drive - Percorso degradato 
+
+
+| Perdita di ridondanza del controller | Critico | Perdita di ridondanza del controller 
+
+
+| Controller rimosso | Critico | Controller rimosso 
+
+
+| La porta Wide del controller è passata allo stato di guasto | Critico | La porta a livello di controller è passata allo stato di errore. 
+
+
+| DBM Hck Altctl non funziona | Critico | Il controller alternativo di questo controller non è funzionante ed è mantenuto in stato di reset. 
+
+
+| Cassetto aperto o rimosso | Critico | Cassetto aperto o rimosso 
+
+
+| Guasto all'unità | Critico | Guasto dell'unità 
+
+
+| Unità nel gruppo di volumi o hot spare in uso rimossa | Critico | Unità assegnata o hot spare - unità in uso rimossa 
+
+
+| Nessuna risposta del disco | Critico | Unità guasta: nessuna risposta all'avvio della giornata. 
+
+
+| Perdita di ridondanza del disco | Critico | Ridondanza del percorso dell'unità persa 
+
+
+| Guasto dell'enclosure | Critico | Il componente del cassetto dell'unità si è guastato o è stato rimosso. 
+
+
+| Bypass unità ESM | Critico | Porta dell'unità bypassata - Soglie di errore superate. 
+
+
+| Rilevato un numero eccessivo di riavvii | Critico | Si sono verificati riavvii eccessivi (eccezioni) sul controller. 
+
+
+| Ridondanza della connessione host persa | Critico | Rilevata perdita della ridondanza della connessione lato host 
+
+
+| Riga non riuscita | Critico | Il componente del vassoio del controller ha smesso di funzionare. 
+
+
+| Riga mancante | Critico | Componente del vassoio del controller rimosso 
+
+
+| LUN non attiva | Critico | Guasto del volume 
+
+
+| Drive Lockdown mancante | Critico | Il controller è bloccato a causa di un numero eccessivo di unità mancanti. 
+
+
+| Guasto all'alimentatore | Critico | L'alimentatore si è guastato. 
+
+
+| Alimentatore senza ingresso di alimentazione | Critico | L'alimentatore non ha ingresso di alimentazione. 
+
+
+| Sensore di temperatura guasto | Critico | Temperatura massima superata. 
+
+
+| Sensore di temperatura mancante | Critico | Sensore di temperatura rimosso 
+
+
+| Avviso del sensore di temperatura | Critico | Temperatura nominale superata. 
+
+
+| Perdita di ridondanza del vassoio | Critico | Ridondanza del percorso del cassetto unità persa 
+
+
+| Avviso di trasferimento di volume | Critico | Volume non sul percorso preferito a causa del failover AVT/RDAC 
+
+
+| Gruppo di volumi incompleto | Critico | Componente incompleto 
+
+
+| Gruppo di volumi mancante | Critico | Componente mancante. 
+|===
+
+
+[[capacity-alerts]]
+== Avvisi di capacità
+
+Questi avvisi indicano che un pool di dischi ha poca capacità libera o poche unità riservate.
+
+[cols="35,15,50"]
+|===
+| Nome dell'allerta | Gravità | Descrizione 
+
+
+| Capacità del pool di dischi esaurita | Critico | È stata utilizzata tutta la capacità libera del pool di dischi. 
+
+
+| Memoria insufficiente nel pool di dischi | Critico | La configurazione del pool di dischi presenta memoria insufficiente. 
+
+
+| Ricostruzione del pool di dischi: numero di unità riservate inferiore alla soglia | Critico | Il numero di unità riservate per la ricostruzione del pool di dischi è inferiore alla soglia. 
+
+
+| Utilizzo critico del pool di dischi | Critico | L'utilizzo del pool di dischi ha superato la soglia critica. 
+
+
+| Avviso di utilizzo del pool di dischi | Critico | L'utilizzo del pool di dischi ha superato la soglia di avviso. 
+|===
+
+
+[[configuration-alerts]]
+== Avvisi di configurazione
+
+Questi avvisi indicano una configurazione di unità, batteria, pool o host non supportata dall'array di storage.
+
+[cols="35,15,50"]
+|===
+| Nome dell'allerta | Gravità | Descrizione 
+
+
+| Configurazione tipo di unità errato | Critico | Unità guasta sostituita con un tipo di unità errato 
+
+
+| Errore di formattazione rapida dell'unità | Critico | Formattazione rapida dell'unità non riuscita. 
+
+
+| Firmware dell'unità non verificato | Avvertimento | Rilevato firmware dell'unità con revisione inferiore 
+
+
+| Tecnologia flash dell'unità non supportata | Critico | La tecnologia flash dell'unità non è supportata da questo sistema. Ad esempio, un'unità NVMe QLC in un sistema che non supporta le unità QLC, oppure un'unità non QLC in un sistema che richiede unità QLC. 
+
+
+| Allineamento incompatibile per l'unità di emulazione | Critico | Allineamento incompatibile per l'unità di emulazione 
+
+
+| Unità incompatibile a causa di una configurazione non valida | Critico | Unità incompatibile a causa di una configurazione non valida sull'unità 
+
+
+| Versione del pool non valida | Critico | Blocco dovuto a una versione non valida del pool di dischi 
+
+
+| Errore di configurazione multipath | Critico | Rilevato errore di configurazione del driver multipath dell'host 
+
+
+| Conflitto nell'impostazione dell'OCB | Critico | Batterie presenti ma il file NVSRAM è configurato per l'assenza di batterie 
+
+
+| L'unità fisica ha una capacità non supportata | Critico | L'unità fisica ha una capacità non supportata. 
+
+
+| Unità non certificata | Critico | Rilevata unità non certificata 
+
+
+| Dimensioni del settore errate | Critico | L'unità ha una dimensione del blocco errata. 
+|===
+
+
+[[performance-alerts]]
+== Avvisi sulle prestazioni
+
+Questi avvisi indicano che la Cache SSD non può funzionare come configurata.
+
+[cols="35,15,50"]
+|===
+| Nome dell'allerta | Gravità | Descrizione 
+
+
+| Cache SSD non riuscita: dimensioni della cache non corrispondenti | Critico | La Cache SSD ha smesso di funzionare a causa di una discrepanza nelle dimensioni della cache tra i due controller. 
+
+
+| Unità della Cache SSD non ottimali | Critico | La Cache SSD presenta unità non ottimali associate. 
+|===
+
+
+[[protection-alerts]]
+== Avvisi di protezione
+
+Questi avvisi indicano una condizione della batteria, della cache o dell'unità che può compromettere la protezione dei dati.
+
+[cols="35,15,50"]
+|===
+| Nome dell'allerta | Gravità | Descrizione 
+
+
+| Batteria mancante | Critico | Batteria mancante 
+
+
+| BBU surriscaldata | Critico | L'unità di backup della batteria si è surriscaldata. 
+
+
+| Guasto alla batteria della cache | Critico | Batteria della cache del controller guasta. 
+
+
+| Copia poi guasto senza spare | Critico | In attesa che una destinazione di copia idonea avvii la copia dell'unità 
+
+
+| Cache sporca non scaricata sull'unico controller attivo | Critico | Cache sporca non svuotata sull'unico controller attivo 
+
+
+| Unità PFA 2 | Critico | Rilevato guasto imminente dell'unità dall'unità 
+
+
+| Capacità di apprendimento insufficiente | Critico | Capacità appresa della batteria insufficiente 
+
+
+| PI Drive bloccato | Critico | L'unità di data assurance è stata bloccata. 
+
+
+| Riconfigurazione non riuscita | Critico | L'operazione di modifica del volume non è riuscita. 
+
+
+| Synth Drv PFA | Critico | Il controller ha rilevato un imminente guasto dell'unità disco 
+
+
+| Cache write-back disabilitata forzatamente | Critico | Cache write-back disattivata forzatamente 
+|===

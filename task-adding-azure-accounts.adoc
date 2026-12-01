@@ -1,0 +1,117 @@
+---
+sidebar: sidebar 
+permalink: task-adding-azure-accounts.html 
+keywords: azure, azure blob storage, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, service principal, client secret, application id, tenant id, permissions, backup target, backup and recovery 
+summary: Crea e gestisci le credenziali di Azure nella distribuzione locale di NetApp Console in modo che NetApp Backup and Recovery possa utilizzare le destinazioni di backup di Azure Blob Storage. 
+---
+= Crea e gestisci le credenziali di Azure per Backup and Recovery nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Aggiungi e gestisci le credenziali Azure nella distribuzione locale di NetApp Console in modo che NetApp Backup and Recovery possa accedere ai tuoi account Azure Blob Storage autorizzati.
+
+.Ruoli di accesso richiesti
+Super amministratore, amministratore dell'organizzazione o amministratore di cartella o di flotta. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+
+
+
+[[create-a-microsoft-entra-service-principal-and-client-secret]]
+== Crea un service principal e un client secret di Microsoft Entra
+
+Crea e autorizza un service principal di Microsoft Entra in modo che la distribuzione locale di Console possa gestire le risorse approvate di Backup and Recovery in Azure.
+
+.Passaggi
+. Registra un'applicazione Microsoft Entra e un service principal. Fai riferimento a  https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal["Registra un'app Microsoft Entra e crea un service principal"^].
+. Annota l'ID dell'applicazione (client) e l'ID della directory (tenant).
+. Crea un ruolo personalizzato di Azure che conceda link:reference-permissions-azure.html["Autorizzazioni di Azure per NetApp Backup and Recovery"].
++
+Fai riferimento a https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles-portal["Crea o aggiorna i ruoli personalizzati di Azure"^].
+
+. Assegna il ruolo personalizzato al service principal nell'ambito più ristretto che include le risorse di storage per il backup. Fai riferimento a https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal["Assegna ruoli di Azure"^].
+. Crea un client secret per l'applicazione e memorizzane il valore in una posizione sicura. Microsoft visualizza il valore del client secret solo al momento della creazione.
++
+Fai riferimento a https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret["Aggiungi le credenziali a un'applicazione Microsoft Entra"^].
+
+
+
+Le nuove credenziali Azure potrebbero impiegare alcuni minuti per essere disponibili.
+
+
+
+[[add-azure-credentials-to-netapp-console-local-deployment]]
+== Aggiungi le credenziali Azure alla distribuzione locale di NetApp Console
+
+Archivia le credenziali Azure nella distribuzione locale di Console in modo che Backup and Recovery possa rilevare e gestire le destinazioni di backup autorizzate di Azure Blob Storage.
+
+.Prima di iniziare
+* Consenti alla VM di distribuzione locale di Console di raggiungere  `login.microsoftonline.com` e  `management.azure.com` tramite HTTPS (TCP 443). La distribuzione locale di Console li usa per accedere con il service principal e per elencare le sottoscrizioni che può raggiungere. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["Scopri i domini outbound richiesti per le credenziali AWS e Azure"].
+* Utilizza le credenziali per il cloud pubblico di Azure. La distribuzione locale di Console non supporta i cloud governativi, come Azure Government.
+
+
+.Passaggi
+. Seleziona *Amministrazione > Credenziali*.
+. Seleziona *Credenziali cloud*.
+. Seleziona *Aggiungi credenziali*.
+. Seleziona *Microsoft Azure* e la distribuzione locale di Console come posizione delle credenziali.
+. Inserisci il nome della credenziale e le seguenti informazioni del service principal:
++
+** ID applicazione (client)
+** ID directory (tenant)
+** Segreto client
+
+
+. Rivedi le informazioni e seleziona *Aggiungi*.
+
+
+.Risultato
+La distribuzione locale di Console memorizza le credenziali. Non visualizza il client secret dopo aver aggiunto le credenziali.
+
+
+
+[[use-azure-credentials-with-an-azure-blob-storage-backup-target]]
+== Usa le credenziali Azure con una destinazione di backup Azure Blob Storage
+
+Collega Backup and Recovery agli account autorizzati di Azure Blob Storage, così puoi usarli come destinazioni di backup esterne.
+
+.Prima di iniziare
+* Scopri almeno un workload in NetApp Backup and Recovery.
+
+
+Individua la destinazione di backup in NetApp Backup and Recovery e scegli le credenziali Azure che hai archiviato nella distribuzione locale di Console. Backup and Recovery individua gli account Azure Blob Storage a cui le credenziali sono autorizzate ad accedere e li rende disponibili come destinazioni di backup. Per i passaggi, consulta https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["Scopri una destinazione di backup in NetApp Backup and Recovery"^].
+
+
+
+[[update-stored-azure-credentials]]
+== Aggiorna le credenziali Azure memorizzate
+
+Dopo aver ruotato in Azure il client secret archiviato, sostituiscilo affinché Backup and Recovery continui a raggiungere le destinazioni di backup di Azure Blob Storage.
+
+Per la distribuzione locale di Console, devi sostituire l'intero set di credenziali.
+
+.Passaggi
+. Seleziona *Amministrazione > Credenziali > Credenziali cloud*.
+. Per le credenziali di Azure, seleziona il menu Azioni e quindi seleziona *Modifica credenziali*.
+. Inserisci il nome delle credenziali, l'ID dell'applicazione (client), l'ID della directory (tenant) e il segreto del client.
+. Seleziona *Applica*.
+
+
+
+
+[[delete-stored-azure-credentials]]
+== Elimina le credenziali di Azure memorizzate
+
+Rimuovi un set di credenziali che non usi più, in modo che Backup and Recovery smetta di offrirlo per l'accesso alle destinazioni di backup.
+
+Prima di eliminare le credenziali, modifica qualsiasi destinazione di backup che le utilizza con un altro set di credenziali. Consulta https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["Modificare le credenziali per una destinazione di backup in NetApp Backup and Recovery"^].
+
+.Passaggi
+. Seleziona *Amministrazione > Credenziali > Credenziali cloud*.
+. Per le credenziali di Azure, seleziona il menu delle azioni e poi seleziona *Delete Credentials*.
+. Conferma l'eliminazione.
+

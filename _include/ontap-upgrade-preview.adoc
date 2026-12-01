@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Questa documentazione relativa agli aggiornamenti di ONTAP nella distribuzione locale di NetApp Console viene fornita come anteprima tecnologica. Con questa offerta di anteprima, NetApp si riserva il diritto di modificare i dettagli, i contenuti e le tempistiche dell'offerta prima della disponibilità generale.

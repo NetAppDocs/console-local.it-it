@@ -1,0 +1,224 @@
+---
+sidebar: sidebar 
+permalink: task-aiqum-migrate-console.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, users, directory server, email server, performance service levels, validate, fleet, historical data, import history, exporter 
+summary: Esegui la migrazione di cluster, utenti, impostazioni del server e livelli di servizio da Active IQ Unified Manager alla distribuzione locale di NetApp Console, quindi importa 90 giorni di dati storici. 
+---
+= Migrare Active IQ Unified Manager alla distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Trasferisci i cluster, gli utenti, le impostazioni del server di directory e del server di posta elettronica, nonché i livelli di servizio delle prestazioni da Active IQ Unified Manager (Unified Manager) alla distribuzione locale di NetApp Console, in modo da poterli gestire in un unico posto. Al termine della migrazione, importa 90 giorni di cronologia di capacità e prestazioni per conservare i dati di tendenza.
+
+.Ruoli richiesti
+Super amministratore o amministratore delle operazioni di Console. link:reference-iam-console-operations-roles.html["Scopri i ruoli operativi di Console"].
+
+
+
+[[before-you-begin]]
+== Prima di iniziare
+
+Assicurati di avere il ruolo richiesto. Il modo in cui lo ottieni dipende da come hai distribuito Console local deployment:
+
+* *Nuova installazione della versione 5.1.0*: il primo utente che accede ha i ruoli di Organization admin e Console operations admin, quindi quell'utente può eseguire la migrazione. Se hai spostato uno dei due ruoli a un altro utente, link:task-iam-manage-roles.html["esamina i ruoli ricoperti da ciascun membro"] per trovare chi ha il ruolo di Console operations admin.
+* *Aggiornamento alla versione 5.1.0*: link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Aggiungi il ruolo di amministratore delle operazioni di Console"] passare a un utente che ha già il ruolo di amministratore dell'organizzazione e quindi eseguire la migrazione con tale utente. link:task-upgrade-console-local.html#assign-console-operations-admin-before-migration["Scopri cosa fare dopo aver eseguito l'aggiornamento"].
+
+
+Raccogli i seguenti dettagli per poter connettere la distribuzione locale di Console a Unified Manager e ai tuoi cluster senza errori di convalida:
+
+* L'indirizzo della tua istanza di Unified Manager e il nome utente e la password dell'utente di manutenzione.
+* La password di amministratore di ONTAP per ciascun cluster che vuoi migrare.
+* La password del server di posta elettronica di Unified Manager, se vuoi migrarlo e il server richiede una password.
+* La password per il server di directory di Unified Manager, se vuoi eseguirne la migrazione.
+
+
+Assicurati che la distribuzione locale di Console possa raggiungere l'istanza di Unified Manager e i cluster.
+
+La distribuzione locale tramite console supporta la migrazione da Unified Manager 9.13 o versioni successive e la migrazione di cluster che eseguono ONTAP 9.12 o versioni successive.
+
+
+
+[[time-limits-and-repeat-runs-for-unified-manager-migrations]]
+== Limiti di tempo e ripetizioni per le migrazioni di Unified Manager
+
+Pianifica quando eseguire e rieseguire una migrazione in modo da terminare entro la finestra temporale di salvataggio dei progressi ed evitare di ripetere il lavoro già svolto.
+
+* La distribuzione locale della console salva i progressi a ogni passaggio. Riprendi un'esecuzione dall'azione in sospeso entro 72 ore dall'avvio. Dopo 72 ore, avvia una nuova esecuzione.
+* L'esecuzione usa le risorse e le impostazioni rilevate da Console local deployment. Non include le modifiche che apporti in Unified Manager o in Console local deployment dopo il rilevamento. Per includere queste modifiche, avvia una nuova esecuzione.
+* Se aggiungi un server di directory a Console local deployment dopo il rilevamento, la migrazione non lo sostituisce. Console local deployment contrassegna il server di directory di Unified Manager come non riuscito e ne mostra il motivo.
+* Puoi migrare la stessa istanza di Unified Manager più di una volta. La distribuzione locale di Console contrassegna come non riusciti gli oggetti che hai già importato e ne mostra il motivo.
+
+
+
+
+[[migrate-clusters-users-and-settings-from-active-iq-unified-manager]]
+== Migra cluster, utenti e impostazioni da Active IQ Unified Manager
+
+Scegli quali risorse di Unified Manager importare nella distribuzione locale di Console e controllale prima della migrazione, così importerai solo quelle che intendi.
+
+.Passaggi
+. Seleziona *Amministrazione > Migra Active IQ Unified Manager*.
+. Seleziona *Avvia migrazione*.
+. Nella pagina *Discover*, inserisci *Unified Manager address*, *User name* e *Password*, quindi seleziona *Next*.
++
+La distribuzione locale della console si connette a Unified Manager e individua le risorse che è possibile importare. Nulla cambia in Unified Manager.
+
++
+Se il rilevamento non riesce e esci dalla procedura guidata, seleziona *Rediscover* per l'esecuzione nella tabella *Migration* per rilevare di nuovo le risorse.
+
+. Nella pagina *Rivedi e convalida le risorse*, esamina ogni sezione e aggiorna le selezioni secondo necessità. Per impostazione predefinita, Console local deployment seleziona tutte le risorse idonee.
++
+.. In *Clusters*, immetti la password amministratore di ONTAP per ogni cluster che desideri migrare. Il nome utente predefinito è `admin`. Se il nome utente è vuoto, immettilo. Deseleziona la check box per qualsiasi cluster che non desideri migrare.
++
+Per aggiornare le password di più cluster contemporaneamente, usa l'azione in blocco *Aggiorna password*. Questa azione modifica solo le password, non i nomi utente.
+
++
+La distribuzione locale tramite console aggiunge i cluster selezionati a una flotta denominata *Unified Manager Fleet*.
+
+.. Nella sezione *Email server*, scegli quale server di posta elettronica utilizzare per invitare gli utenti locali e inviare notifiche:
++
+*** *Console*: Utilizza il server di posta elettronica già presente nella distribuzione locale di Console.
+*** *Unified Manager*: Migra il server email di Unified Manager. Se il server email richiede una password, inseriscila. In caso contrario, non viene visualizzato alcun campo password.
++
+Se né Console local deployment né Unified Manager dispongono di un server di posta elettronica, Console local deployment non può importare utenti locali.
+
+
+
+.. In *Server di directory*, scegli quale server di directory utilizzare per l'accesso remoto degli utenti:
++
+*** *Unified Manager*: Esegui la migrazione del server di directory di Unified Manager. Seleziona un server primario, facoltativamente seleziona *Add additional server* e immetti la password.
+*** *Nessuno*: Non migrare un server di directory.
++
+La distribuzione locale di Console esegue la migrazione solo di un server Active Directory abilitato. Non è possibile migrare un server di directory se la distribuzione locale di Console ne ha già uno o se Unified Manager non ne ha nessuno.
+
+
+
+.. In *Utenti locali*, seleziona gli utenti da importare.
++
+La colonna *Ruolo nella Console* mostra il ruolo di distribuzione locale della Console assegnato a ciascun utente. link:concept-aiqum-migration.html#user-roles-in-console["Scopri quale ruolo di distribuzione locale di Console riceve ciascun utente"].
+
++
+Se per un utente l'opzione *Ready to import* è *No*, la distribuzione locale di Console non può importare quell'utente. Seleziona l'icona delle informazioni per scoprirne il motivo.
+
++
+La distribuzione locale tramite console non richiede le password degli utenti locali. Dopo la migrazione, invia a ciascun utente importato un'e-mail di invito a impostare una password.
+
+.. Nella sezione *Utenti remoti*, seleziona gli utenti da importare.
++
+La distribuzione locale di Console importa gli utenti remoti solo se, dopo la migrazione, è disponibile un server di directory. Se la distribuzione locale di Console ne ha già uno, le sue impostazioni devono corrispondere a quelle del server di directory di Unified Manager. link:concept-aiqum-migration.html#resource-dependencies["Scopri le regole del server di directory"].
+
+.. In *Livelli di servizio delle prestazioni*, seleziona i livelli di servizio delle prestazioni personalizzati da importare.
++
+La distribuzione locale della console importa ogni livello di servizio delle prestazioni selezionato come criterio di prestazioni e crea una classe di storage per ogni criterio, in modo che i carichi di lavoro mantengano le proprie impostazioni delle prestazioni. Non importa i livelli definiti dal sistema, i livelli che corrispondono a un criterio di prestazioni esistente o i livelli che impostano il picco di IOPS in base allo spazio allocato. link:concept-aiqum-migration.html#resources-not-imported["Scopri cosa non viene importato durante la migrazione"].
+
+
+
+. Seleziona *Convalida*.
++
+La convalida può richiedere diversi minuti. Per chiudere la finestra di avanzamento mentre la convalida è in esecuzione, seleziona *Esci*. Monitora l'avanzamento nella pagina *Migra Active IQ Unified Manager*.
+
++
+Se hai scelto di migrare il server di posta elettronica di Unified Manager, la convalida invia un'e-mail di prova con oggetto "Test SMTP Config for Unified Manager to Console Migration" all'indirizzo e-mail del tuo utente di distribuzione locale di Console.
+
+. Se la convalida non riesce, correggi gli errori ed esegui di nuovo la convalida link:#fix-validation-errors["Correggi gli errori di convalida"].
+. Quando la convalida riesce, seleziona *Avanti*.
+. Nella pagina *Migra*, esamina la tabella *Risorse individuate e selezionate*. La tabella confronta le risorse da migrare con le risorse individuate dalla distribuzione locale di Console in Unified Manager.
+. Seleziona *Migra*.
++
+La procedura guidata si chiude e la migrazione viene eseguita in background.
+
+. Nella pagina *Migrate Active IQ Unified Manager*, monitora lo *stato della migrazione* dell'esecuzione. Lo stato cambia da *Migrating* a *Migrated*. Se la migrazione non riesce, lo stato è *Failed* e l'azione in sospeso è *Migrate*. Seleziona *Migrate* per riprovare solo le risorse non riuscite.
+
+
+
+
+[[fix-validation-errors-in-a-unified-manager-migration]]
+[[fix-validation-errors]]
+== Correggi gli errori di convalida in una migrazione di Unified Manager
+
+Correggi le credenziali o le selezioni delle risorse che hanno bloccato la convalida, in modo da poter continuare la migrazione senza dover ricominciare da capo.
+
+Se la convalida non riesce, la distribuzione locale di Console evidenzia le sezioni che presentano errori. Correggi gli errori nella procedura guidata oppure esci dalla procedura guidata e riprendi l'esecuzione in un secondo momento.
+
+.Passaggi
+. Se hai abbandonato la procedura guidata, vai a *Amministrazione > Migra Active IQ Unified Manager*. Nella tabella *Migrazione*, trova l'esecuzione con lo stato *Convalida non riuscita* e seleziona *Correggi errori*.
+. Espandi ogni sezione che mostra *Convalida non riuscita*.
+. Per vedere perché la convalida di un cluster non è andata a buon fine, seleziona l'icona di errore accanto al cluster.
++
+Ad esempio, il cluster potrebbe rifiutare le credenziali o risultare irraggiungibile.
+
+. Correggi gli errori:
++
+** Inserisci la password corretta per il cluster, il server di posta elettronica o il server di directory.
+** Deseleziona la check box per qualsiasi cluster che non vuoi migrare, ad esempio un cluster non raggiungibile.
+
+
+. Seleziona *Convalida*.
+
+
+
+
+[[confirm-migrated-clusters-and-users-in-console-local-deployment]]
+== Conferma i cluster e gli utenti migrati nella distribuzione locale di Console
+
+Verifica che i cluster e gli utenti selezionati siano stati correttamente importati nella distribuzione locale di Console, in modo da poter identificare quelli che non sono stati importati.
+
+Completa questi controlli dopo che lo stato della migrazione è *Migrated*.
+
+.Passaggi
+. Per confermare i cluster, seleziona *Archiviazione > Flotte* e quindi seleziona *Unified Manager Fleet*. La flotta elenca i cluster che hai migrato.
+. Per confermare gli utenti, seleziona *Amministrazione > Identità e accesso > Membri*. L'elenco mostra gli utenti locali e gli utenti remoti che hai importato.
+
+
+Dopo aver confermato la migrazione, un utente con il ruolo di amministratore dell'organizzazione può aggiungere membri e creare flotte anziché continuare a utilizzare *Unified Manager Fleet*. link:task-iam-manage-members-permissions.html["Scopri come aggiungere membri e assegnare ruoli"]. link:task-iam-manage-folders-fleets.html["Scopri come gestire cartelle e flotte"].
+
+
+
+[[import-90-days-of-unified-manager-history]]
+[[import-historical-data]]
+== Importa 90 giorni di cronologia di Unified Manager
+
+Importa 90 giorni di cronologia di capacità e prestazioni per i cluster che hai migrato in modo che i grafici nella distribuzione locale di Console includano le tendenze precedenti alla migrazione. link:reference-aiqum-metrics-mapping.html["Scopri quali grafici mostrano la cronologia importata e cosa non viene trasferito"].
+
+.Prima di importare
+* Assicurati che l'host di Unified Manager disponga di Java 11 o versioni successive.
+* Assicurati di avere un account MySQL con accesso in lettura (SELECT) ai database  `netapp_performance`,  `netapp_model`,  `ocum` e  `opm`. Il file README nel pacchetto dell'esportatore mostra come crearne uno.
+* Assicurati che l'host su cui esegui l'esportatore possa raggiungere l'istanza MySQL di Unified Manager. Di solito si tratta dell'host di Unified Manager.
+* Esegui un'importazione della cronologia alla volta e carica un archivio per ogni esecuzione della migrazione.
+
+
+.Passaggi
+. Seleziona *Amministrazione > Migra Active IQ Unified Manager*.
+. Nella tabella *Migrazione*, individua l'esecuzione con lo stato *Migrata* e seleziona *Importa cronologia*.
+. Seleziona *Scarica* per ottenere il pacchetto di esportazione (un `.tar` file).
++
+Il pacchetto contiene un file JAR, un README e un file manifest. Ogni pacchetto è valido solo per una singola migrazione. Per un'altra migrazione, scarica un nuovo pacchetto e utilizza il file JAR e il file manifest dello stesso download. I cluster che hai aggiunto in giorni diversi possono avere finestre di esportazione diverse.
+
+. Copia il bundle nell'host di Unified Manager ed estrailo. Usa i comandi nella pagina e segui il file README per il tuo tipo di host (VMware vSphere OVA, Linux o Windows).
+. Avvia l'esportatore con il tuo nome utente MySQL e inserisci la password MySQL quando richiesto.
++
+L'esportatore crea un `.zst` archivio dei dati storici, denominato `data.ndjson.zst` per impostazione predefinita.
+
++
+Se l'esportatore segnala di aver saltato alcuni gruppi, il file esiste comunque, ma mancano i dati per i gruppi di metriche sui cluster indicati nell'avviso. Salva l'output nel caso in cui tu debba contattare l'assistenza.
+
++
+Se l'esportatore segnala "esportazione interrotta" dopo aver perso la connessione a MySQL, il file è incompleto. Non caricarlo. Risolvi il problema con MySQL ed esegui nuovamente l'esportatore. Ricomincia da capo.
+
+. Copia l'archivio su un computer che possa accedere alla distribuzione locale di Console. Nel passaggio 4, *Carica l'archivio*, seleziona l'archivio e quindi seleziona *Importa*.
++
+La distribuzione locale tramite console convalida il file e importa i dati in background. Puoi lasciare la pagina dopo l'avvio dell'importazione.
+
+. Monitora l'importazione nella colonna *Stato cronologia* della tabella *Migrazione*.
++
+Lo stato è *n/a* finché non carichi il file. Dopo averlo caricato, lo stato cambia in *Importing* e poi in *Completed*, *Partially completed* o *Failed*.
+
+
+
+Se un'importazione non riesce, l'esecuzione mostra *Partially Migrated* nella colonna *Migration status* e *Failed* nella colonna *History status*. Seleziona di nuovo *Import history* per quell'esecuzione per riprovare. Console local deployment mantiene i dati che ha già importato e li salta. Puoi riprovare fino a tre volte o per un massimo di tre giorni, a seconda di quale condizione si verifica per prima. Dopo, Console local deployment elimina l'archivio caricato e l'azione in sospeso mostra *n/a*.

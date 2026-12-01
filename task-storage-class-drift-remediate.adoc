@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-storage-class-drift-remediate.html 
-keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, drift detection, storage governance, storage standards, netapp console local 
-summary: Individua, analizza e correggi le deviazioni della classe di archiviazione nella distribuzione locale di NetApp Console. 
+keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, autofix, drift detection, storage governance, storage standards, netapp console local 
+summary: 'Individua e correggi la deriva della classe di storage e attiva l"autocorrezione nella distribuzione locale di NetApp Console.' 
 ---
 = Correggi la deriva della storage class nella distribuzione locale di NetApp Console
 :hardbreaks:
@@ -46,12 +46,31 @@ La pagina *Avvisi > Panoramica* si apre con i filtri applicati.
 +
 Per individuare eventuali discrepanze nella configurazione, confronta le impostazioni previste con quelle effettive per capire cosa è cambiato.
 
-. Seleziona l'azione di remediation consigliata, ad esempio *Fix It*.
+. Seleziona *Rivedi e correggi*.
 . Esamina le modifiche proposte e applica le misure correttive.
 . Torna su *Archiviazione > Classi di archiviazione* e verifica che il carico di lavoro non appaia più come drifted.
 +
-Le valutazioni di conformità possono richiedere diversi minuti per riflettere le recenti modifiche alla configurazione. Se il carico di lavoro risulta ancora non conforme, torna alla pagina dei dettagli dell'avviso e seleziona *Analizza* per esaminare eventuali risultati rimanenti.
+Le valutazioni di conformità possono richiedere diversi minuti per riflettere le recenti modifiche alla configurazione. Se il carico di lavoro è ancora elencato come in drift, torna alla pagina dei dettagli dell'avviso e seleziona *Analizza* per eseguire di nuovo l'analisi.
 
+
+
+
+
+[[turn-on-autofix-for-a-storage-class]]
+== Attiva la correzione automatica per una classe di storage
+
+Attiva la correzione automatica per una classe di storage in modo che la distribuzione locale di Console corregga tale drift.
+
+Una classe definita dal sistema elenca *Abilita crescita automatica* e *Ripristina policy di Snapshot* in *Condizioni di correzione automatica*. *Abilita crescita automatica* ripristina le impostazioni previste di crescita automatica quando viene attivato l'avviso *Violazione della percentuale di volume utilizzato*. *Ripristina policy di Snapshot* è la correzione per l'avviso *Deriva della policy di Snapshot*.
+
+In una classe definita dall'utente, *Condizioni di correzione automatica* mostra *Nessuna correzione automatica supportata* e *Questa policy personalizzata non ha una correzione automatica associata*.
+
+.Passaggi
+. Seleziona *Archiviazione > Classi di archiviazione*.
+. Seleziona una classe di storage definita dal sistema.
+. Seleziona *Condizioni di correzione automatica*.
+. Attiva *Active* per la correzione che desideri applicare con la distribuzione locale di Console.
+. Nella finestra di dialogo *Attiva correzione automatica*, seleziona *Attiva correzione automatica*.
 
 
 

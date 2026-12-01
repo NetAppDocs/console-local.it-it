@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-local-vm-config.html 
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host 
-summary: Dopo che hai distribuito la Console local deployment, puoi apportare modifiche al tuo host VCenter o ESXi esistente. 
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password 
+summary: Gestisci la VM di distribuzione locale di NetApp Console dalla console di manutenzione, inclusi la password di manutenzione, le route, i domini di ricerca, i CIDR e gli strumenti diagnostici. 
 ---
-= Gestisci il tuo vCenter o host ESXi per la distribuzione locale della NetApp Console
+= Gestisci la VM di deployment locale di NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,27 +14,22 @@ summary: Dopo che hai distribuito la Console local deployment, puoi apportare mo
 
 
 [role="lead"]
-Nella NetApp Console distribuzione locale, puoi apportare modifiche al tuo VCenter o host ESXi esistente dopo aver distribuito la Console distribuzione locale.
+Mantieni sicura e accessibile la VM che esegue la distribuzione locale di NetApp Console modificando la password di manutenzione, aggiornando le impostazioni di rete e aprendo gli strumenti di diagnostica.
 
-Esegui queste attività di manutenzione utilizzando la console web della macchina virtuale:
-
-* Riavvia la distribuzione locale della Console
-* Aggiorna le rotte statiche
-* Aggiorna i domini di ricerca
-
+Per aggiungere CPU o memoria, link:task-console-local-increase-vm-size.html["aumenta le dimensioni della VM"].
 
 .Limitazioni
-È possibile solo visualizzare (non aggiornare) le informazioni relative all'indirizzo IP, al DNS e ai gateway tramite la console di manutenzione.
+La console di manutenzione mostra l'indirizzo IP, DNS e i gateway. Non puoi modificarli dalla console di manutenzione.
 
 
 
-[[access-the-vm-maintenance-console]]
-== Accedi alla console di manutenzione della macchina virtuale
+[[access-the-maintenance-console-of-the-console-local-deployment-vm]]
+== Accedi alla console di manutenzione della VM di distribuzione locale di Console
 
-Puoi accedere alla console di manutenzione dal client VSphere.
+Accedi ai menu di manutenzione per modificare le impostazioni ed eseguire la diagnostica sulla VM che ospita la distribuzione locale di Console.
 
 .Passaggi
-. Apri il client vSphere ed effettua l'accesso al tuo vCenter.
+. Apri il vSphere client ed effettua l'accesso al tuo vCenter.
 . Seleziona l'istanza di macchina virtuale che ospita la distribuzione locale della Console.
 . Seleziona *Avvia console Web*.
 . Accedi all'istanza di macchina virtuale utilizzando il nome utente e la password che hai specificato quando hai creato l'istanza di macchina virtuale. Il nome utente è  `maint` e la password è quella che hai specificato quando hai creato l'istanza di macchina virtuale.
@@ -42,29 +37,38 @@ Puoi accedere alla console di manutenzione dal client VSphere.
 
 
 
-[[change-the-maint-user-password]]
-=== Modifica la password dell'utente maint
+[[change-the-maint-user-password-for-the-console-local-deployment-vm]]
+== Modifica la password dell'utente maint per la VM di distribuzione locale di Console
 
-Puoi cambiare la password per l’utente  `maint`.
+Modifica la password maint in modo che soddisfi gli standard di sicurezza della tua azienda, che potrebbero richiedere la rotazione della password.
 
 .Passaggi
-. Apri il client vSphere ed effettua l'accesso al tuo vCenter.
+. Apri il vSphere client ed effettua l'accesso al tuo vCenter.
 . Seleziona l'istanza di macchina virtuale che ospita la distribuzione locale della Console.
 . Seleziona *Avvia console Web*.
 . Accedi all'istanza di macchina virtuale utilizzando il nome utente e la password che hai specificato quando hai creato l'istanza di macchina virtuale. Il nome utente è  `maint` e la password è quella che hai specificato quando hai creato l'istanza di macchina virtuale.
 . Premi  `1`Invio per visualizzare il  `System Configuration`menu.
-. Inserisci  `1` per cambiare la password dell'utente di manutenzione e segui le istruzioni visualizzate sullo schermo.
+. Premi Invio `1` per selezionare *Update maintenance password* e segui le istruzioni visualizzate sullo schermo.
 
+
+
+
+[[restart-console-local-deployment]]
+== Riavvia la distribuzione locale di Console
+
+Riavvia la distribuzione locale di Console quando non risponde, così puoi usarla di nuovo.
+
+Usa gli strumenti della tua VM per riavviare la distribuzione locale di Console quando necessario.
 
 
 
 [[view-network-settings-for-the-console-local-deployment-vm]]
-=== Visualizza le impostazioni di rete per la VM di distribuzione locale della Console
+== Visualizza le impostazioni di rete per la VM di distribuzione locale della Console
 
-Visualizza le impostazioni di rete della VM di distribuzione locale della Console nel client vSphere per verificare o risolvere eventuali problemi di rete. Puoi solo visualizzare (non modificare) le seguenti impostazioni di rete: indirizzo IP e dettagli DNS.
+Visualizza l'indirizzo IP, DNS e i gateway per poter risolvere un problema di rete sulla macchina virtuale.
 
 .Passaggi
-. Apri il client vSphere ed effettua l'accesso al tuo vCenter.
+. Apri il vSphere client ed effettua l'accesso al tuo vCenter.
 . Seleziona l'istanza di macchina virtuale che ospita la distribuzione locale della Console.
 . Seleziona *Avvia console Web*.
 . Accedi all'istanza di macchina virtuale utilizzando il nome utente e la password che hai specificato quando hai creato l'istanza di macchina virtuale. Il nome utente è  `maint` e la password è quella che hai specificato quando hai creato l'istanza di macchina virtuale.
@@ -74,14 +78,15 @@ Visualizza le impostazioni di rete della VM di distribuzione locale della Consol
 
 
 
-[[update-the-static-routes-for-the-console-local-deployment-vm]]
-=== Aggiorna le route statiche per la VM di distribuzione locale della Console
+[[update-static-routes-for-the-console-local-deployment-vm]]
+== Aggiorna le route statiche per la VM di distribuzione locale di Console
 
-Aggiungi, aggiorna o rimuovi percorsi statici per la VM di distribuzione locale della Console, a seconda delle necessità.
+Aggiungi, aggiorna o rimuovi una rotta statica in modo che la VM utilizzi il percorso specificato.
 
 .Passaggi
-. Apri il client vSphere ed effettua l'accesso al tuo vCenter.
+. Apri il vSphere client ed effettua l'accesso al tuo vCenter.
 . Seleziona l'istanza di macchina virtuale che ospita la distribuzione locale della Console.
+. Crea un'istantanea della macchina virtuale in modo da avere un punto di ripristino nel caso in cui la modifica causi un problema. Abilita la quiescenza del file system guest se VMware Tools e il tuo ambiente lo supportano.
 . Seleziona *Avvia console Web*.
 . Accedi all'istanza di macchina virtuale utilizzando il nome utente e la password che hai specificato quando hai creato l'istanza di macchina virtuale. Il nome utente è  `maint` e la password è quella che hai specificato quando hai creato l'istanza di macchina virtuale.
 . Premi Invio `2` per visualizzare il `Network Configuration` menu.
@@ -93,17 +98,18 @@ Aggiungi, aggiorna o rimuovi percorsi statici per la VM di distribuzione locale 
 
 
 
-[[update-domain-search-settings-for-the-console-local-deployment-vm]]
-=== Aggiorna le impostazioni di ricerca del dominio per la VM di distribuzione locale della Console
+[[update-search-domains-for-the-console-local-deployment-vm]]
+== Aggiorna i domini di ricerca per la VM di distribuzione locale di Console
 
-Puoi aggiornare le impostazioni del dominio di ricerca per la VM di distribuzione locale della Console.
+Aggiorna i domini di ricerca in modo che la VM risolva i nomi nei domini che specifichi.
 
 .Passaggi
-. Apri il client vSphere ed effettua l'accesso al tuo vCenter.
+. Apri il vSphere client ed effettua l'accesso al tuo vCenter.
 . Seleziona l'istanza di macchina virtuale che ospita la distribuzione locale della Console.
+. Crea un'istantanea della macchina virtuale in modo da avere un punto di ripristino nel caso in cui la modifica causi un problema. Abilita la quiescenza del file system guest se VMware Tools e il tuo ambiente lo supportano.
 . Seleziona *Avvia console Web*.
 . Accedi all'istanza di macchina virtuale utilizzando il nome utente e la password che hai specificato quando hai creato l'istanza di macchina virtuale. Il nome utente è  `maint` e la password è quella che hai specificato quando hai creato l'istanza di macchina virtuale.
-. Premi  `2``Invio per visualizzare il `Network Configuration` menu.
+. Premi Invio `2` per visualizzare il `Network Configuration` menu.
 . Inserisci  `8` per aggiornare le impostazioni di ricerca del dominio e segui le istruzioni visualizzate sullo schermo.
 . Premi Invio.
 . Facoltativamente, puoi apportare ulteriori modifiche.
@@ -112,14 +118,39 @@ Puoi aggiornare le impostazioni del dominio di ricerca per la VM di distribuzion
 
 
 
-[[access-the-console-local-deployment-diagnostic-tools]]
-[[connect-vcenter-host]]
-=== Accedi agli strumenti di diagnostica della distribuzione locale della Console
+[[change-the-pod-and-service-network-cidrs-for-console-local-deployment]]
+[[change-pod-service-network-cidrs]]
+== Modifica i CIDR della rete dei pod e dei servizi per la distribuzione locale di Console
 
-Accedi agli strumenti di diagnostica per risolvere i problemi relativi alla distribuzione locale della Console. NetApp Support potrebbe chiederti di farlo durante la risoluzione dei problemi.
+Sposta le reti dei pod e dei servizi al di fuori degli intervalli predefiniti 10.42.0.0/16 e 10.43.0.0/16 quando sono in conflitto con gli indirizzi della tua rete.
+
+
+CAUTION: La modifica degli intervalli reinstalla la piattaforma interna e riavvia la VM. La distribuzione locale tramite console non è disponibile fino al completamento del riavvio.
 
 .Passaggi
-. Apri il client vSphere ed effettua l'accesso al tuo vCenter.
+. Apri il vSphere client ed effettua l'accesso al tuo vCenter.
+. Seleziona l'istanza di macchina virtuale che ospita la distribuzione locale della Console.
+. Crea un'istantanea della macchina virtuale in modo da avere un punto di ripristino nel caso in cui la modifica causi un problema. Abilita la quiescenza del file system guest se VMware Tools e il tuo ambiente lo supportano.
+. Seleziona *Avvia console Web*.
+. Accedi all'istanza di macchina virtuale utilizzando il nome utente e la password che hai specificato quando hai creato l'istanza di macchina virtuale. Il nome utente è  `maint` e la password è quella che hai specificato quando hai creato l'istanza di macchina virtuale.
+. Premi  `1`Invio per visualizzare il  `System Configuration`menu.
+. Premi Invio `5` per selezionare *Update Pod/Service Network CIDR*.
+. Quando richiesto, immetti il nuovo CIDR della rete pod e il nuovo CIDR della rete di servizio.
+. Conferma che i report del precheck `No reachability detected to configured ranges.`
+. Premi Invio `yes` per confermare la modifica.
+. Attendi il riavvio della macchina virtuale.
+
+
+
+
+[[access-the-console-local-deployment-diagnostic-tools]]
+[[connect-vcenter-host]]
+== Accedi agli strumenti di diagnostica della distribuzione locale della Console
+
+Apri gli strumenti diagnostici in modo da poter risolvere un problema, come potrebbe chiederti il supporto NetApp.
+
+.Passaggi
+. Apri il vSphere client ed effettua l'accesso al tuo vCenter.
 . Seleziona l'istanza di macchina virtuale che ospita la distribuzione locale della Console.
 . Seleziona *Avvia console Web*.
 . Accedi all'istanza di macchina virtuale utilizzando il nome utente e la password che hai specificato quando hai creato l'istanza di macchina virtuale. Il nome utente è  `maint` e la password è quella che hai specificato quando hai creato l'istanza di macchina virtuale.
@@ -130,18 +161,16 @@ Accedi agli strumenti di diagnostica per risolvere i problemi relativi alla dist
 
 
 [[access-the-console-local-deployment-diagnostic-tools-remotely]]
-=== Accedi da remoto agli strumenti di diagnostica della distribuzione locale della Console
+== Accedi da remoto agli strumenti di diagnostica della distribuzione locale della Console
 
-Puoi accedere agli strumenti di diagnostica da remoto con un programma come Putty. Abilita l'accesso SSH alla VM di distribuzione locale della Console assegnando una password monouso.
-
-L'accesso SSH abilita funzionalità avanzate del terminale come copia e incolla.
+Imposta una password monouso per poter eseguire gli strumenti di diagnostica dal tuo computer.
 
 .Passaggi
-. Apri il client vSphere ed effettua l'accesso al tuo vCenter.
+. Apri il vSphere client ed effettua l'accesso al tuo vCenter.
 . Seleziona l'istanza di macchina virtuale che ospita la distribuzione locale della Console.
 . Seleziona *Avvia console Web*.
 . Accedi all'istanza di macchina virtuale utilizzando il nome utente e la password che hai specificato quando hai creato l'istanza di macchina virtuale. Il nome utente è  `maint` e la password è quella che hai specificato quando hai creato l'istanza di macchina virtuale.
 . Premi Invio `3` per visualizzare il `Support and Diagnostics` menu.
-. Inserisci  `2` per accedere agli strumenti di diagnostica e segui le istruzioni visualizzate sullo schermo per configurare una password monouso che scade dopo 24 ore.
+. Inserisci `2` per impostare una password monouso e segui le istruzioni visualizzate sullo schermo. La password scade dopo 24 ore.
 . Utilizza uno strumento SSH come Putty per connetterti alla VM di distribuzione locale della Console utilizzando il nome utente `diag` e la password monouso che hai configurato.
 

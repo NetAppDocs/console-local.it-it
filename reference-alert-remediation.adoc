@@ -14,7 +14,30 @@ summary: Riferimento per le azioni correttive disponibili nella NetApp Console d
 
 
 [role="lead"]
-Usa questo riferimento per capire le azioni di correzione disponibili da *Fix It* nella distribuzione locale della NetApp Console. Per ogni azione, la tabella descrive cosa fa l'azione e l'avviso correlato. Controlla i dettagli dell'azione nella finestra di conferma prima di eseguirla. Questo riferimento descrive le azioni nel workflow degli avvisi; non identifica quali azioni l'assistente della Console può suggerire.
+Verifica cosa fa ciascuna azione di correzione in *Rivedi e correggi* e quale avviso risolve, in modo da eseguire la correzione giusta nella distribuzione locale di NetApp Console. Esamina i dettagli dell'azione nella finestra di dialogo di conferma prima di eseguirla.
+
+
+
+[[grouping-and-bulk-remediation]]
+== Raggruppamento e correzione in blocco
+
+Quando la stessa azione correttiva si applica a più oggetti, la distribuzione locale di NetApp Console raggruppa questi avvisi in modo che tu possa esaminarli e applicare l'azione ad alcuni o a tutti da *Review and fix* anziché uno alla volta. Questo flusso di lavoro raggruppato, con funzionalità di elaborazione in blocco, modifica il modo in cui applichi un'azione a più oggetti, ma non cambia ciò che fa l'azione stessa. link:task-alerts-monitor.html#apply-bulk-remediation-to-grouped-alerts["Scopri come applicare la correzione in blocco agli avvisi raggruppati"].
+
+Puoi anche ignorare un suggerimento di correzione anziché eseguirlo.
+
+
+
+[[what-to-expect-when-you-run-an-action]]
+== Cosa aspettarti quando esegui un'azione
+
+* *Rivedi e correggi* viene visualizzato solo quando un'azione si applica all'oggetto interessato. Due avvisi dello stesso tipo possono essere diversi. Ad esempio, un'azione potrebbe non essere disponibile per un volume di protezione dei dati, un volume di condivisione del carico, un volume FlexCache o un sistema ASA r2.
+* La finestra di dialogo di conferma mostra i valori correnti del sistema nel momento in cui la apri.
+* Quando l'azione ha esito positivo, l'avviso si chiude.
+* Quando l'azione non riesce, l'avviso rimane aperto e viene visualizzato il messaggio di errore di ONTAP. Un'azione a più fasi si interrompe al primo passaggio non riuscito e i passaggi già eseguiti non vengono annullati.
+* Non puoi annullare un'azione dopo che viene eseguita.
+
+
+La tabella seguente descrive ogni singola azione correttiva.
 
 
 
@@ -26,10 +49,22 @@ Usa questo riferimento per capire le azioni di correzione disponibili da *Fix It
 | Azione di correzione | Nome dell'allerta | Descrizione avviso | Area di impatto | Riepilogo degli interventi di bonifica 
 
 
-| *Abilita la crescita automatica del volume* | Volume pieno | Il volume sta esaurendo lo spazio ed è vicino alla capacità massima. | Capacità | Aumenta automaticamente le dimensioni di un volume (fino a un limite configurato) per ridurre il rischio di esaurire lo spazio. 
+| *Attiva l'aumento automatico* | Violazione della percentuale di utilizzo del volume | L'utilizzo della capacità del volume supera la soglia del 90%; rischio di errori di scrittura. | Capacità | Attiva la crescita automatica, fino al 120% delle dimensioni attuali. 
 
 
-| *Ridimensiona volume* | Volume pieno | Il volume sta esaurendo lo spazio ed è vicino alla capacità massima. | Capacità | Aumenta le dimensioni di un volume per fornire subito più spazio. 
+| *Ridimensiona volume* | Violazione della percentuale di utilizzo del volume | L'utilizzo della capacità del volume supera la soglia del 90%; rischio di errori di scrittura. | Capacità | Aumenta il volume fino alla nuova dimensione che inserisci. 
+
+
+| *Ridimensiona il volume in %* | Violazione della percentuale di utilizzo del volume | L'utilizzo della capacità del volume supera la soglia del 90%; rischio di errori di scrittura. | Capacità | Aumenta ciascun volume selezionato della percentuale che inserisci. 
+
+
+| *Aumenta il valore massimo del dimensionamento automatico* | Volume vicino alla capacità massima del dimensionamento automatico | Il volume si sta avvicinando alla dimensione massima del dimensionamento automatico. | Capacità | Aumenta la dimensione massima utilizzata per la crescita automatica. Inserisci il nuovo valore massimo. 
+
+
+| *Aumenta il numero di inode* | Il numero di inode del volume è quasi esaurito | Il volume si sta avvicinando al numero massimo di file. | Capacità | Aumenta il numero massimo di file consentiti di circa il 2% rispetto al numero attuale. 
+
+
+| *Aumenta il numero di inode* | Numero di inode del volume critico | Il volume ha quasi raggiunto il numero massimo di file consentiti. | Capacità | Aumenta il numero massimo di file consentiti di circa il 2% rispetto al numero attuale. 
 
 
 | *Porta il volume online* | Volume offline | Il volume è offline e non sta servendo dati. | Disponibilità | Porta online un volume offline così può riprendere a fornire dati. 
@@ -47,17 +82,50 @@ Usa questo riferimento per capire le azioni di correzione disponibili da *Fix It
 | *Porta online lo spazio dei nomi NVMe* | Lo spazio dei nomi NVMe è offline | Lo spazio dei nomi NVMe è offline e l'accesso all'host non è disponibile. | Disponibilità | Riporta online uno spazio dei nomi NVMe offline per ripristinare l'accesso all'host. 
 
 
-| *Attiva il LIF intercluster* | Intercluster LIF inattivo | Un'interfaccia LIF intercluster è inattiva e la comunicazione tra cluster potrebbe essere compromessa. | Connettività | Avvia un LIF intercluster per ripristinare la connettività cluster-to-cluster utilizzata per la replica. 
+| *Abilita il failover dello storage* | Failover dello storage disabilitato | Il failover dello storage è disabilitato sul nodo. | Disponibilità | Consente il failover dello storage sul nodo. 
+
+
+| *Attiva il LIF intercluster* | Archivio di oggetti intercluster LIF offline | Il client dell'archivio di oggetti non riesce a trovare un LIF operativo per comunicare con il server dell'archivio di oggetti. | Connettività | Attiva una LIF intercluster in modo che il client dell'archivio di oggetti possa raggiungere il server dell'archivio di oggetti. 
 
 
 | *Riattiva MetroCluster AUSO* | MetroCluster commutazione automatica non pianificata disabilitata | Il passaggio automatico non pianificato è disabilitato su questo cluster. | Disponibilità | Riattiva il passaggio automatico non pianificato (AUSO) così la protezione MetroCluster funziona come previsto. 
 
 
-| *Configura la rete del Service Processor* | Service Processor non è configurato | La rete del Service Processor (SP) non è configurata. | Gestibilità | Configura le impostazioni di rete dello SP per abilitare l'accesso di out-of-band management. 
+| *Configura la rete del Service Processor* | Processore di servizio non configurato | La rete del Service Processor (SP) non è configurata. | Gestibilità | Configura la rete del Service Processor (SP) in modo che tu possa gestire il nodo fuori banda. Inserisci l'indirizzo IP, la subnet mask e il gateway. 
+
+
+| *Abilita la registrazione di audit SVM* | Registrazione di controllo SVM disabilitata | La registrazione di audit è disabilitata su SVM. | Gestibilità | Abilita la registrazione di audit sull'SVM. 
 
 
 | *Assegna i dischi non assegnati* | Rilevati dischi non assegnati | Sono presenti dischi non assegnati e la capacità disponibile potrebbe non essere utilizzata. Assegna i dischi a un nodo così puoi usarli per lo storage. | Disponibilità | Assegna i dischi attualmente non assegnati a un nodo così puoi usarli per l'archiviazione. 
 
 
-| *Recupero dello spazio del volume root* | Spazio volume root del nodo basso | Lo spazio disponibile sul volume root del nodo è insufficiente e potrebbe influire sul normale funzionamento del sistema. | Stato di salute del sistema | Libera spazio sul volume root del nodo eliminando lo snapshot più grande o il file di core dump più grande. Le eliminazioni sono permanenti. 
+| *Elimina l'istantanea più vecchia* | Spazio volume root del nodo basso | Lo spazio disponibile sul volume root del nodo è insufficiente e potrebbe influire sul normale funzionamento del sistema. | Stato di salute del sistema | Elimina lo snapshot più vecchio presente sul volume root del nodo. L'eliminazione è permanente. 
+
+
+| *Elimina core dump* | Spazio volume root del nodo basso | Lo spazio disponibile sul volume root del nodo è insufficiente e potrebbe influire sul normale funzionamento del sistema. | Stato di salute del sistema | Elimina il core dump più grande sul nodo. L'eliminazione è permanente. 
+
+
+| *Abilita AutoSupport protetto* | Trasporto AutoSupport non sicuro | AutoSupport non utilizza HTTPS. | Sicurezza | Imposta il trasporto di AutoSupport su HTTPS. 
+
+
+| *Disabilita Telnet* | Telnet abilitato | Telnet è abilitato. | Sicurezza | Disabilita Telnet. 
+
+
+| *Disabilita le cifrature SSH non sicure* | Impostazioni SSH non sicure | L'SVM consente l'utilizzo di cifrari SSH non sicuri. | Sicurezza | Rimuove i cifrari CBC `aes256-cbc`, `aes192-cbc`, `aes128-cbc`, e `3des-cbc` dalla configurazione SSH di SVM. 
+
+
+| *Disabilita RSH* | RSH abilitato | RSH è abilitato. | Sicurezza | Disabilita RSH. 
+
+
+| *Imposta il banner di accesso* | Banner di accesso non impostato | Il cluster o una SVM non ha un banner di login. | Sicurezza | Imposta il banner di accesso sul messaggio che inserisci. Il messaggio può contenere fino a 512 caratteri. 
+
+
+| *Attiva l'aumento automatico* | '<class>' deriva della classe di storage: autogrow disabilitato | Questo avviso viene generato quando un volume creato dalla classe di archiviazione ''<class>'' presenta una configurazione di crescita diversa da quella raccomandata dalla policy. | Capacità | Ripristina la modalità di crescita del dimensionamento automatico in modo che il volume corrisponda alla sua classe di archiviazione. 
+
+
+| *Attiva l'aumento automatico* | <class> Rilevata deriva del dimensionamento automatico della LUN | Il volume sottostante che ospita questa LUN ha il parametro autosize_mode modificato rispetto al valore previsto 'grow'. | Capacità | Ripristina la modalità di crescita del dimensionamento automatico sul volume che ospita la LUN, in modo che il volume corrisponda alla sua classe di storage. 
+
+
+| *Recupera policy di Snapshot* | Deriva della policy di Snapshot | La policy di Snapshot del volume non corrisponde più al binding richiesto dalla sua classe di storage predefinita. | Protezione dei dati | Riattiva la policy di Snapshot in vigore prima della modifica, se tale policy è nota. Si applica a una classe di storage definita dal sistema. 
 |===

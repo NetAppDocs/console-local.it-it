@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: task-install-console-local-ova.html 
+keywords: install, on-premises installation, vCenter, ESXi, VMware, OVA, deployment size, small, medium, large, NetApp Console local deployment 
+summary: 'Installa la distribuzione locale di NetApp Console in VMware vCenter distribuendo il file OVA da un sistema locale o dall"archivio di contenuti.' 
+---
+= Installa la distribuzione locale di NetApp Console da un file OVA in VMware vCenter
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Implementa la distribuzione locale di NetApp Console in VMware vCenter per mantenere le operazioni di gestione dello storage all'interno dell'infrastruttura della tua organizzazione.
+
+Scarica il file OVA o copia il relativo URL dal NetApp Support Site.
+
+
+
+[[prepare-to-install-netapp-console-local-deployment]]
+== Preparati a installare la distribuzione locale di NetApp Console
+
+Prima dell'installazione, verifica che l'host VM soddisfi i requisiti e che NetApp Console local deployment possa accedere alle reti necessarie. Per utilizzare i servizi dati di NetApp, come NetApp Backup and Recovery, crea le credenziali del cloud provider per NetApp Console local deployment.
+
+
+
+[[choose-a-deployment-size-for-netapp-console-local-deployment]]
+=== Scegli una dimensione di implementazione per la distribuzione locale di NetApp Console
+
+Scegli una dimensione di implementazione in base al numero di sistemi ONTAP, StorageGRID ed E-Series che intendi gestire.
+
+L'host deve avere vCPU e memoria riservate della dimensione che scegli. Puoi passare a una dimensione maggiore in un secondo momento, ma non a una dimensione inferiore. link:task-console-local-increase-vm-size.html["Scopri come aumentare le dimensioni della VM"].
+
+[cols="1,1,1,2"]
+|===
+| Dimensioni di implementazione | vCPU riservate | Memoria riservata | Sistemi che puoi gestire 
+
+
+| Piccolo | 12 | 48 GB | Fino a circa 10 sistemi 
+
+
+| Medio | 16 | 64 GB | Circa 10-40 sistemi 
+
+
+| Grande (Anteprima) | 24 | 80 GB | Da 40 a 80 sistemi 
+|===
+La capacità effettiva dipende dalle dimensioni del sistema e dal carico di lavoro. Contatta il tuo referente commerciale NetApp per ricevere indicazioni sul dimensionamento.
+
+
+NOTE: Large viene fornito come anteprima tecnologica. Con questa offerta in anteprima, NetApp si riserva il diritto di modificare i dettagli dell'offerta, i contenuti e la tempistica prima della disponibilità generale.
+
+
+
+[[review-vmware-host-requirements-for-netapp-console-local-deployment]]
+=== Esamina i requisiti dell'host VMware per la distribuzione locale di NetApp Console
+
+Verifica che l'host soddisfi i requisiti prima di eseguire la distribuzione locale di NetApp Console.
+
+Oltre alle vCPU e alla memoria riservate in base alle dimensioni dell'implementazione, l'host deve soddisfare i seguenti requisiti:
+
+* CPU: le vCPUs per la dimensione della tua distribuzione (riservate)
+* RAM: la memoria per la dimensione della tua implementazione (riservata)
+* Spazio su disco: 900 GB (è consigliato il thick provisioning)
+* vSphere 7.0u3 o superiore, con versione hardware virtuale 19 o superiore
+
+
+[NOTE]
+====
+* CPU e memoria vengono riservate sull'host ESXi all'avvio della VM, non semplicemente allocate. Assicurati che l'host di destinazione abbia disponibile come capacità riservata almeno il numero di vCPU e la quantità di memoria previsti per la dimensione della tua implementazione. Le prenotazioni delle VM esistenti sull'host riducono la capacità disponibile.
+* Il datastore deve soddisfare i requisiti minimi di prestazioni di scrittura su disco: latenze di scrittura fsync p99 ≤ 20 ms e IOPS di scrittura casuale 4K ≥ 200. Una latenza superiore a 50 ms o IOPS inferiori a 30 causano errore di distribuzione.
+* IPv6 non è supportato. È richiesto un indirizzo IPv4 statico.
+* Installa la distribuzione locale di NetApp Console in un ambiente vCenter invece che direttamente su un host ESXi.
+
+
+====
+
+
+[[set-up-network-access-for-netapp-console-local-deployment]]
+=== Configura l'accesso alla rete per la distribuzione locale di NetApp Console
+
+Verifica che la tua rete non utilizzi gli intervalli di indirizzi predefiniti per la comunicazione interna.
+
+Per impostazione predefinita, la distribuzione locale di NetApp Console utilizza gli intervalli 10.42.0.0/16 e 10.43.0.0/16 per le reti interne dei pod e dei servizi. Prima di eseguire la distribuzione, assicurati che questi intervalli non siano assegnati ad altre VM, ambiti DHCP, record DNS o pool VIP del load balancer nelle VLAN utilizzate dalla distribuzione locale di Console. Se lo sono, distribuisci la distribuzione locale di Console e poi modifica i CIDR delle reti dei pod e dei servizi. link:task-console-local-vm-config.html#change-pod-service-network-cidrs["Scopri come modificare i CIDR dei pod e della rete dei servizi"].
+
+Se il tuo ambiente applica una policy firewall esterna alla VM, consulta link:reference-ports-on-prem.html#allowed-inbound-ports["porte in entrata consentite per la distribuzione locale di NetApp Console"].
+
+
+
+[[install-netapp-console-local-deployment-in-vmware-vcenter]]
+== Installa la distribuzione locale di NetApp Console in VMware vCenter
+
+Distribuisci l'OVA preconfigurato nel tuo ambiente VMware vCenter.
+
+
+
+[[download-the-netapp-console-local-deployment-ova]]
+=== Scarica il file OVA per la distribuzione locale di NetApp Console
+
+. Scarica il software di distribuzione locale di Console dall' https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["Sito di supporto NetApp"^].
+
+
+
+
+[[deploy-the-netapp-console-local-deployment-ova-in-vmware-vcenter]]
+=== Distribuisci l'OVA di distribuzione locale di NetApp Console in VMware vCenter
+
+Accedi a VMware vCenter per distribuire la distribuzione locale di NetApp Console.
+
+.Passaggi
+. Se richiesto dal tuo ambiente, carica il certificato autofirmato nell'elenco dei certificati attendibili. Puoi sostituire questo certificato dopo l'installazione.
+. Distribuisci il file OVA da un sistema locale o da un archivio di contenuti.
++
+[cols="1,3"]
+|===
+| Fonte | Passaggi 
+
+
+| Sistema locale  a| 
+.. Fai clic con il pulsante destro del mouse e seleziona *Deploy OVF template...*.
+.. Inserisci l'URL del file OVA oppure individua la sua posizione, quindi seleziona *Avanti*.
+
+
+
+
+| Archivio di contenuti  a| 
+.. Vai al tuo archivio di contenuti e seleziona Console OVA.
+.. Seleziona *Azioni > Nuova VM da questo modello*.
+
+
+|===
+. Completa la procedura guidata di distribuzione del modello OVF.
+. Seleziona un nome e una cartella per la VM, quindi seleziona *Avanti*.
+. Seleziona una risorsa di calcolo, quindi seleziona *Avanti*.
+. Esamina i dettagli del modello, quindi seleziona *Avanti*.
+. Accetta il contratto di licenza, quindi seleziona *Avanti*.
+. Nella sezione *Configurazione*, seleziona la dimensione di distribuzione per il tuo ambiente, quindi seleziona *Avanti*.
+. Scegli un proxy esplicito, un proxy trasparente o nessun proxy.
+. Seleziona un datastore che soddisfi i requisiti dell'host, quindi seleziona *Avanti*.
+. Seleziona una rete IPv4 con accesso outbound agli endpoint richiesti, quindi seleziona *Avanti*.
+. Nella finestra *Personalizza modello*, compilare i seguenti campi:
++
+** *Configurazione della macchina virtuale*
++
+*** *Password di manutenzione*: Imposta la password per l' `maint`utente che può accedere alla console di manutenzione della distribuzione locale di NetApp Console.
+*** *Server NTP*: Specifica uno o più server NTP per la sincronizzazione dell'ora. link:reference-ports-on-prem.html#required-outbound-ntp-port["Scopri la porta NTP outbound necessaria"].
+*** *Nome host*: Inserisci il nome host della VM senza il dominio di ricerca. Ad esempio, inserisci `console10` per l'FQDN `console10.searchdomain.company.com`.
+*** *DNS primario*: Specifica il DNS server primario per la risoluzione dei nomi.
+*** *DNS secondario*: Specifica il DNS server secondario per la risoluzione dei nomi.
+*** *Domini di ricerca*: Specifica il dominio di ricerca utilizzato per risolvere il nome host. Ad esempio, inserisci `searchdomain.company.com` per il FQDN `console10.searchdomain.company.com`.
+*** *Indirizzo IPv4*: Inserisci l'indirizzo IP mappato all'hostname.
+*** *Maschera di sottorete IPv4*: Inserisci la maschera di sottorete per l'indirizzo IPv4.
+*** *Indirizzo gateway IPv4*: Inserisci il gateway per l'indirizzo IPv4.
+
+
+
+
+. Seleziona *Avanti*.
+. Rivedi la pagina *Pronto per il completamento*, quindi seleziona *Fine*.
++
+La barra delle attività di vSphere visualizza l'avanzamento della distribuzione.
+
+. Accendi la macchina virtuale.
+
+
+
+
+[[replace-the-self-signed-certificate-with-a-ca-signed-https-certificate]]
+== Sostituisci il certificato autofirmato con un certificato HTTPS firmato da una CA
+
+Sostituisci il certificato autofirmato predefinito con un certificato HTTPS firmato da un'autorità di certificazione (CA) per soddisfare i requisiti di sicurezza della tua organizzazione.
+
+link:task-install-ca-cert.html["Scopri come installare un certificato HTTPS firmato da un'autorità di certificazione (CA)"].

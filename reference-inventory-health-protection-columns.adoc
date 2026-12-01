@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: reference-inventory-health-protection-columns.html 
+keywords: inventory, health view, protection view, columns, SnapMirror, SMB security, NFS shares, column picker, netapp console local 
+summary: 'Riferimento alle schede e alle colonne degli oggetti disponibili nelle viste dell"inventario Salute e protezione nella distribuzione locale di NetApp Console.' 
+---
+= Colonne dell'inventario Health and Protection nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Esamina quali schede degli oggetti sono disponibili nelle viste di inventario *Health* e *Protection* e quali colonne compaiono per impostazione predefinita o sono disponibili tramite il selettore di colonne.
+
+La colonna *Nome* di ciascuna scheda (o *Percorso di montaggio* nelle condivisioni NFS) è bloccata e sempre visualizzata. Le altre colonne possono essere attivate o disattivate tramite il selettore di colonne. Le colonne predefinite sono visualizzate automaticamente; le colonne disponibili sono disattivate per impostazione predefinita, ma possono essere abilitate.
+
+
+
+[[tab-availability-by-view]]
+== Disponibilità delle schede per vista
+
+[cols="30,20,20"]
+|===
+| Scheda Oggetto | Salute | Protezione 
+
+
+| Sistemi | Abilitato | Abilitato 
+
+
+| SVM | Abilitato | Abilitato 
+
+
+| Volumi | Abilitato | Abilitato 
+
+
+| LUN | Abilitato | Disattivato 
+
+
+| Nodi | Abilitato | Disattivato 
+
+
+| Tier locali | Abilitato | Disattivato 
+
+
+| Condivisioni SMB | Abilitato | Disattivato 
+
+
+| Condivisioni NFS | Abilitato | Disattivato 
+
+
+| Interfacce | Abilitato | Disattivato 
+
+
+| Porte | Abilitato | Disattivato 
+
+
+| Qtree | Disattivato | Disattivato 
+
+
+| Namespace NVMe | Disattivato | Disattivato 
+|===
+Una scheda disattivata (in grigio) non fa parte dell'esperienza di quella visualizzazione.
+
+
+
+[[health-view-columns]]
+== Colonne della vista Health
+
+[cols="20,45,35"]
+|===
+| Scheda | Colonne predefinite | Colonne disponibili 
+
+
+| Sistemi | Stato del cluster, numero di dischi guasti, numero di shelf guasti, porte non attive, coppie HA degradate, avvisi critici attivi, ultimo polling riuscito | Numero di nodi, versione, indirizzo IP 
+
+
+| SVM | Stato SVM, sottotipo, stato operativo e amministrativo, avvisi critici attivi, sistema |  
+
+
+| Volumi | Stato del volume, giunzione montata, stato di integrità di FlexGroup, avvisi critici attivi, VM di storage, sistema |  
+
+
+| LUN | Stato LUN, stato di mappatura, numero di initiator, avvisi critici attivi, volume, VM di storage, sistema | Percorso LUN, nodo 
+
+
+| Nodi | Stato del nodo, stato HA, dischi guasti (di proprietà), porte inattive, allarmi dei sensori, avvisi critici attivi, sistema | Numero di serie, versione del sistema operativo, modello/famiglia 
+
+
+| Tier locali | Stato dell'aggregato, stato del gruppo RAID, dischi guasti coinvolti, nodo proprietario, avvisi critici attivi |  
+
+
+| Condivisioni SMB | Stato della condivisione, percorso di montaggio attivo, stato del volume d'origine, avvisi critici attivi, volume, VM di storage, sistema | Percorso 
+
+
+| Condivisioni NFS | Stato di condivisione, raggiungibilità del mount, policy di esportazione, volume d'origine, VM di storage, sistema, avvisi critici attivi |  
+
+
+| Interfacce | Stato LIF, posizione, posizione iniziale, stato di posizionamento, ruolo, VM di storage, sistema |  
+
+
+| Porte | Tipo, FC WWPN, stato della porta, ruolo, sistema, nodo |  
+|===
+
+NOTE: Health non include lo stato di Plex Resync nei tier locali né una colonna del numero di serie del cluster in Systems. Usa la colonna Serial number nella scheda Nodes per identificare il supporto hardware. Health non include le colonne SMB Security o NFS Security; queste colonne sono disponibili solo nella vista Security.
+
+
+
+[[protection-view-columns]]
+== Colonne della vista Protection
+
+[cols="20,45,35"]
+|===
+| Scheda | Colonne predefinite | Colonne disponibili 
+
+
+| Sistemi | Numero di relazioni, copertura della protezione %, stato di salute peggiore della relazione, MetroCluster protetto |  
+
+
+| SVM | SVM-DR protetto, numero di volumi protetti, copertura della protezione %, sistema |  
+
+
+| Volumi | Protetto, SnapMirror stato, tempo di ritardo, volume di destinazione, conforme a RPO, VM di storage, sistema | SnapMirror tipo 
+|===
+La scheda Volumi mostra una riga per ogni volume. Quando un volume ha più relazioni di SnapMirror, le colonne di protezione riflettono lo stato peggiore tra tali relazioni. Consulta in System Manager i dettagli delle singole relazioni.
+
+Un volume è protetto quando ha una relazione di SnapMirror, una pianificazione abilitata delle copie Snapshot o entrambe.
+
+
+
+[[smb-security-columns]]
+== Colonne di sicurezza SMB
+
+Le colonne di sicurezza SMB sono disponibili solo nella vista *Security*, scheda *SMB shares*:
+
+[cols="45,55"]
+|===
+| Colonne predefinite | Colonne disponibili 
+
+
+| Conteggio ACL, stile di sicurezza, policy di esportazione, percorso, volume, VM di storage, sistema | Directory home, crittografia, enumerazione basata sugli accessi, stato oplock 
+|===
+Il conteggio ACL riflette il numero di voci di controllo degli accessi configurate sulla condivisione, con una riga per ogni condivisione SMB. In System Manager, controlla l'elenco completo delle voci di controllo degli accessi, incluse le autorizzazioni di utenti e gruppi.
+
+
+
+[[nfs-shares-columns-by-view]]
+== Colonne delle condivisioni NFS per visualizzazione
+
+[cols="25,25,50"]
+|===
+| Visualizza | Scheda Condivisioni NFS | Note 
+
+
+| Capacità | Abilitato | Percorso di montaggio, volume d'origine, VM di storage, sistema, policy di esportazione, stato di condivisione, capacità dati disponibile, capacità dati totale. Disponibili: raggiungibilità del montaggio, percorso di giunzione. 
+
+
+| Sicurezza | Abilitato | Colonne di sicurezza NFS: indice della regola di esportazione, corrispondenza client, accesso di sola lettura/lettura-scrittura, protocolli di accesso, stile di sicurezza, permessi UNIX, policy di esportazione. Disponibili: volume d'origine, VM di storage, sistema. 
+
+
+| Salute | Abilitato | Solo informazioni operative e di raggiungibilità. Vedi le colonne della vista Stato di salute. 
+
+
+| Prestazioni | Disattivato |  
+
+
+| Protezione | Disattivato |  
+
+
+| Tutte le dimensioni | Abilitato | Mostra l'unione delle colonne Capacità, Integrità e Sicurezza per le condivisioni NFS. 
+|===
+Le colonne di sicurezza NFS, come l'indice della regola di esportazione e le autorizzazioni UNIX, vengono visualizzate solo nella vista Sicurezza. La vista Integrità per le condivisioni NFS mostra solo informazioni operative e di raggiungibilità.

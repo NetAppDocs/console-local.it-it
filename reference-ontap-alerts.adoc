@@ -29,7 +29,7 @@ Lo stesso avviso EMS può apparire come Critico, Avviso o Informazione, a second
 * *Altro*: Passato così com'è
 
 
-La mappatura dinamica ti permette di far emettere a una singola regola di allerta diversi livelli di gravità a seconda del contesto di esecuzione dell'evento EMS.
+La mappatura dinamica consente a un singolo monitor di avviso di emettere diversi livelli di gravità a seconda del contesto di esecuzione dell'evento EMS.
 
 Le sezioni seguenti raggruppano gli avvisi per categoria di impatto e ordinano ciascuna tabella alfabeticamente per nome dell'avviso.
 

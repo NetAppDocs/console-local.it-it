@@ -72,5 +72,8 @@ Analisi della capacità:: Visualizza come lo spazio fisico e lo spazio disponibi
 
 Usa l'interruttore di previsione in ogni sezione di analisi per estendere la timeline del grafico oltre il momento attuale e proiettare i valori futuri in base alla tendenza osservata. Una linea tratteggiata distingue i valori previsti dai dati reali. L'analizzatore mostra anche un messaggio di insight quando la previsione indica che è probabile il superamento di una soglia, insieme a una stima del tempo al superamento.
 
+
+NOTE: Se hai effettuato la migrazione da Active IQ Unified Manager, alcuni grafici mostrano la cronologia importata. link:reference-aiqum-metrics-mapping.html["Scopri quali grafici mostrano i dati storici importati e quali dati storici non vengono trasferiti."]
+
 .Informazioni correlate
 link:task-analyzer-volume-latency-investigate.html["Indaga sull'alta latenza su un volume"]. link:task-analyzer-volume-throughput-investigate.html["Analizza la domanda di throughput elevato su un volume"]. link:task-analyzer-volume-capacity-investigate.html["Esamina la crescita della capacità su un volume"]. link:reference-workload-analyzer-metrics.html["Scopri le metriche di Workload Analyzer nella distribuzione locale di NetApp Console"].

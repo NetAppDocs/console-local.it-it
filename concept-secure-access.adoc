@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-secure-access.html 
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local 
-summary: 'Scopri le opzioni di sicurezza disponibili nella distribuzione locale della NetApp Console, tra cui l"integrazione con Active Directory e l"autenticazione a più fattori.' 
+summary: 'Scopri come i certificati HTTPS, l"integrazione con Active Directory e l"autenticazione a più fattori proteggono l"accesso alla distribuzione locale di NetApp Console.' 
 ---
 = Scopri l'accesso sicuro alla distribuzione locale della NetApp Console
 :hardbreaks:
@@ -14,7 +14,16 @@ summary: 'Scopri le opzioni di sicurezza disponibili nella distribuzione locale 
 
 
 [role="lead"]
-NetApp Console la distribuzione locale offre più livelli di sicurezza per proteggere il tuo ambiente di gestione dello storage e controllare chi può accedervi.
+Utilizza i livelli di sicurezza nella distribuzione locale di NetApp Console per proteggere l'ambiente di gestione dello storage e controllare chi può accedervi.
+
+
+
+[[use-a-ca-signed-https-certificate-for-console-access]]
+== Usa un certificato HTTPS firmato da una CA per l'accesso a Console
+
+Per impostazione predefinita, la distribuzione locale di NetApp Console utilizza un certificato autofirmato per l'accesso HTTPS. Se la tua organizzazione richiede un certificato firmato da una CA, puoi installarne uno o rinnovare un certificato esistente.
+
+link:task-install-ca-cert.html["Installa o rinnova un certificato HTTPS firmato da un'autorità di certificazione (CA)"].
 
 
 
@@ -56,4 +65,10 @@ Utilizza il controllo degli accessi in base al ruolo per definire cosa ogni memb
 
 Monitora tutte le attività degli utenti (inclusi gli utenti API e degli account di servizio) nella distribuzione locale della NetApp Console per indagini di conformità e sicurezza.
 
+Utilizza i webhook per inviare i record di audit ad applicazioni esterne configurate per notificare il tuo team o avviare flussi di lavoro di follow-up.
+
 link:task-audit-console-activity.html["Visualizza i registri di controllo per la distribuzione locale di NetApp Console"].
+
+Se il tuo ruolo ti consente di visualizzare la pagina Audit, individua i flussi di lavoro di Console assistant e rivedi i relativi consigli di sistema link:task-audit-console-activity.html#review-console-assistant-workflows["Rivedi i flussi di lavoro dell'assistente Console"].
+
+link:reference-audit-actions-services.html["Scopri i servizi, le azioni e le colonne nella pagina di Audit"].

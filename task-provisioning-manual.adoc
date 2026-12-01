@@ -24,9 +24,10 @@ Super amministratore, amministratore dell'organizzazione, amministratore di cart
 [[provision-a-volume]]
 == Effettua il provisioning di un volume
 
+Esegui il provisioning di un volume per gestire e proteggere i file e usare funzionalità come snapshot, tiering e ottimizzazione delle prestazioni. Puoi associare il volume a una classe di storage per applicare criteri relativi a prestazioni, protezione e capacità.
+
 .Passaggi
-. Seleziona *Storage > Management*.
-. Seleziona *Fleets*.
+. Seleziona *Storage > Fleets*.
 . Seleziona la flotta in cui vuoi effettuare il provisioning.
 . Seleziona *Aggiungi*.
 . Dal menu, seleziona *Volume*.
@@ -39,27 +40,45 @@ Super amministratore, amministratore dell'organizzazione, amministratore di cart
 
 . Nella sezione *Dettagli di sistema*:
 +
-.. Seleziona un sistema tra quelli idonei per la flotta selezionata.
+.. Se hai selezionato una classe di archiviazione, scegli una delle seguenti opzioni:
++
+*** *Seleziona tra le opzioni più consigliate* per visualizzare fino a tre sistemi più adatti, classificati in base alla corrispondenza con le policy della classe di storage. Seleziona l'icona informativa accanto a un sistema per scoprire perché è stato consigliato.
+*** *Seleziona tra tutti i sistemi idonei* per visualizzare tutti i sistemi che soddisfano i requisiti minimi di capacità.
++
+Se non hai selezionato una classe di storage, tutti i sistemi della flotta sono elencati senza alcuna classificazione.
+
+
+
+.. Seleziona un sistema.
 .. Seleziona una storage VM.
++
+
+NOTE: La macchina virtuale di archiviazione selezionata determina quali protocolli sono disponibili in *Dettagli host (NAS)*. Se la macchina virtuale di archiviazione non supporta NFS o SMB/CIFS, la casella di controllo corrispondente non è disponibile.
+
 
 
 . In *Dettagli host (NAS)*, scegli come gli host accedono al volume:
 +
-.. Esportazione tramite NFS (le policy di esportazione controllano quali host NFS possono accedere al volume)
-.. Condividi tramite SMB/CIFS
+.. Per l'accesso NFS, seleziona la casella di controllo *Esporta tramite NFS*, quindi scegli *Crea nuova policy* e immetti un elenco di indirizzi IP o nomi host dei client, oppure scegli *Seleziona policy esistente* e seleziona una policy di esportazione dal menu a discesa.
+.. Per l'accesso SMB/CIFS, seleziona la casella di controllo *Condividi tramite SMB/CIFS*, quindi immetti un nome di condivisione, specifica gli utenti o i gruppi a cui concedere l'accesso e seleziona un livello di autorizzazione (Controllo completo, Lettura+scrittura, Sola lettura o Nessun accesso).
 
 
+. (Facoltativo) Applica una o più etichette al volume per registrare il contesto aziendale, ad esempio l'applicazione o l'ambiente. I dettagli del sistema mostrano le etichette già presenti nel sistema padre. Le etichette che applichi in questo passaggio vengono aggiunte al volume. Per ulteriori informazioni, vedi link:task-labels-manage.html["Gestisci le etichette"].
 . Seleziona *Aggiungi*.
 
+
+.Risultato
+La creazione dei volumi viene eseguita come processo in background. Una notifica conferma quando il processo si avvia e la tabella dei volumi si aggiorna automaticamente quando il volume viene creato. Se la creazione non riesce o supera il timeout, una notifica te lo segnala.
 
 
 
 [[provision-a-lun]]
 == Effettua il provisioning di un LUN
 
+Le LUN forniscono storage a blocchi dedicato su un volume, offrendo agli host uno spazio veloce e affidabile per database e macchine virtuali. Puoi associare le LUN a una classe di storage per applicare criteri di prestazioni, protezione e capacità.
+
 .Passaggi
-. Seleziona *Storage > Management*.
-. Seleziona *Fleets*.
+. Seleziona *Storage > Fleets*.
 . Seleziona la flotta in cui vuoi effettuare il provisioning.
 . Seleziona *Aggiungi*.
 . Dal menu, seleziona *LUN*.
@@ -73,15 +92,34 @@ Super amministratore, amministratore dell'organizzazione, amministratore di cart
 
 . Nella sezione *Dettagli di sistema*:
 +
-.. Seleziona un sistema (se richiesto).
+.. Se hai selezionato una classe di archiviazione, scegli una delle seguenti opzioni:
++
+*** *Seleziona tra le opzioni più consigliate* per visualizzare fino a tre sistemi più adatti, classificati in base alla corrispondenza con le policy della classe di storage. Seleziona l'icona informativa accanto a un sistema per scoprire perché è stato consigliato.
+*** *Seleziona tra tutti i sistemi idonei* per visualizzare tutti i sistemi che soddisfano i requisiti minimi di capacità.
++
+Se non hai selezionato una classe di storage, tutti i sistemi della flotta sono elencati senza alcuna classificazione.
+
+
+
+.. Seleziona un sistema.
 .. Seleziona una storage VM.
 
 
-. Nella sezione *Dettagli host (SAN)*, scegli come gli host accedono al volume:
+. In *Dettagli host (SAN)*, scegli come gli host accedono alle LUN:
 +
-.. Scegli il sistema operativo host (ad esempio, Windows o Linux) per impostare i valori predefiniti consigliati per l'allineamento delle LUN e la dimensione dei blocchi.
-.. Scegli il gruppo di mappatura host per controllare quali iniziatori possono accedere alle LUN.
+.. Scegli il sistema operativo host (ad esempio, Windows o Linux). Se per quel sistema operativo viene visualizzato il campo *Formato LUN*, seleziona un formato. Questo campo viene visualizzato solo per i sistemi operativi con più opzioni di formato; per gli altri sistemi operativi, il formato viene impostato automaticamente.
+.. In *Host mapping*, scegli come mappare gli initiator alle LUN:
++
+... *Gruppo initiator esistente*: Seleziona un gruppo initiator esistente dalla tabella.
+... *Nuovo gruppo che utilizza un gruppo initiator esistente*: Seleziona uno o più gruppi initiator esistenti, quindi immetti un nome per il nuovo gruppo initiator.
+... *Crea un nuovo gruppo initiator*: Inserisci un nome per il nuovo gruppo initiator, quindi seleziona gli initiator dall'elenco rilevato oppure inseriscili manualmente.
 
 
+
+
+. (Facoltativo) Applica una o più etichette alle LUN per registrare il contesto aziendale, ad esempio l'applicazione o l'ambiente. Un'etichetta applicata a una LUN rimane solo su quella LUN; se questo flusso di lavoro crea anche il volume d'origine della LUN, il nuovo volume non riceve le etichette della LUN. Per etichettare quel volume, seleziona *Aggiungi*, quindi seleziona *Volume* oppure aggiungi l'etichetta da *Inventario*. Per ulteriori informazioni, consulta link:task-labels-manage.html["Gestisci le etichette"].
 . Seleziona *Aggiungi*.
 
+
+.Risultato
+La creazione delle LUN viene eseguita come processo in background. Una notifica conferma l'avvio del processo e la tabella delle LUN si aggiorna automaticamente quando le LUN vengono create. Se la creazione non riesce o va in timeout, una notifica te lo segnala.

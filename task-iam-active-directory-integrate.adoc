@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-active-directory-integrate.html 
-keywords: AD, Active Directory, LDAP, directory services, directory users, authentication, user management, netapp console 
-summary: 'Integra la distribuzione locale di NetApp Console con Active Directory per l"accesso e la ricerca degli utenti basati su directory.' 
+keywords: AD, Active Directory, LDAP, LDAPS, directory services, directory users, federated groups, domain controller, high availability, search base, UPN, bind DN, authentication, user management, netapp console 
+summary: 'Collega Active Directory in modo che gli utenti della directory accedano alla distribuzione locale di NetApp Console, con domain controller di backup e basi di ricerca limitate alle tue unità organizzative (OU).' 
 ---
 = Integra NetApp Console distribuzione locale con Active Directory
 :hardbreaks:
@@ -14,19 +14,14 @@ summary: 'Integra la distribuzione locale di NetApp Console con Active Directory
 
 
 [role="lead"]
-Integra la distribuzione locale di NetApp Console con Active Directory per l'accesso e la ricerca degli utenti basati su directory. Usa il tuo servizio di directory per autenticare gli utenti, poi assegna l'accesso a quegli utenti nella distribuzione locale di NetApp Console.
+Collega Active Directory in modo che gli utenti della directory possano accedere alla distribuzione locale di NetApp Console con le proprie credenziali esistenti.
 
 .Ruoli di accesso richiesti
-Super amministratore o amministratore dell'organizzazione. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
-
-Quando integri Active Directory, la distribuzione locale di Console autentica gli utenti tramite la tua directory esistente. Dopo che hai aggiunto un utente alla directory, assegna i ruoli di accesso di Console per controllare a cosa può accedere quell'utente.
-
-L'integrazione con Active Directory ti aiuta anche a soddisfare i requisiti di conformità applicando i controlli, le tracce di controllo e le policy esistenti all'accesso alla distribuzione locale della Console.
+Super admin, Organization admin o Federation admin. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
 
 [NOTE]
 ====
-* L'integrazione con Active Directory non crea gruppi federati, non sincronizza le assegnazioni tra directory e gruppi e non concede automaticamente l'accesso. Gli amministratori continuano ad aggiungere utenti di directory all'organizzazione e ad assegnare ruoli nella distribuzione locale della Console.
-* È supportata una sola integrazione con Active Directory alla volta. Una volta configurata un'integrazione, il pulsante *Aggiungi integrazione* viene disabilitato. Per passare a una directory diversa, disabilita o elimina prima l'integrazione esistente.
+* La distribuzione locale di Console supporta una sola integrazione con Active Directory alla volta. Dopo aver configurato un'integrazione, la distribuzione locale di Console disabilita il pulsante *Connect Active Directory*.
 * Gli utenti della directory non configurano né utilizzano l'autenticazione a più fattori (MFA). La distribuzione locale della console supporta l'MFA solo per gli utenti locali. link:task-manage-member-security.html["Scopri come gestire le impostazioni di sicurezza dei membri"].
 
 
@@ -36,51 +31,84 @@ L'integrazione con Active Directory ti aiuta anche a soddisfare i requisiti di c
 [[before-you-begin]]
 == Prima di iniziare
 
-Prima di integrare Active Directory, verifica di avere:
+Raccogli i dettagli della tua directory e conferma l'accesso alla rete in modo che il test di connessione possa raggiungere il tuo domain controller.
 
-* Un dominio Active Directory e le credenziali che possono interrogare la directory
-* L'indirizzo del LDAP server e il nome distinto di base (DN) per l'albero della directory
-* Accesso di rete dal deployment locale della Console al LDAP server sulla porta 389 (LDAP) o 636 (LDAPS)
-* Certificati SSL/TLS, se prevedi di utilizzare LDAPS
+* Il nome host, il fully qualified domain name (FQDN) o l'indirizzo IP del tuo domain controller primario e di qualsiasi domain controller di backup
+* Il nome principale utente (UPN) o Bind DN e la password di un account che può interrogare la directory
+* I nomi distinti (DN) delle unità organizzative (OU) che contengono i tuoi utenti e gruppi, se vuoi limitare le ricerche a specifiche OU
+* Accesso di rete dalla distribuzione locale di Console ai domain controller sulla porta 636 (LDAPS) o 389 (LDAP)
+* I certificati SSL/TLS usati dal tuo LDAP server, poiché *Usa SSL/TLS* è selezionato per impostazione predefinita
 
+
+
+
+[[connect-active-directory]]
+== Connetti Active Directory
+
+Collega la distribuzione locale di Connect Console ai domain controller e alle basi di ricerca in modo che trovi gli utenti e i gruppi che intendi aggiungere.
 
 .Passaggi
 . Seleziona *Amministrazione > Identità e accesso*.
-. Seleziona *Directory services* per aprire la pagina Federations.
-. Seleziona *Aggiungi integrazione*.
-. Inserisci i dettagli di connessione per il tuo server Active Directory:
+. Seleziona *Servizi di directory*.
+. Seleziona *Connect Active Directory*.
+. Nella sezione *Domain controllers*, inserisci i dettagli di connessione:
 +
-** Un nome descrittivo per l'integrazione.
-** L'host LDAP: nome host o indirizzo IP del LDAP server. Per più server, inserisci quello principale.
-** La porta: 389 per LDAP o 636 per LDAPS.
+** Un nome per la connessione.
+** Il primary domain controller: il nome host, l'FQDN o l'indirizzo IP del tuo primary domain controller.
+** Opzionale: un backup domain controller. Seleziona *Add domain controller* e immetti il nome host, il FQDN o l'indirizzo IP. La distribuzione locale della console prova il domain controller successivo quando il domain controller primario non risponde.
+** *Usa SSL/TLS*: Selezionato per impostazione predefinita, utilizza LDAPS sulla porta 636. Verifica che il tuo LDAP server supporti LDAPS e che la distribuzione locale di Console possa accedere ai certificati necessari. Per utilizzare invece LDAP sulla porta 389, deseleziona la casella di controllo.
 ** Il *timeout di connessione* in millisecondi. Il valore predefinito è 1000 ms.
 
 
-. Seleziona *Usa SSL/TLS* per utilizzare LDAPS. Verifica che il tuo LDAP server supporti LDAPS e che la Console possa accedere ai certificati necessari.
-. Verifica la connessione. Se non riesce, controlla l'host LDAP, la porta, la connettività di rete e i certificati SSL/TLS.
-. Dopo che il test ha esito positivo, inserisci la directory e i dettagli dell'utente:
+. Seleziona *Verifica connessione*. Se la verifica non va a buon fine, controlla l'host LDAP, la porta, la connettività di rete e i certificati SSL/TLS.
+. Nella sezione *Autenticazione della directory*, immetti il nome principale utente (UPN) o il Bind DN di un account autorizzato a interrogare la directory e la password di tale account.
+. Seleziona *Authenticate*.
+. Nella sezione *Base di ricerca*, specifica dove la distribuzione locale di Console cerca utenti e gruppi in Active Directory:
 +
-** *Associazione DN di base*: Inserisci il Bind DN per l'account LDAP/AD che questa app userà per connettersi alla directory e inserisci la Bind credential (password) per quell'account. NetApp Console usa questi dettagli per associarsi a LDAP e convalidare la connessione.
-** *DN utente*: un account utente con l'autorizzazione a interrogare la directory. Ad esempio,  `CN=ldap-reader,OU=Service Accounts,DC=example,DC=com`.
+** *Base di ricerca utenti*: la distribuzione locale di Console inserisce la radice del tuo dominio. Per limitare le ricerche a specifiche OU, sostituiscila con il DN dell'OU o del container in cui si trovano i tuoi account utente. Ad esempio, `OU=Users,DC=example,DC=com`. Per aggiungere un'altra OU, seleziona *Aggiungi base di ricerca utenti*.
+** *Base di ricerca dei gruppi*: Facoltativo. Inserisci il DN dell'OU o del container in cui si trovano i tuoi gruppi. Per aggiungere un'altra OU, seleziona *Aggiungi base di ricerca dei gruppi*.
 
 
-. Seleziona *Aggiungi* per salvare l'integrazione.
+. Seleziona *Cerca* per verificare che la base di ricerca trovi gli utenti o i gruppi che ti aspetti.
+. Seleziona *Connetti* per salvare l'integrazione.
 
 
 .Dopo aver finito
-Dopo aver salvato l'integrazione, aggiungi gli utenti della directory alla tua organizzazione e assegna loro i ruoli. Devi configurare e abilitare almeno un'integrazione con Active Directory prima di poter aggiungere utenti della directory. link:task-iam-manage-members-permissions.html["Scopri come aggiungere utenti alla directory e assegnare ruoli"].
+* Aggiungi utenti della directory e gruppi federati alla tua organizzazione e assegna loro ruoli. Puoi assegnare ruoli a un gruppo federato quando il gruppo si trova nelle basi di ricerca che hai configurato. Gli utenti della directory compaiono nella pagina *Members* con il tipo di utente *Remote*. link:task-iam-manage-members-permissions.html["Scopri come aggiungere utenti della directory e gruppi federati e assegnare ruoli"].
+* Abilita l'utente amministratore locale in modo da mantenere l'accesso di emergenza nel caso in cui Active Directory non sia disponibile link:task-iam-activate-local-admin-account.html["Scopri come abilitare l'utente amministratore locale"].
+
+
+
+
+[[update-an-active-directory-integration]]
+== Aggiornare un'integrazione di Active Directory
+
+Aggiorna l'integrazione con Active Directory quando la directory subisce delle modifiche, in modo che gli utenti della directory possano continuare ad accedere.
+
+.Passaggi
+. Seleziona *Amministrazione > Identità e accesso*.
+. Seleziona *Servizi di directory*.
+. Nell'elenco delle integrazioni, individua l'integrazione e seleziona il menu Azioni image:icon-action.png["Un'icona composta da tre punti affiancati"] per quella riga.
+. Seleziona *Modifica*.
+. Modifica le impostazioni necessarie, come i backup domain controller, le credenziali, l'impostazione SSL/TLS, il timeout o le basi di ricerca. Non puoi modificare il primary domain controller.
+. Seleziona *Verifica connessione*, quindi seleziona *Autentica*. Devi ripetere la verifica e l'autenticazione dopo ogni modifica.
+. Salva le modifiche.
+
+
+
+NOTE: Per utilizzare un domain controller primario diverso, elimina l'integrazione e poi aggiungine uno nuovo. link:task-iam-active-directory-integrate.html#delete-an-active-directory-integration["Scopri come eliminare un'integrazione di Active Directory"].
 
 
 
 [[disable-or-enable-an-active-directory-integration]]
 == Disabilita o abilita l'integrazione con Active Directory
 
-Disabilita un'integrazione per sospendere temporaneamente l'autenticazione basata su directory senza eliminare la configurazione. Quando disabiliti un servizio di directory, gli utenti della directory non possono accedere tramite la directory.
+Disabilita un'integrazione per sospendere temporaneamente l'accesso basato su directory senza eliminare la configurazione.
 
 .Passaggi
 . Seleziona *Amministrazione > Identità e accesso*.
-. Seleziona *Directory services* per aprire la pagina Federations.
-. Nell'elenco delle integrazioni, individua l'integrazione e seleziona il menu delle azioni per quella riga.
+. Seleziona *Servizi di directory*.
+. Nell'elenco delle integrazioni, individua l'integrazione e seleziona il menu Azioni image:icon-action.png["Un'icona composta da tre punti affiancati"] per quella riga.
 . Seleziona *Disabilita* per sospendere l'integrazione oppure *Abilita* per ripristinarla.
 
 
@@ -89,11 +117,14 @@ Disabilita un'integrazione per sospendere temporaneamente l'autenticazione basat
 [[delete-an-active-directory-integration]]
 == Elimina un'integrazione di Active Directory
 
-Elimina un'integrazione per rimuovere definitivamente la configurazione del servizio di directory. Prima di eliminarla, controlla eventuali avvisi sugli utenti della directory collegati all'integrazione, perché il loro accesso sarà influenzato.
+Elimina un'integrazione per rimuovere definitivamente la configurazione del servizio di directory.
+
+
+NOTE: Prima di eliminare l'integrazione, elimina gli utenti della directory dalla distribuzione locale di Console. In caso contrario, questi utenti risulteranno orfani e non potranno accedere. link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Scopri come eliminare un membro"].
 
 .Passaggi
 . Seleziona *Amministrazione > Identità e accesso*.
-. Seleziona *Directory services* per aprire la pagina Federations.
-. Nell'elenco delle integrazioni, individua l'integrazione e seleziona il menu delle azioni per quella riga.
+. Seleziona *Servizi di directory*.
+. Nell'elenco delle integrazioni, individua l'integrazione e seleziona il menu Azioni image:icon-action.png["Un'icona composta da tre punti affiancati"] per quella riga.
 . Seleziona *Elimina* e conferma l'eliminazione.
 

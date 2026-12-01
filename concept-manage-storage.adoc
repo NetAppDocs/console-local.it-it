@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-manage-storage.html 
 keywords: fleet management, folders, fleets, storage management, storage classes, provisioning, netapp console local 
-summary: Scopri come funzionano la gestione della flotta e la gestione dello storage nella distribuzione locale di NetApp Console, inclusi gerarchia, controllo degli accessi, standard e metodi di provisioning. 
+summary: Scopri come funzionano la gestione della flotta e la gestione dello storage nella distribuzione locale di NetApp Console, inclusi gerarchia, controllo degli accessi, standard e provisioning. 
 ---
 = Scopri la gestione della flotta nella distribuzione locale di NetApp Console
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Scopri come funzionano la gestione della flotta e la gestione dello sto
 
 
 [role="lead"]
-La gestione della flotta nella distribuzione locale di NetApp Console è la pratica di organizzare i sistemi di storage in gruppi logici così puoi applicare criteri coerenti, controllare l'accesso e monitorare lo stato di salute tra i cluster correlati. Invece di gestire ogni cluster in modo indipendente, la gestione della flotta ti permette di trattare la flotta come un pool comune di risorse per supportare i tuoi obiettivi di storage dei dati.
+Organizza i sistemi di storage in flotte nella distribuzione locale di NetApp Console in modo da poter applicare criteri coerenti, controllare l'accesso e monitorare lo stato di integrità nei cluster correlati, anziché gestire ciascun cluster in modo indipendente.
 
 Con la crescita del tuo ambiente di storage, la gestione dei singoli cluster diventa impraticabile. La gestione della flotta risolve questo problema offrendoti un modo strutturato per raggruppare i sistemi correlati, delegare le responsabilità e garantire che ogni cluster operi secondo gli stessi standard.
 
@@ -81,11 +81,11 @@ La distribuzione locale della Console offre il monitoraggio dello stato e delle 
 [[how-storage-management-works]]
 == Come funziona la gestione dello storage
 
-La gestione dello storage consiste nel definire gli standard di storage, applicarli in modo coerente e gestire i carichi di lavoro in modo che rimangano allineati nel tempo. Nella distribuzione locale di Console, questi standard sono espressi come policy di classe di storage e classi di storage, con ambito alle fleet, e applicati tramite flussi di lavoro di provisioning gestiti da RBAC e audit logging.
+La gestione dello storage consiste nel definire gli standard di storage, applicarli in modo coerente e gestire i carichi di lavoro affinché rimangano allineati nel tempo. Nella distribuzione locale di Console, questi standard sono espressi come policy di classe di storage e classi di storage e li applichi quando esegui il provisioning di un volume o di una LUN, oppure quando associ una classe a un volume già esistente. Il provisioning rimane all'interno delle flotte a cui puoi accedere ed è regolato da RBAC e dalla registrazione di audit.
 
 La distribuzione locale della Console collega quattro concetti in un unico flusso di lavoro:
 
-* Le *flotte* definiscono l'ambito in cui gestisci lo storage. Una flotta raggruppa i sistemi così puoi controllare l'accesso, applicare standard in modo coerente e gestire le risorse come un'unica unità.
+* Le *flotte* definiscono l'ambito in cui gestisci lo storage. Una flotta raggruppa i sistemi in modo che tu possa controllare l'accesso e gestire questi sistemi come un'unica unità.
 * Le *politiche di classe di storage* definiscono gli standard come elementi costitutivi riutilizzabili (prestazioni, capacità, sicurezza, protezione dei dati).
 * *Storage classes* esprimono l'intento del carico di lavoro. Una storage class è un modello denominato assemblato da una o più policy.
 * I flussi di lavoro di provisioning creano storage entro limiti predefiniti. Flussi di lavoro diversi prendono decisioni di configurazione in modo differente, ma tutti possono imporre classi di storage e restano governati da RBAC e audit logging.
@@ -99,8 +99,10 @@ La distribuzione locale della Console collega quattro concetti in un unico fluss
 La distribuzione locale della console supporta tre approcci di provisioning, tutti regolati da RBAC, audit logging e standard di storage class:
 
 * *Provisioning manuale* - Selezioni il sistema di destinazione e specifichi direttamente i dettagli di configurazione. Usa questa opzione quando hai bisogno di un controllo esplicito sulla selezione e configurazione del sistema.
+
+
 * *Provisioning automatizzato* - Fornisci i dati relativi al carico di lavoro e, facoltativamente, selezioni una classe di storage. La distribuzione locale tramite NetApp Console consiglia il posizionamento più adatto e applica le impostazioni basate sulla classe per ridurre le decisioni manuali.
-* *Provisioning assistito dall'AI (agentic)* - Descrivi ciò di cui hai bisogno in linguaggio naturale. La distribuzione locale tramite NetApp Console propone un piano vincolato da RBAC e classi di storage, quindi esegue il provisioning solo dopo che hai revisionato e approvato.
+* *Provisioning assistito dall'IA (agentic)* - Descrivi ciò di cui hai bisogno in linguaggio naturale. La distribuzione locale di Console propone un piano vincolato da RBAC e classi di storage, quindi ne esegue il provisioning. Scegli se approvare prima il piano o lasciare che l'assistente proceda senza chiedertelo.
 
 
 

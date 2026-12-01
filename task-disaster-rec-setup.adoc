@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: task-disaster-rec-setup.html 
+keywords: disaster recovery, set up, get started, license, BYOL, roles, replication plans, failover, failback, data services, netapp console local 
+summary: Configura NetApp Disaster Recovery nella distribuzione locale di NetApp Console assegnando i ruoli, aggiungendo una licenza e quindi configurando e utilizzando il servizio. 
+---
+= Configura NetApp Disaster Recovery nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Utilizza NetApp Disaster Recovery per proteggere le tue applicazioni VMware e Kubernetes e ripristinarle rapidamente dopo un'interruzione, un guasto o una manutenzione pianificata. Assegna i ruoli e aggiungi una licenza nella distribuzione locale di NetApp Console, quindi configura la replica e il ripristino nel servizio.
+
+.Ruoli di accesso richiesti
+Organization admin o Super admin per assegnare ruoli e aggiungere una licenza link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+
+
+
+[[control-who-can-use-disaster-recovery-in-console-local-deployment]]
+== Controlla chi può utilizzare Disaster Recovery nella distribuzione locale di Console
+
+Assegna a ciascun membro l'accesso a Disaster Recovery necessario per le sue attività di ripristino, in modo che possa lavorare nel servizio.
+
+* Scegli il ruolo di Disaster Recovery che corrisponde alle mansioni di recupero di ciascun membro link:reference-iam-disaster-rec-roles.html["Rivedi i ruoli di Disaster Recovery"].
+* Assegna il ruolo a livello di organizzazione, cartella o flotta. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Scopri come aggiungere un ruolo di accesso a un membro"].
+
+
+
+
+[[license-disaster-recovery-in-console-local-deployment]]
+== Concedi in licenza Disaster Recovery nella distribuzione locale di Console
+
+Aggiungi una licenza di Disaster Recovery alla distribuzione locale di Console per poter utilizzare il servizio.
+
+Disaster Recovery supporta solo le licenze bring-your-own-license (BYOL).
+
+* Carica il file di licenza nella distribuzione locale di Console. link:task-manage-licenses.html#add-a-license["Scopri come aggiungere una licenza"].
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["Scopri di più sulle licenze di Disaster Recovery"^].
+
+
+
+
+[[protect-and-recover-workloads-with-disaster-recovery]]
+== Proteggi e ripristina i carichi di lavoro con il Disaster Recovery
+
+Configura la replica e ripristina i tuoi carichi di lavoro nel servizio, così le tue applicazioni restano protette.
+
+La distribuzione locale di Console non utilizza un agente Console. Salta il prerequisito dell'agente Console nella documentazione di Disaster Recovery.
+
+* Prepara il tuo ambiente, crea piani di replica e ripristina i carichi di lavoro. https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-quick-start.html["Scopri come configurare e ripristinare i carichi di lavoro"^].
+

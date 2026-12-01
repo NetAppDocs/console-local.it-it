@@ -27,5 +27,5 @@ Il provisioning automatizzato in genere seleziona la collocazione più adatta tr
 == Prima di iniziare
 
 * Assicurati che almeno un cluster ONTAP sia stato rilevato nella flotta di destinazione.
-* Se vuoi ottenere risultati basati sulla classe, assicurati che la storage class esista e sia associata alla fleet.
+* Se vuoi risultati basati sulla classe, assicurati che la classe di storage esista.
 

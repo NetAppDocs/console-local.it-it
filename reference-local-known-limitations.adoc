@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: reference-local-known-limitations.html 
-keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, IP range 
+keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, blocked ports, firewall 
 summary: Riferimento per le limitazioni note nella distribuzione locale di NetApp Console. 
 ---
 = Limitazioni note nella distribuzione locale di NetApp Console
@@ -23,26 +23,28 @@ Le limitazioni note identificano le piattaforme, i dispositivi o le funzioni non
 
 
 
-[[possible-conflict-with-ip-addresses-in-the-10-42-0-016-and-10-43-0-016-ranges]]
-=== Possibile conflitto con indirizzi IP negli intervalli 10.42.0.0/16 e 10.43.0.0/16
+[[inbound-access-is-limited-to-approved-ports]]
+=== L'accesso in entrata è limitato alle porte autorizzate
 
-NetApp Console local deployment utilizza uno spazio di indirizzi fisso per la comunicazione tra i servizi. Gli intervalli IP 10.42.0.0/16 e 10.43.0.0/16 sono utilizzati per la rete interna. Prima di distribuire Console local deployment, assicurati che questi intervalli IP non siano assegnati ad altre istanze di macchine virtuali, ambiti DHCP, record DNS o pool VIP del bilanciatore di carico sulle VLAN rese disponibili per Console local deployment.
+A partire dalla versione 5.1.0, le nuove installazioni e gli aggiornamenti della distribuzione locale di Console consentono l'accesso in entrata solo sulle porte approvate e bloccano tutto il resto del traffico in entrata. NetApp non supporta eccezioni all'elenco delle porte consentite in entrata. Le integrazioni o i processi di gestione che dipendono da porte bloccate smettono di funzionare dopo l'installazione o l'aggiornamento.
 
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Scopri come modificare l'indirizzo IP delle interfacce della VM."^]
+Prima di procedere con l'aggiornamento, sposta le dipendenze su porte sicure approvate. Utilizza HTTPS sulla porta TCP 443 per accedere all'interfaccia web.
+
+Esamina link:reference-ports-on-prem.html#allowed-inbound-ports["porte in entrata consentite"] e link:reference-ports-on-prem.html#blocked-inbound-ports["porte in entrata bloccate"] per la distribuzione locale di Console.
 
 
 
 [[shared-linux-hosts-are-not-supported]]
 === Gli host Linux condivisi non sono supportati
 
-NetApp Console la distribuzione locale non è supportata su una macchina virtuale condivisa con altre applicazioni. La macchina virtuale deve essere dedicata alla NetApp Console distribuzione locale.
+La distribuzione locale di Console non è supportata su una VM condivisa con altre applicazioni. La VM deve essere dedicata alla distribuzione locale di Console.
 
 
 
 [[third-party-agents-and-extensions]]
 === Agenti ed estensioni di terze parti
 
-Gli agenti di terze parti o le estensioni VM non sono supportati sulla VM di distribuzione locale della NetApp Console.
+Gli agenti di terze parti o le estensioni VM non sono supportati sulla VM di distribuzione locale della Console.
 
 
 
@@ -59,3 +61,62 @@ Gli agenti di terze parti o le estensioni VM non sono supportati sulla VM di dis
 
 | Integrazione con Active Directory | Non è consentito utilizzare indirizzi email duplicati tra utenti locali e utenti di Active Directory. Ad esempio, se l'amministratore locale iniziale dell'organizzazione si aggiunge successivamente come utente di Active Directory, deve usare un indirizzo email diverso. 
 |===
+
+
+[[storagegrid-limitations]]
+== Limitazioni di StorageGRID
+
+La distribuzione locale tramite console supporta StorageGRID 11.9, 12.0 e 12.1.0. Se una limitazione si applica solo ad alcune di queste versioni, la versione è indicata.
+
+
+
+[[grid-manager-operations-not-available]]
+=== Operazioni di Grid Manager non disponibili
+
+Le seguenti operazioni di Grid Manager non sono disponibili nella distribuzione locale di Console. Per eseguire queste operazioni, accedi direttamente a Grid Manager.
+
+[cols="1,3"]
+|===
+| menu di Grid Manager | Operazioni non disponibili 
+
+
+| Utente | Link di disconnessione, link alla documentazione API, cambia password 
+
+
+| Nodi | Accesso a SANtricity System Manager dalla scheda Nodi > SANtricity System Manager. Selezione di alcuni collegamenti nelle azioni consigliate durante la visualizzazione degli avvisi. I collegamenti alle pagine di Grid Manager non supportate non funzionano. 
+
+
+| Tenant | Accedi a un account tenant dalla procedura guidata Crea un tenant o dalla pagina Tenant. Con Tenant Manager. Puoi creare account tenant nella distribuzione locale di Console, ma gli utenti tenant non possono accedervi. 
+
+
+| ILM | Collegamento alle classi di storage (11.9 e 12.0) 
+
+
+| Configurazione | Password della griglia, Impostazioni di sicurezza > Timeout di inattività del browser, Single sign-on, agente SNMP > File MIB per l'interfaccia BMC 
+
+
+| Manutenzione | Pacchetto di ripristino, aggiornamento software 
+
+
+| Supporto | Topologia della griglia (11.9). Raccolta dei log (11.9). Nelle versioni 12.0 e 12.1.0, la raccolta dei log è supportata, ma il download dei log non è disponibile. Tutti i collegamenti alle metriche di Prometheus e alle dashboard di Grafana. Tutte le opzioni per gli allarmi legacy (11.9). Costo del collegamento (11.9 e 12.0). Entità NMS (11.9). 
+|===
+
+
+[[updated-display-names-dont-appear-in-console-local-deployment]]
+=== I nomi visualizzati aggiornati non vengono visualizzati nella distribuzione locale di Console
+
+Se usi la procedura di ridenominazione per definire un nuovo nome visualizzato per un sito o una grid, il nuovo nome visualizzato non si riflette nella distribuzione locale di Console. Il sistema continua a mostrare il nome di sistema anziché il nuovo nome visualizzato.
+
+
+
+[[error-when-filtering-alerts]]
+=== Errore durante il filtraggio degli avvisi
+
+Quando utilizzi Grid Manager in una distribuzione locale di Console, il filtraggio del contenuto della pagina Avvisi con più filtri genera un errore.
+
+
+
+[[error-when-editing-grid-federation-connection]]
+=== Errore durante la modifica della connessione di federazione grid
+
+Quando usi Grid Manager nella distribuzione locale di Console, potresti ricevere un errore di timeout del gateway quando modifichi una connessione di federazione della griglia.

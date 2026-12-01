@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Se hai effettuato la migrazione da Active IQ Unified Manager, alcuni grafici mostrano la cronologia importata. link:reference-aiqum-metrics-mapping.html["Scopri quali grafici mostrano i dati storici importati e quali dati storici non vengono trasferiti."]

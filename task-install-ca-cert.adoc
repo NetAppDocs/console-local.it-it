@@ -1,0 +1,93 @@
+---
+sidebar: sidebar 
+permalink: task-install-ca-cert.html 
+keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment 
+summary: Installa o rinnova un certificato HTTPS firmato da una CA per la distribuzione locale di NetApp Console. 
+---
+= Installa un certificato HTTPS firmato da una CA per la distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Installa un certificato HTTPS firmato da una CA per soddisfare i requisiti di sicurezza della tua organizzazione per l'accesso alla distribuzione locale di NetApp Console.
+
+Per impostazione predefinita, la Console utilizza un certificato autofirmato per l'accesso HTTPS alla distribuzione locale di NetApp Console. Puoi sostituirlo con un certificato firmato da un'autorità di certificazione (CA).
+
+Puoi generare una richiesta di firma del certificato (CSR) in Console oppure installare un certificato esistente firmato da una CA.
+
+
+
+[[generate-a-csr-and-install-a-ca-signed-certificate]]
+[[generate-csr]]
+== Genera una richiesta di firma del certificato (CSR) e installa un certificato firmato da un'autorità di certificazione (CA)
+
+Quando generi una richiesta di firma del certificato (CSR) nella Console, la coppia di chiavi viene memorizzata nella distribuzione locale della Console e la chiave privata viene recuperata quando installi il certificato.
+
+.Passaggi
+. Seleziona *Administration > Console*.
+. Nella pagina *Configurazione*, seleziona *Modifica* dal riquadro *Certificato*.
+. Nella pagina *Configura certificato di sicurezza*, immetti l'host name o il DNS dell'host di distribuzione locale di Console (il suo Common Name), quindi seleziona *Genera CSR*.
++
+La Console visualizza una richiesta di firma del certificato.
+
+. Utilizza il CSR per inviare una richiesta di certificato a una CA.
++
+Assicurati che il certificato che installi sia nel formato X.509 Privacy Enhanced Mail (PEM) con codifica Base-64.
+
+. Carica il file del certificato e poi seleziona *Installa*.
+
+
+
+
+[[install-an-existing-ca-signed-certificate]]
+[[install-existing-certificate]]
+== Installa un certificato esistente firmato da una CA
+
+Se hai generato la richiesta di firma del certificato (CSR) al di fuori di Console, fornisci il certificato e la chiave privata archiviata esternamente al momento dell'installazione.
+
+.Passaggi
+. Seleziona *Administration > Console*.
+. Nella pagina *Configurazione*, seleziona *Modifica* dal riquadro *Certificato*.
+. Nella pagina *Configura certificato di sicurezza*, seleziona *Installa certificato firmato dalla CA*.
++
+Assicurati che il certificato che installi sia nel formato X.509 Privacy Enhanced Mail (PEM) con codifica Base-64.
+
+. Carica sia il file del certificato che la chiave privata, quindi seleziona *Installa*.
+
+
+
+
+[[renew-the-ca-signed-certificate]]
+== Rinnova il certificato firmato dalla CA
+
+Rinnova il certificato prima della scadenza per evitare un avviso quando gli utenti accedono alla distribuzione locale di NetApp Console.
+
+.Passaggi
+. Seleziona *Administration > Console*.
+. Nella pagina *Configurazione*, seleziona *Modifica* dal riquadro *Certificato*.
++
+Dettagli relativi alla visualizzazione del certificato, inclusa la data di scadenza.
+
+. Segui i passaggi in <<generate-csr,Genera una richiesta di firma del certificato (CSR) e installa un certificato firmato da un'autorità di certificazione (CA)>> o <<install-existing-certificate,Installa un certificato esistente firmato da una CA>>.
+
+
+
+
+[[view-the-details-for-the-ca-signed-certificate]]
+== Visualizza i dettagli del certificato firmato dalla CA
+
+Puoi visualizzare i dettagli del certificato firmato dalla CA per verificare la data di scadenza e altre informazioni pertinenti.
+
+.Passaggi
+. Seleziona *Administration > Console*.
+. Nella pagina *Configurazione*, seleziona *Visualizza* dal riquadro *Certificato*.
++
+Dettagli relativi alla visualizzazione del certificato, inclusa la data di scadenza.
+
+. Segui i passaggi in <<generate-csr,Genera una richiesta di firma del certificato (CSR) e installa un certificato firmato da un'autorità di certificazione (CA)>> o <<install-existing-certificate,Installa un certificato esistente firmato da una CA>>.
+

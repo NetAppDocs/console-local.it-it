@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: concept-data-services.html 
-keywords: data services, data protection, data mobility, backup, replication, netapp console 
-summary: Scopri come utilizzare NetApp Backup and Recovery nella distribuzione locale di NetApp Console per proteggere e gestire i tuoi dati. 
+keywords: data services, data protection, disaster recovery, backup, restore, failover, replication, data service roles, netapp console 
+summary: I servizi dati nella distribuzione locale di NetApp Console proteggono e ripristinano i tuoi dati, inclusi NetApp Backup and Recovery e NetApp Disaster Recovery. 
 ---
-= Scopri NetApp Backup and Recovery nella distribuzione locale di NetApp Console
+= Scopri i servizi dati nella distribuzione locale di NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,13 +14,28 @@ summary: Scopri come utilizzare NetApp Backup and Recovery nella distribuzione l
 
 
 [role="lead"]
-NetApp Backup and Recovery è un servizio dati che offre una protezione efficiente, sicura e conveniente per tutti i tuoi workload ONTAP, inclusi volumi, database, macchine virtuali e workload Kubernetes.
+Utilizza i servizi dati nella distribuzione locale di NetApp Console per proteggere e ripristinare i tuoi dati dall'interfaccia che usi per gestire lo storage.
 
-Un carico di lavoro è un raggruppamento logico di risorse all'interno di un sistema, gestito come un'unica unità per la protezione, la governance, il rilevamento e il ripristino. In Backup and Recovery, un carico di lavoro è l'unità che si protegge. Il suo significato dipende dall'origine dei dati: per Kubernetes un carico di lavoro è un'applicazione, per gli ambienti VM è una macchina virtuale e per gli ambienti database è un database.
-
-Il supporto per il backup e il ripristino è già integrato in tutti i sistemi ONTAP, quindi non sono necessari hardware o gateway multimediali aggiuntivi. Ciò rende le operazioni di backup semplici ed economicamente vantaggiose. La NetApp Console semplifica l'implementazione di qualsiasi strategia di backup, inclusa l'intera gamma di varianti di backup 3-2-1, senza la necessità di più gestori di risorse o personale specializzato.
+Per utilizzare un servizio dati, i membri devono avere il ruolo per quel servizio dati o un ruolo con autorizzazioni più ampie, come Super admin. link:concept-iam-choose-roles.html#data-service-role-examples["Scopri come scegliere i ruoli per i servizi dati"].
 
 
-NOTE: NetApp Backup and Recovery è in modalità anteprima per la distribuzione locale di NetApp Console. Il servizio non è ancora generalmente disponibile e le funzionalità sono soggette a modifiche.
 
-link:https://docs.netapp.com/us-en/data-services-backup-recovery/index.html["Scopri di più su NetApp Backup and Recovery."^].
+[[back-up-and-restore-workloads-with-netapp-backup-and-recovery]]
+== Esegui il backup e il ripristino dei carichi di lavoro con NetApp Backup and Recovery
+
+NetApp Backup and Recovery protegge i tuoi workload ONTAP, inclusi volumi, database, macchine virtuali e workload Kubernetes.
+
+* link:task-backup-rec-setup.html["Configura NetApp Backup and Recovery nella distribuzione locale di Console"].
+* https://docs.netapp.com/us-en/data-services-backup-recovery/index.html["Scopri di più su NetApp Backup and Recovery"^].
+
+
+
+
+[[recover-workloads-with-netapp-disaster-recovery]]
+== Recupera i carichi di lavoro con NetApp Disaster Recovery
+
+NetApp Disaster Recovery protegge le tue applicazioni VMware e Kubernetes da interruzioni del sito e corruzione dei dati, ad esempio da ransomware, replicandole in un altro sito.
+
+* link:task-disaster-rec-setup.html["Configura NetApp Disaster Recovery nella distribuzione locale di Console"].
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/index.html["Scopri di più su NetApp Disaster Recovery"^].
+

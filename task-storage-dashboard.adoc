@@ -18,7 +18,7 @@ Utilizza la dashboard della pagina iniziale nella distribuzione locale di NetApp
 
 La dashboard della pagina iniziale viene automaticamente limitata solo alle flotte e ai sistemi che sei autorizzato a visualizzare. Puoi anche aggiungere una dashboard personalizzata alla pagina iniziale per il monitoraggio specifico del ruolo.
 
-Utilizza le schede come flusso di lavoro di triage a livelli. Inizia con *Fleet health* e *Alerts* per individuare i punti critici di rischio. Utilizza *System health status* e *Recommended remediations* per identificare le risorse interessate. Utilizza *Capacity usage*, *Latenza*, *Throughput* e *IOPS* per indagare sulle cause principali.
+Utilizza le schede come flusso di lavoro di triage a livelli. Inizia con *Fleet health* e *Alerts* per individuare i punti critici di rischio. Utilizza *Remediable alert groups* per identificare le risorse interessate. Utilizza *Capacity usage*, *Latency*, *Throughput* e *IOPS* per individuare le cause principali.
 
 
 
@@ -29,10 +29,10 @@ La scheda *Stato della flotta* mostra un high-level riepilogo dello stato delle 
 
 
 
-[[recommended-remediations]]
-== Interventi di bonifica raccomandati
+[[remediable-alert-groups]]
+== Gruppi di avvisi risolvibili
 
-La scheda *Interventi correttivi consigliati* elenca i problemi attivi e le azioni suggerite. La scheda assegna priorità agli interventi correttivi in base alla pressione sulla capacità, alle risorse offline e ai rischi relativi alla protezione.
+L'elenco *Gruppi di avvisi correggibili* mostra i gruppi di avvisi che puoi correggere. Espandi un gruppo per leggerne la descrizione e seleziona *Rivedi e correggi*. Seleziona *Visualizza* per aprire l'elenco completo in *Avvisi correggibili*.
 
 
 
@@ -82,13 +82,6 @@ La scheda *IOPS* mostra i tassi di operazioni di input/output nel tempo. Usa que
 == Scheda dashboard (esempio di scheda metrica)
 
 L'area inferiore *Dashboard* può contenere una dashboard personalizzata selezionata dall'utente, come la latenza media per un ambito di produzione selezionato. Usa queste schede per un monitoraggio mirato per team, carico di lavoro o obiettivo.
-
-
-
-[[system-health-status]]
-== stato di salute del sistema
-
-La scheda *Stato di salute del sistema* elenca i singoli sistemi con il loro stato di salute attuale. Usa questa scheda per identificare rapidamente i sistemi non in salute e correlare le variazioni di stato con avvisi e segnali di performance.
 
 
 

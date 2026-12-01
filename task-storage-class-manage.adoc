@@ -36,8 +36,8 @@ Quando gli utenti (o l'automazione) eseguono il provisioning di un volume o di u
 Devi avere il ruolo di admin dell'organizzazione, admin della cartella o admin della flotta per aggiungere una classe di archiviazione.
 
 .Passaggi
-. Seleziona *Storage > Management*.
-. Seleziona *Storage classes*.
+. Seleziona *Archiviazione > Classi di archiviazione*.
+. Seleziona *Overview*.
 . Seleziona *Aggiungi*.
 . Nella sezione *Informazioni di base*, inserisci quanto segue:
 +
@@ -58,9 +58,9 @@ Devi avere il ruolo di admin dell'organizzazione, admin della cartella o admin d
 Devi avere il ruolo di Organization admin, Folder admin o fleet admin per personalizzare una classe di archiviazione esistente.
 
 .Passaggi
-. Seleziona *Storage > Management*.
-. Seleziona *Storage classes*.
-. Per la classe di archiviazione che vuoi personalizzare, seleziona *…* e poi seleziona *Duplica*.
+. Seleziona *Archiviazione > Classi di archiviazione*.
+. Seleziona *Overview*.
+. Per la classe di storage che vuoi personalizzare, seleziona il menu delle azioni image:icon-action.png["Un'icona composta da tre punti affiancati"], quindi seleziona *Duplica*.
 . Nella sezione *Informazioni di base*, aggiorna quanto segue secondo necessità:
 +
 ** *Nome della classe di archiviazione*: Inserisci un nome univoco per la classe di archiviazione.
@@ -80,9 +80,9 @@ Devi avere il ruolo di Organization admin, Folder admin o fleet admin per person
 Devi avere il ruolo di admin dell'organizzazione, o di admin della cartella o della fleet, per modificare una classe di storage definita dall'utente.
 
 .Passaggi
-. Seleziona *Storage > Management*.
-. Seleziona *Storage classes*.
-. Per la classe di archiviazione che vuoi modificare, seleziona *…* e poi seleziona *Modifica*.
+. Seleziona *Archiviazione > Classi di archiviazione*.
+. Seleziona *Overview*.
+. Per la classe di storage che vuoi modificare, seleziona il menu delle azioni image:icon-action.png["Un'icona composta da tre punti affiancati"], quindi seleziona *Modifica*.
 . Nella sezione *Informazioni di base*, modifica quanto segue secondo necessità:
 +
 ** *Nome della classe di archiviazione*: Inserisci un nome univoco per la classe di archiviazione.
@@ -102,9 +102,9 @@ Devi avere il ruolo di admin dell'organizzazione, o di admin della cartella o de
 Devi avere il ruolo di Organization admin, Folder admin o fleet admin per eliminare una classe di archiviazione definita dall'utente.
 
 .Passaggi
-. Seleziona *Storage > Management*.
-. Seleziona *Storage classes*.
-. Per la storage class che vuoi eliminare, seleziona *…* e poi seleziona *Elimina*.
+. Seleziona *Archiviazione > Classi di archiviazione*.
+. Seleziona *Overview*.
+. Per la classe di storage che vuoi eliminare, seleziona il menu Azioni image:icon-action.png["Un'icona composta da tre punti affiancati"], quindi seleziona *Elimina*.
 . Seleziona *Delete*.
 +
 Tieni presente che questa operazione non può essere annullata. Se elimini una classe di storage attualmente in uso, tutti i volumi o le LUN a cui è associata tale classe continueranno a funzionare ma non saranno più collegati alla classe eliminata.

@@ -24,15 +24,15 @@ L'agente della Console richiede questo spazio in `/var` perché Docker o Podman 
 --
 
 
-* CPU: 16 core o 16 vCPU (riservati)
-* RAM: 64 GB (riservati)
-* Spazio su disco: 596 GB (è consigliato il thick provisioning)
+* CPU: le vCPUs per la dimensione della tua distribuzione (riservate)
+* RAM: la memoria per la dimensione della tua implementazione (riservata)
+* Spazio su disco: 900 GB (è consigliato il thick provisioning)
 * vSphere 7.0u3 o superiore, con versione hardware virtuale 19 o superiore
 
 
 [NOTE]
 ====
-* CPU e memoria vengono riservate sull'host ESXi all'avvio della VM, non semplicemente allocate. Assicurati che l'host di destinazione abbia almeno 16 core CPU e 64 GB disponibili come capacità riservata. Le prenotazioni di VM esistenti sull'host riducono la capacità disponibile.
+* CPU e memoria vengono riservate sull'host ESXi all'avvio della VM, non semplicemente allocate. Assicurati che l'host di destinazione abbia disponibile come capacità riservata almeno il numero di vCPU e la quantità di memoria previsti per la dimensione della tua implementazione. Le prenotazioni delle VM esistenti sull'host riducono la capacità disponibile.
 * Il datastore deve soddisfare i requisiti minimi di prestazioni di scrittura su disco: latenze di scrittura fsync p99 ≤ 20 ms e IOPS di scrittura casuale 4K ≥ 200. Una latenza superiore a 50 ms o IOPS inferiori a 30 causano errore di distribuzione.
 * IPv6 non è supportato. È richiesto un indirizzo IPv4 statico.
 * Installa la distribuzione locale di NetApp Console in un ambiente vCenter invece che direttamente su un host ESXi.
@@ -42,9 +42,7 @@ L'agente della Console richiede questo spazio in `/var` perché Docker o Podman 
 
 NOTE: L'agente della Console riserva l'intervallo di UID e GID da 19000 a 19200. Questo intervallo è fisso e non può essere modificato. Se sul tuo host è presente un software di terze parti che utilizza UID o GID all'interno di questo intervallo, l'installazione dell'agente non andrà a buon fine. NetApp consiglia di usare un host privo di software di terze parti per evitare conflitti.
 
-NetApp Console local deployment utilizza uno spazio di indirizzi fisso per la comunicazione tra i servizi. Gli intervalli IP 10.42.0.0/16 e 10.43.0.0/16 sono utilizzati per la rete interna. Prima di distribuire Console local deployment, assicurati che questi intervalli IP non siano assegnati ad altre istanze di macchine virtuali, ambiti DHCP, record DNS o pool VIP del bilanciatore di carico sulle VLAN rese disponibili per Console local deployment.
-
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Scopri come modificare l'indirizzo IP delle interfacce della VM."^]
+Per impostazione predefinita, la distribuzione locale di NetApp Console utilizza gli intervalli 10.42.0.0/16 e 10.43.0.0/16 per le reti interne dei pod e dei servizi. Prima di eseguire la distribuzione, assicurati che questi intervalli non siano assegnati ad altre VM, ambiti DHCP, record DNS o pool VIP del load balancer nelle VLAN utilizzate dalla distribuzione locale di Console. Se lo sono, distribuisci la distribuzione locale di Console e poi modifica i CIDR delle reti dei pod e dei servizi. link:task-console-local-vm-config.html#change-pod-service-network-cidrs["Scopri come modificare i CIDR dei pod e della rete dei servizi"].
 
 Hypervisor:: È necessario un hypervisor bare metal o hosted certificato per eseguire un sistema operativo supportato.
 

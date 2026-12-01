@@ -4,7 +4,7 @@ permalink: task-llm-connect.html
 keywords: LLM, AI, connect, large language model, console assistant, openai, openai-compatible proxy, netapp console 
 summary: 'Collega un endpoint LLM supportato per abilitare l"assistente della Console e la gestione assistita dall"IA nella distribuzione locale di NetApp Console.' 
 ---
-= Collega il tuo LLM e abilita l'assistente della NetApp Console nella distribuzione locale di NetApp Console
+= Collega il tuo LLM e abilita l'assistente di Console nella distribuzione locale di NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -22,10 +22,10 @@ NOTE: Questa documentazione relativa alla connessione di un LLM all'assistente d
 .Ruoli di accesso richiesti
 Super amministratore o amministratore dell'organizzazione. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
 
-Dopo la configurazione, gli utenti aprono l'assistente della Console dalla dashboard e scelgono una modalità di accesso:
+Dopo la configurazione, gli utenti aprono l'assistente Console dalla dashboard e scelgono una modalità:
 
 * In modalità *sola lettura*, l'assistente risponde alle domande e fornisce indicazioni senza apportare modifiche.
-* In modalità *lettura/scrittura*, l'assistente può intervenire sull'infrastruttura di archiviazione. Mostra i dettagli per la revisione e la conferma prima di ogni modifica. Per le operazioni asincrone, come la creazione di volumi, crea un processo che puoi controllare tramite l'assistente.
+* In modalità *lettura-scrittura*, l'assistente può agire sull'infrastruttura di storage. Il fatto che chieda l'approvazione prima di una modifica dipende dal livello di autonomia selezionato per ciascuna funzionalità. Per le operazioni asincrone, come la creazione di volumi, crea un job che gli utenti possono controllare dall'assistente. link:task-console-asst-use.html#console-assistant-capabilities["Scopri come scegliere quando l'assistente della Console chiede conferma prima di agire"].
 
 
 Per connettere il tuo LLM, seleziona un percorso del provider, inserisci i dettagli dell'endpoint e la chiave API, quindi seleziona un modello in *Administration > AI Tools*. Le azioni dell'Assistant rimangono all'interno delle tue policy di archiviazione e in base al ruolo dei controlli di accesso.
@@ -54,7 +54,6 @@ link:reference-llm-supported-models.html["Scopri i provider e i modelli LLM supp
 Abilita le funzionalità di assistenza tramite una configurazione del provider convalidata, mantenendo al contempo il controllo amministrativo sulle credenziali dell'endpoint.
 
 .Passaggi
-. Accedi alla distribuzione locale della NetApp Console.
 . Seleziona *Amministrazione > Strumenti di IA*.
 . Seleziona il menu, quindi seleziona *Modifica*.
 . In *Tipo di fornitore*, seleziona un tipo di fornitore.
@@ -72,9 +71,6 @@ link:concept-llm-integration.html["Scopri l'integrazione di LLM nella distribuzi
 . Nel campo *Chiave API*, incolla la chiave API dal percorso del provider selezionato.
 . Seleziona un modello dall'elenco.
 . Rivedi la configurazione, quindi seleziona *Salva*.
-+
-Verifica il tipo di provider, l'URL dell'endpoint, la chiave API e il modello selezionato prima di salvare la configurazione.
-
 
 
 
@@ -85,8 +81,8 @@ Verifica il tipo di provider, l'URL dell'endpoint, la chiave API e il modello se
 Conferma la disponibilità dell'assistente e il comportamento di approvazione, così gli utenti possono fare affidamento sull'integrazione configurata per le operazioni governate.
 
 .Passaggi
-. Apri l'Assistente console in modalità Read only ed esegui una query di base.
-. Apri l'Assistente console in modalità *Lettura/scrittura* e conferma che le azioni che modificano lo storage richiedano la conferma dell'utente prima dell'esecuzione.
+. Apri *Console assistant* in modalità *Read-only* ed esegui una query di base.
+. Passa alla modalità *Lettura-scrittura*, imposta *Gestisci storage* su *Chiedi* e verifica che l'assistente chieda l'approvazione prima di modificare lo storage.
 . Verifica che gli utenti che necessitano di flussi di lavoro di azione abbiano i controlli di accesso in base al ruolo richiesti.
 
 

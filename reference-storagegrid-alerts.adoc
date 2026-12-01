@@ -1,0 +1,185 @@
+---
+sidebar: sidebar 
+permalink: reference-storagegrid-alerts.html 
+keywords: StorageGRID alerts, alert categories, capacity, certificate expiration, netapp console local 
+summary: Riferimento per gli avvisi StorageGRID monitorati nella distribuzione locale di NetApp Console, organizzati per categoria di impatto. 
+---
+= Riferimento agli avvisi di StorageGRID nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Questo riferimento elenca gli avvisi di StorageGRID che la distribuzione locale di NetApp Console monitora per le principali condizioni di integrità, organizzati per area di impatto.
+
+Le sezioni seguenti raggruppano gli avvisi per area di impatto e ordinano ciascuna tabella alfabeticamente in base al nome dell'avviso.
+
+
+
+[[capacity-alerts]]
+== Avvisi di capacità
+
+Questi avvisi indicano che StorageGRID ha poco spazio di storage, poca memoria dei nodi o poca quota disponibile.
+
+[cols="35,15,50"]
+|===
+| Nome dell'allerta | Gravità | Descrizione 
+
+
+| Capacità insufficiente del dispositivo di backup della cache dell'appliance | Avvertimento | La capacità del dispositivo di backup della cache è insufficiente. 
+
+
+| Capacità disco dei log di controllo insufficiente | Critico | Lo spazio disponibile per i log di controllo è insufficiente. Se questo problema non viene risolto, le operazioni S3 potrebbero non riuscire. 
+
+
+| Memoria disponibile del nodo insufficiente | Critico | La quantità di RAM disponibile su un nodo è bassa. 
+
+
+| Poco spazio libero per pool di storage | Avvertimento | Lo spazio disponibile per l'archiviazione dei dati degli oggetti nello Storage Node è basso. 
+
+
+| Memoria installata del nodo insufficiente | Critico | La quantità di memoria installata su un nodo è bassa. 
+
+
+| Archiviazione di metadati ridotta | Critico | Lo spazio disponibile per l'archiviazione dei metadati è basso. 
+
+
+| Bassa capacità del disco delle metriche | Critico | Lo spazio disponibile per il database delle metriche è basso. 
+
+
+| Storage dati oggetto basso | Avvertimento | Lo spazio disponibile per l'archiviazione dei dati degli oggetti è basso. 
+
+
+| Bassa capacità del disco di root | Critico | Lo spazio disponibile sul disco di root è basso. 
+
+
+| Capacità di dati di sistema ridotta | Critico | Lo spazio disponibile per /var/local è insufficiente. Se questo problema non viene risolto, le operazioni S3 potrebbero non riuscire. 
+
+
+| Capacità delle richieste in sospeso dei Platform Services bassa | Critico | Il numero di richieste in sospeso per i Platform Services si sta avvicinando alla capacità. 
+
+
+| Elevato utilizzo della quota del tenant | Critico | Viene utilizzata un'elevata percentuale dello spazio di quota. Questa regola è disabilitata per impostazione predefinita perché potrebbe generare troppe notifiche. 
+|===
+
+
+[[performance-alerts]]
+== Avvisi sulle prestazioni
+
+Questi avvisi indicano che un servizio o un disco di StorageGRID è sovraccarico, oppure che la frequenza di scansione ILM o il numero di connessioni TCP non rientrano nell'intervallo previsto.
+
+[cols="35,15,50"]
+|===
+| Nome dell'allerta | Gravità | Descrizione 
+
+
+| Compaction di Cassandra sovraccariche | Avvertimento | Il processo di compaction di Cassandra è sovraccarico. 
+
+
+| Servizio chunk con elevato numero di goroutine | Avvertimento | Il servizio di suddivisione in blocchi presenta un numero insolitamente elevato di goroutine, il che potrebbe indicare un deadlock o una perdita di risorse. 
+
+
+| L'I/O del disco è molto lento | Critico | Le operazioni di I/O del disco molto lente potrebbero influire sulle prestazioni del grid. 
+
+
+| frequenza di scansione ILM bassa | Critico | La frequenza di scansione dell'ILM è impostata a meno di 100 oggetti/secondo. 
+
+
+| utilizzo della connessione TCP | Critico | Il numero di connessioni TCP su questo nodo si sta avvicinando al numero massimo che può essere tracciato. 
+|===
+
+
+[[security-alerts]]
+== Avvisi di sicurezza
+
+Questi avvisi indicano che un certificato, una chiave o un'impostazione di accesso su StorageGRID necessita di attenzione.
+
+[cols="35,15,50"]
+|===
+| Nome dell'allerta | Gravità | Descrizione 
+
+
+| Scadenza del certificato CA del proxy admin | Critico | Uno o più certificati nel bundle CA del proxy server amministrativo stanno per scadere. 
+
+
+| Errore di avvio protetto UEFI dell'appliance | Critico | Un dispositivo non è stato avviato in modo sicuro. 
+
+
+| Scadenza del certificato client | Critico | Uno o più certificati client stanno per scadere. 
+
+
+| Scadenza del certificato server globale per S3 | Critico | Il certificato server globale per S3 sta per scadere. 
+
+
+| Scadenza del certificato di federazione della grid | Critico | Uno o più certificati di federazione della grid stanno per scadere. 
+
+
+| Scadenza del certificato dell'endpoint del bilanciatore di carico | Critico | Uno o più certificati degli endpoint del load balancer stanno per scadere. 
+
+
+| Scadenza del certificato del server per l'interfaccia di gestione | Critico | Il certificato del server utilizzato per l'interfaccia di gestione sta per scadere. 
+
+
+| Scadenza del certificato CA syslog esterno | Critico | Il certificato dell'autorità di certificazione (CA) utilizzato per firmare il certificato del server syslog esterno sta per scadere. 
+
+
+| Scadenza del certificato del client syslog esterno | Critico | Il certificato client per un syslog server esterno sta per scadere. 
+
+
+| Scadenza del certificato del server syslog esterno | Critico | Il certificato del server presentato dal server syslog esterno sta per scadere. 
+
+
+| Errore di configurazione del firewall | Critico | Impossibile applicare la configurazione del firewall. 
+
+
+| Scadenza della certificazione dell'entità finale IAM Roles Anywhere | Critico | Il certificato dell'entità finale di IAM Roles Anywhere sta per scadere. 
+
+
+| Errore di sincronizzazione della federazione delle identità | Avvertimento | Impossibile sincronizzare gruppi e utenti federati dall'origine dell'identità. 
+
+
+| Errore di sincronizzazione della federazione delle identità per un tenant | Avvertimento | Impossibile sincronizzare gruppi e utenti federati dall'origine di identità configurata da un tenant. 
+
+
+| Scadenza del certificato KMS CA | Critico | Il certificato dell'autorità di certificazione (CA) utilizzato per firmare il certificato del key management server (KMS) sta per scadere. 
+
+
+| Scadenza del certificato client KMS | Critico | Il certificato client per un server di gestione delle chiavi sta per scadere. 
+
+
+| Impossibile caricare la configurazione KMS | Critico | La configurazione per il server di gestione delle chiavi esiste ma non è stato possibile caricarla. 
+
+
+| Errore di connettività KMS | Critico | Un nodo dell'appliance non riesce a connettersi al key management server per il suo sito. 
+
+
+| Nome chiave di crittografia KMS non trovato | Critico | Il server di gestione delle chiavi configurato non dispone di una chiave di crittografia che corrisponde al nome fornito. 
+
+
+| Rotazione della chiave di crittografia KMS non riuscita | Critico | Tutti i volumi dell'appliance sono stati decrittografati correttamente, ma uno o più volumi non sono riusciti a ruotare alla chiave più recente. 
+
+
+| KMS non è configurato | Critico | Non esiste un server di gestione delle chiavi per questo sito. 
+
+
+| La chiave KMS non è riuscita a decrittografare un volume dell'appliance | Critico | Uno o più volumi su un appliance con crittografia del nodo abilitata non possono essere decrittografati con la chiave KMS corrente. 
+
+
+| Scadenza del certificato del server KMS | Critico | Il certificato del server utilizzato dal server di gestione delle chiavi (KMS) sta per scadere. 
+
+
+| Riavvio necessario per disabilitare FIPS | Avvertimento | La politica di sicurezza non richiede la modalità FIPS, ma i moduli FIPS sono in uso. 
+
+
+| Riavvia per abilitare FIPS | Avvertimento | La politica di sicurezza richiede la modalità FIPS, ma i moduli FIPS non sono in uso. 
+
+
+| Accesso esterno SSH abilitato | Avvertimento | L'accesso SSH esterno è abilitato da più di 24 ore. 
+
+
+| Rilevato accesso SSH o console | Avvertimento | Nelle ultime 24 ore, un utente ha effettuato l'accesso tramite Web Console o SSH. 
+|===

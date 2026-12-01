@@ -1,0 +1,115 @@
+---
+sidebar: sidebar 
+permalink: task-console-local-increase-vm-size.html 
+keywords: increase VM size, resize VM, change deployment size, deployment size, resource profile, small, medium, large, vCPU, memory, maintenance console, vSphere, NetApp Console local deployment 
+summary: Aumenta la CPU e la memoria della VM di distribuzione locale di NetApp Console passando a una dimensione di distribuzione maggiore nella console di manutenzione. 
+---
+= Aumentare le dimensioni della VM per la distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Aumenta le dimensioni della VM in modo che la distribuzione locale di NetApp Console possa gestire più sistemi di storage man mano che il tuo ambiente cresce.
+
+Una dimensione di distribuzione, che in alcuni avvisi viene definita profilo di risorse, imposta la CPU e la memoria usate dalla distribuzione locale di Console e il numero approssimativo di sistemi di storage che gestisce.
+
+
+
+[[choose-a-deployment-size]]
+== Scegli una dimensione di implementazione
+
+Scegli una dimensione in base al numero di sistemi ONTAP, StorageGRID ed E-Series che prevedi di gestire. La macchina virtuale deve avere almeno il numero di vCPU e la memoria corrispondenti alla dimensione che scegli.
+
+[cols="1,1,1,2"]
+|===
+| Dimensioni di implementazione | vCPU riservate | Memoria riservata | Sistemi che puoi gestire 
+
+
+| Piccolo | 12 | 48 GB | Fino a circa 10 sistemi 
+
+
+| Medio | 16 | 64 GB | Circa 10-40 sistemi 
+
+
+| Grande (Anteprima) | 24 | 80 GB | Da 40 a 80 sistemi 
+|===
+La capacità effettiva dipende dalle dimensioni del sistema e dal carico di lavoro. Contatta il tuo referente commerciale NetApp per ricevere indicazioni sul dimensionamento.
+
+
+NOTE: Large viene fornito come anteprima tecnologica. Con questa offerta in anteprima, NetApp si riserva il diritto di modificare i dettagli dell'offerta, i contenuti e la tempistica prima della disponibilità generale.
+
+
+
+[[before-you-begin]]
+== Prima di iniziare
+
+Verifica che il tuo ambiente sia pronto, perché una volta avviato il ridimensionamento non puoi annullarlo.
+
+* Puoi passare solo a una dimensione più grande. Dopo aver applicato la modifica, non puoi tornare a una dimensione più piccola.
+* Small può passare a Medium o Large. Medium può passare a Large.
+* Conferma che l'host ESXi abbia CPU e memoria non riservate sufficienti per la dimensione maggiore. link:task-install-console-local-ova.html["Esamina i requisiti dell'host VMware"].
+* Assicurati di disporre delle autorizzazioni di vCenter per modificare le impostazioni della VM e accedere alla console web della VM.
+* Recupera la `maint` password dell'utente.
++
+
+NOTE: Hai impostato la password di manutenzione quando hai distribuito l'OVA. link:task-install-console-local-ova.html["Scopri la distribuzione locale di NetApp Console in VMware vCenter"].
+
+* Pianifica la modifica in un momento in cui gli utenti non hanno bisogno della distribuzione locale di Console. La modifica può richiedere fino a un'ora. I servizi interessati dalla modifica si riavviano e non sono disponibili finché la modifica non termina. Non puoi riavviare o spegnere la VM mentre la modifica è in corso.
+
+
+
+
+[[increase-the-vm-cpu-and-memory-in-vsphere]]
+== Aumenta la CPU e la memoria della VM in vSphere
+
+Aggiungi le vCPU e la memoria richieste dalla dimensione più grande, così il controllo della VM va a buon fine e la modifica può iniziare.
+
+.Passaggi
+. Nel vSphere Client, seleziona la VM di distribuzione locale di Console.
+. Fai clic con il pulsante destro del mouse sulla macchina virtuale e seleziona *Modifica impostazioni*.
+. Aumenta i valori di *CPU* e *Memory* almeno fino ai valori corrispondenti alla dimensione di implementazione desiderata. Ad esempio, imposta *CPU* a `16` e *Memory* a `64` GB per Medium. Riserva tutta la CPU e la memoria che hai impostato.
+. Seleziona *OK*.
++
+Non devi spegnere o riavviare la VM. La console web della VM si disconnette brevemente. Chiudi la finestra della console web e avviala di nuovo.
+
+
+
+
+
+[[select-a-larger-deployment-size-in-the-maintenance-console]]
+== Seleziona una dimensione di distribuzione maggiore nella console di manutenzione
+
+Applica la dimensione di deployment maggiore in modo che i servizi di deployment locale di Console vengano eseguiti con CPU e memoria aggiuntive.
+
+.Passaggi
+. Nel vSphere Client, seleziona *Launch Web Console*.
+. Accedi con il `maint` nome utente e la password di manutenzione.
+. Premi  `1` per aprire il menu *Configurazione di sistema*.
+. Premi Invio `4` per selezionare *Modifica dimensione di distribuzione*.
++
+La console di manutenzione mostra le dimensioni correnti della distribuzione e le modifiche che puoi apportare. Ad esempio, una distribuzione Small elenca *Small to Medium (up to 40 storage systems)* e *Small to Large (Preview) (up to 80 storage systems)*.
+
+. Inserisci il numero della modifica desiderata. Ad esempio, inserisci `1` per *da piccola a media*.
+. Leggi l'informativa, quindi immetti `y` per continuare.
++
+La console di manutenzione verifica la configurazione della VM. Se la VM non dispone del numero di vCPU e della memoria richiesti, la console di manutenzione mostra le quantità disponibili e richieste e si arresta. Correggi CPU e memoria in vSphere, quindi ripeti questo passaggio.
+
+. Se la console di manutenzione segnala che la VM non ha recepito le nuove impostazioni di vCPU e memoria, digita `y` al prompt *Aggiorna ora?*.
++
+L'aggiornamento richiede alcuni minuti. I servizi di gestione non sono disponibili per un breve periodo durante l'aggiornamento. Se hai riavviato la macchina virtuale dopo aver modificato CPU e memoria, il prompt non viene visualizzato e la modifica continua.
+
+. Attendi che la console di manutenzione segnali il completamento della modifica.
++
+La console di manutenzione mostra lo stato di ciascuna categoria di servizio, come piattaforma, gestione della flotta e backup e ripristino. Al termine della modifica, viene visualizzato un messaggio come *Migrazione da Small a Medium completata* e il percorso di un file di log in `/var/log/netapp`.
+
++
+Se la modifica non riesce, il sistema tenta di nuovo per un massimo di un'ora. Se dopo un'ora il tentativo fallisce ancora, la modifica viene contrassegnata come non riuscita. Nella pagina Avvisi viene inoltre visualizzato l'avviso *Configurazione del profilo risorsa non riuscita*. Contatta il supporto di NetApp. link:reference-vm-alerts.html#configuration-and-certificate-alerts["Scopri gli avvisi della VM per la distribuzione locale di Console"].
+
+. Premi Invio per tornare al menu.
+. Verifica che *Dimensione attuale del deployment* nel menu *Modifica dimensione del deployment* mostri la nuova dimensione.
+

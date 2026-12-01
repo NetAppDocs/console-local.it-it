@@ -1,0 +1,173 @@
+---
+sidebar: sidebar 
+permalink: concept-aiqum-migration.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data 
+summary: Decidi quali risorse di Active IQ Unified Manager trasferire nella distribuzione locale di NetApp Console e pianifica ciò che la migrazione non importa. 
+---
+= Pianifica la migrazione da Active IQ Unified Manager alla distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Decidi quali risorse trasferire da Active IQ Unified Manager (Unified Manager) alla distribuzione locale di NetApp Console e pianifica gli elementi che la migrazione non importa.
+
+
+
+[[requirements-and-limits-for-a-unified-manager-migration]]
+== Requisiti e limiti per una migrazione di Unified Manager
+
+* Un utente con il ruolo di Super admin o Console operations admin può eseguire una migrazione. link:task-aiqum-migrate-console.html#before-you-begin["Scopri come ottenere il ruolo che ti serve"].
+* La distribuzione locale tramite console supporta la migrazione da Unified Manager 9.13 o versioni successive e la migrazione di cluster che eseguono ONTAP 9.12 o versioni successive.
+
+
+
+
+[[resources-you-can-migrate-from-active-iq-unified-manager]]
+== Risorse che puoi migrare da Active IQ Unified Manager
+
+La procedura guidata di migrazione rileva le seguenti risorse di Unified Manager e ti consente di scegliere quali importare:
+
+[cols="1,3"]
+|===
+| Risorsa | Come l'implementazione locale di Console lo importa 
+
+
+| Cluster | La distribuzione della console locale aggiunge i cluster che selezioni a una flotta denominata *Unified Manager Fleet*. Fornisci le credenziali di amministratore ONTAP per ciascun cluster. 
+
+
+| Utenti locali | La distribuzione della console locale importa gli utenti che selezioni e assegna a ciascun utente un ruolo. 
+
+
+| Utenti remoti | La distribuzione locale tramite console importa gli utenti selezionati e assegna a ciascuno un ruolo. Gli utenti remoti accedono tramite il server di directory. 
+
+
+| server di directory | Scegli se migrare il server di directory di Unified Manager oppure no. La distribuzione locale della Console utilizza il server di directory per l'accesso remoto degli utenti. La distribuzione locale della Console migra solo un server Active Directory abilitato. 
+
+
+| Server di posta elettronica | Puoi scegliere di utilizzare il server di posta elettronica già configurato nella distribuzione locale di Console oppure di migrare il server di posta elettronica di Unified Manager. La distribuzione locale di Console utilizza il server di posta elettronica per invitare gli utenti locali e inviare notifiche. 
+
+
+| Livelli di servizio delle prestazioni | L'implementazione locale della console importa ogni livello di servizio delle prestazioni personalizzato selezionato come policy delle prestazioni e crea una classe di storage per ogni policy importata. 
+|===
+Dopo che la migrazione è andata a buon fine, puoi anche importare 90 giorni di dati storici.
+
+
+
+[[resource-dependencies-in-a-unified-manager-migration]]
+[[resource-dependencies]]
+== Dipendenze delle risorse in una migrazione di Unified Manager
+
+Alcune risorse dipendono da altre risorse:
+
+* *Utenti locali*: la distribuzione locale di Console li importa solo se Unified Manager o la distribuzione locale di Console dispongono di un server di posta elettronica.
+* *Utenti remoti*: la distribuzione locale di Console li importa solo in questi casi:
++
+** La distribuzione locale della console non prevede un server di directory e devi migrare il server di directory di Unified Manager.
+** La distribuzione locale della console dispone già di un server Active Directory con le stesse impostazioni del server di directory Unified Manager. La distribuzione locale della console confronta il Base DN e l'indirizzo IP per confermare la corrispondenza.
+
+
+* *Server di directory*: se l'implementazione locale di Console dispone già di un server di directory, la procedura guidata disabilita l'opzione per migrare il server di directory di Unified Manager.
+
+
+
+
+[[resources-that-console-local-deployment-does-not-import-from-unified-manager]]
+[[resources-not-imported]]
+== Risorse che la distribuzione locale di Console non importa da Unified Manager
+
+La distribuzione locale tramite console non importa tutte le risorse rilevate. La procedura guidata mostra se ogni risorsa è pronta per l'importazione e spiega perché non lo è.
+
+* *Livelli di servizio delle prestazioni definiti dal sistema*: la distribuzione locale di Console include già le policy delle prestazioni definite dal sistema. Per ogni livello, crea una classe di archiviazione se non esiste e vi associa i carichi di lavoro.
+* *Livelli di servizio delle prestazioni personalizzati che corrispondono a una policy delle prestazioni di una distribuzione locale di Console esistente*: la distribuzione locale di Console non importa duplicati.
+* *Livelli di servizio delle prestazioni che impostano il picco di IOPS in base allo spazio allocato*: la distribuzione locale di Console non importa questi livelli.
+* *Utenti che la distribuzione locale di Console non può importare*:
++
+** Utenti del database, utenti bloccati, l'utente di manutenzione e gruppi remoti.
+** Un utente già esistente nella distribuzione locale di Console con lo stesso indirizzo email.
+** Un utente remoto se non è disponibile alcun server di directory in Unified Manager o dopo la migrazione.
+** Un utente locale quando, dopo la migrazione, non è disponibile alcun server di posta elettronica.
+
+
+* *Server di directory OpenLDAP*: la distribuzione locale di Console migra solo Active Directory.
+* *Altre impostazioni di Unified Manager*: la distribuzione locale della console migra solo cluster, utenti, il server di directory, il server email e i livelli di servizio delle prestazioni. Non migra altre impostazioni, come le impostazioni degli avvisi, le soglie e le etichette.
+
+
+
+
+[[console-local-deployment-roles-for-imported-unified-manager-users]]
+[[user-roles-in-console]]
+== Ruoli di distribuzione locale della console per gli utenti importati di Unified Manager
+
+La distribuzione locale di Console assegna a ciascun utente importato un ruolo in base al ruolo dell'utente in Unified Manager:
+
+[cols="1,1,1"]
+|===
+| Ruolo in Unified Manager | Ruolo nella distribuzione locale di Console | Ambito 
+
+
+| Amministratore dell'applicazione | Super amministratore | Organizzazione 
+
+
+| Amministratore dello storage | Amministratore dello storage | Flotta 
+
+
+| Operatore | Visualizzatore di storage | Flotta 
+|===
+Per i ruoli con ambito fleet, la distribuzione locale di Console assegna il ruolo per *Unified Manager Fleet*. La distribuzione locale di Console non esegue la migrazione dei gruppi di utenti.
+
+La distribuzione locale della console assegna il ruolo di Super admin a ogni Application Administrator. Se la tua organizzazione adotta il principio del privilegio minimo, rivedi le assegnazioni importate e assegna a ciascun utente un ruolo più specifico se non ha bisogno di accesso amministrativo completo. link:reference-iam-platform-roles.html#super-admin-roles["Scopri le autorizzazioni di Super admin"].
+
+
+
+[[migration-statuses-and-next-actions-in-a-unified-manager-migration]]
+== Stati della migrazione e azioni successive in una migrazione di Unified Manager
+
+La procedura guidata di migrazione si compone di tre fasi: *Discover*, *Review and validate resources* e *Migrate*. La convalida e la migrazione vengono eseguite in background e possono richiedere diversi minuti. Puoi uscire dalla procedura guidata e monitorare l'avanzamento nella pagina *Migrate Active IQ Unified Manager*.
+
+La tabella *Migrazione* mostra lo stato di ogni esecuzione e la prossima azione che puoi intraprendere:
+
+[cols="1,3"]
+|===
+| Stato | Prossima azione 
+
+
+| *Convalida non riuscita* | Seleziona *Fix errors*, correggi gli errori e convalida di nuovo. 
+
+
+| *Migrazione* | Attendi il completamento della migrazione. Non devi fare nulla. 
+
+
+| *Migrato* | Se vuoi, seleziona *Import history* per importare 90 giorni di dati storici. 
+
+
+| *Migrazione parziale*, con stato della cronologia *Non riuscita* | Seleziona *Cronologia importazioni* per riprovare l'importazione. 
+
+
+| *Non riuscito* | Seleziona l'azione in sospeso, *Migrate*, per riprovare solo con le risorse per cui l'operazione non è riuscita. 
+|===
+Se il rilevamento non riesce e esci dalla procedura guidata, seleziona *Rediscover* per l'esecuzione.
+
+
+
+[[historical-data-you-can-import-from-unified-manager]]
+[[historical-data-you-can-import]]
+== Dati storici che puoi importare da Unified Manager
+
+Una volta completata con successo la migrazione, puoi importare 90 giorni di cronologia di capacità e prestazioni per i cluster che hai migrato, in modo che i grafici nella distribuzione locale di Console mostrino le tendenze precedenti alla migrazione.
+
+Non importi questi dati direttamente dalla procedura guidata. Scarichi uno strumento di esportazione dalla distribuzione locale di Console, lo esegui sull'host di Unified Manager e carichi il file che crea.
+
+Considera quanto segue prima di importare dati storici:
+
+* La distribuzione locale di Console importa i dati solo per i 90 giorni precedenti. Per la cronologia della capacità, importa un dato per ogni giorno per i 30 giorni più recenti e un dato per ogni settimana per i 60 giorni rimanenti. Per la cronologia delle prestazioni, importa campioni di 5 minuti per i 30 giorni più recenti e riepiloghi orari per i 60 giorni rimanenti.
+* Se Unified Manager non contiene record per un determinato periodo, i grafici nella distribuzione locale di Console mostrano un'interruzione. La distribuzione locale di Console non riempie le interruzioni con un valore pari a zero.
+
+
+link:reference-aiqum-metrics-mapping.html["Scopri quali grafici mostrano la cronologia importata e cosa non viene trasferito"].
+
+link:task-aiqum-migrate-console.html["Scopri come migrare da Unified Manager alla distribuzione locale di Console"].

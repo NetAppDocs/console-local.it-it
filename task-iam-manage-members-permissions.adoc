@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-manage-members-permissions.html 
-keywords: user, directory user, directory users, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services 
-summary: Aggiungi membri e assegna ruoli per fornire autorizzazioni a diversi livelli della gerarchia delle risorse della tua organizzazione. 
+keywords: user, local user, directory user, directory users, federated group, federated groups, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services, onboard user, onboard users, assign role to Active Directory group, service account client secret 
+summary: 'Consenti l"accesso a utenti, account di servizio e gruppi federati in un"unica operazione, aggiungendoli e assegnando ruoli a livello di organizzazione, cartella o flotta.' 
 ---
-= Aggiungi membri alla tua organizzazione di distribuzione locale di NetApp Console
+= Aggiungi membri e assegna ruoli nella distribuzione locale di NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: Aggiungi membri e assegna ruoli per fornire autorizzazioni a diversi li
 
 
 [role="lead"]
-Aggiungi membri alla tua organizzazione di distribuzione locale della NetApp Console e assegna ruoli per concedere l'accesso a livello di organizzazione, cartella o flotta per utenti, account di servizio e utenti di directory.
+Assegna ai membri i ruoli quando li aggiungi, così avranno l'accesso necessario nella tua organizzazione, nelle cartelle o nelle flotte.
 
 .Ruoli di accesso richiesti
 Super admin, admin dell'organizzazione o admin di cartelle o fleet (per le cartelle e le fleet che stai amministrando). link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
@@ -24,22 +24,21 @@ Super admin, admin dell'organizzazione o admin di cartelle o fleet (per le carte
 [[before-you-begin]]
 == Prima di iniziare
 
+Prepara le tue cartelle, le tue fleet e le tue risorse in modo che ogni membro abbia accesso all'ambito corretto.
+
 * Crea la gerarchia di cartelle e di flotta che corrisponde alla tua organizzazione. link:task-iam-manage-folders-fleets.html["Scopri come organizzare le tue risorse con cartelle e fleet"].
 * Associa le risorse alle flotte corrette prima di assegnare l'accesso ai membri. link:task-iam-manage-resources.html["Scopri come gestire le risorse in cartelle e fleet"].
-* Se stai aggiungendo un utente alla directory, integra prima il tuo servizio di directory. link:task-iam-active-directory-integrate.html["Scopri come integrarti con il tuo servizio di directory"].
 
 
 
 
-[[understand-how-access-is-granted-in-netapp-console-local-deployment]]
-== Scopri come viene concesso l'accesso nella distribuzione locale di NetApp Console
+[[choose-the-scope-for-each-role]]
+== Scegli l'ambito per ciascun ruolo
 
-NetApp Console utilizza il controllo degli accessi in base al ruolo (RBAC) per gestire le autorizzazioni. Assegna ruoli ai membri per fornire l'accesso necessario. Ogni ruolo definisce le azioni consentite per risorse specifiche.
+Scegli con cura l'ambito dell'assegnazione, in modo che ogni membro abbia accesso solo alle risorse di cui ha bisogno.
 
-Nota quanto segue sulla concessione dell'accesso nella distribuzione locale di NetApp Console:
-
-* Devi aggiungere esplicitamente ogni utente alla tua organizzazione e assegnargli almeno un ruolo prima che possa accedere alle risorse.
-* Il ruolo che assegni a livello di organizzazione o di cartella viene ereditato dagli ambiti secondari, quindi scegli attentamente l'ambito di assegnazione per dare al membro accesso solo dove necessario. link:concept-iam-rbac.html#role-inheritance["Scopri l'ereditarietà dei ruoli nella distribuzione locale di NetApp Console"].
+* Devi aggiungere esplicitamente ciascun membro alla tua organizzazione e assegnargli almeno un ruolo prima che possa accedere alle risorse.
+* Un ruolo che assegni a livello di organizzazione o di cartella viene ereditato dagli ambiti secondari. link:concept-iam-rbac.html#role-inheritance["Scopri l'ereditarietà dei ruoli nella distribuzione locale di NetApp Console"].
 
 
 
@@ -48,48 +47,41 @@ Nota quanto segue sulla concessione dell'accesso nella distribuzione locale di N
 [[add-members]]
 == Aggiungi membri alla tua organizzazione
 
-NetApp Console supporta tre tipi di membri: account utente, utenti della directory e account di servizio.
+Aggiungi ciascun membro e assegna i suoi primi ruoli su un'unica pagina.
 
 
-NOTE: Devi prima configurare un server di posta elettronica da usare con la distribuzione locale della Console prima di poter aggiungere utenti. link:task-console-configure-notifications-delivery.html["Scopri come configurare un server di posta elettronica."]
+NOTE: Prima di aggiungere membri, configura un server di posta elettronica, poiché la distribuzione locale della Console invia gli inviti tramite esso. Per aggiungere utenti o gruppi di directory, integra anche il tuo servizio di directory. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Scopri come configurare un server di posta elettronica"]. link:task-iam-active-directory-integrate.html["Scopri come integrarti con il tuo servizio di directory"].
 
-Gli utenti della directory si autenticano tramite il servizio di directory integrato, ma devi comunque aggiungere ciascun utente singolarmente e assegnare i ruoli nella distribuzione locale della Console. Crea gli account di servizio direttamente nella Console.
-
-Tutti i membri devono avere almeno un ruolo assegnato esplicitamente per poter accedere alla distribuzione locale di Console.
-
-Quando aggiungi un membro, scegli l'organizzazione, la cartella o il fleet a cui il membro deve accedere e assegna il ruolo o i ruoli iniziali di cui ha bisogno.
+Gli utenti della directory e i gruppi federati si autenticano tramite il tuo servizio di directory integrato, ma devi comunque aggiungerli singolarmente e assegnare i ruoli nella distribuzione locale di Console.
 
 
 
-[[add-a-user-account]]
-=== Aggiungi un account utente
+[[add-a-local-user]]
+=== Aggiungi un utente locale
 
-Devi avere il ruolo di Organization admin, Folder admin o fleet admin per aggiungere un utente a un'organizzazione, una cartella o un fleet, così potrà accedere alle risorse.
+Aggiungi un utente locale in modo che un collega possa accedere alla distribuzione locale di Console e lavorare con le risorse consentite dai suoi ruoli.
 
 .Passaggi
 . Seleziona *Amministrazione > Identità e accesso*.
 . Seleziona *Members*.
-. Seleziona *Aggiungi un membro*.
-. Per *Tipo di membro*, lascia selezionato *Utente*.
-. Per *Email dell'utente*, inserisci l'indirizzo email dell'utente associato all'accesso che ha creato.
-. Utilizza la sezione *Seleziona un'organizzazione, una cartella o un gruppo* per scegliere dove il membro deve avere accesso.
-+
-Nota quanto segue:
-
+. Seleziona *Aggiungi utente*.
+. Per *Tipo di membro*, seleziona *Utente locale*.
+. Inserisci il nome e l'indirizzo email dell'utente.
+. Nel pannello *Seleziona risorse*, seleziona l'organizzazione, la cartella o la flotta a cui il membro deve accedere.
 +
 ** Puoi selezionare solo le cartelle e i fleet per cui hai i permessi.
-** Quando selezioni un'organizzazione o una cartella, concedi al membro le autorizzazioni per tutti i suoi contenuti.
-** Puoi assegnare il ruolo di *Organization admin* solo a livello di organizzazione.
+** Quando selezioni un'organizzazione o una cartella, il membro ottiene i ruoli su tutto ciò che contiene.
 
 
-. *Seleziona una categoria* e poi seleziona un *Ruolo* che dia al membro le autorizzazioni iniziali di cui ha bisogno per l'organizzazione, la cartella o il fleet che hai selezionato.
+. Nel pannello *Seleziona ruoli*, seleziona uno o più ruoli che concedono al membro le autorizzazioni necessarie sulle risorse selezionate. Utilizza *Cerca per nome ruolo* per trovare un ruolo. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+. Seleziona *Aggiungi ruolo*.
 +
-link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+Le risorse e i ruoli vengono visualizzati nella tabella *Ruoli selezionati*.
 
-. Per concedere l'accesso a più cartelle, fleet o ruoli, seleziona *Aggiungi ruolo*, scegli la cartella, la fleet o la categoria di ruolo e seleziona un ruolo.
+. Facoltativo: per concedere al membro l'accesso a più risorse o ad altri ruoli su un'altra risorsa, seleziona di nuovo le risorse e i ruoli, quindi seleziona *Aggiungi ruolo*.
 . Seleziona *Aggiungi*.
 +
-La Console invia le istruzioni all'utente tramite e-mail.
+La distribuzione locale di Console ti invia via e-mail le istruzioni per impostare una password.
 
 
 
@@ -98,68 +90,94 @@ NOTE: I link di invito per gli utenti locali sono monouso e scadono dopo 7 giorn
 
 
 
-[[add-a-service-account]]
-[[service-account]]
-=== Aggiungi un account di servizio
+[[add-a-directory-user-from-active-directory]]
+[[add-a-directory-user]]
+=== Aggiungi un utente della directory da Active Directory
 
-Aggiungi un account di servizio quando devi automatizzare le attività o connetterti in modo sicuro alle API della Console. Dopo aver creato l'account, copia il suo client ID e il client secret per l'integrazione che lo utilizzerà.
+Assegna i primi ruoli a un utente di Active Directory in modo che possa lavorare con le risorse che gli assegni.
 
 .Passaggi
 . Seleziona *Amministrazione > Identità e accesso*.
 . Seleziona *Members*.
-. Seleziona *Aggiungi un membro*.
+. Seleziona *Aggiungi utente*.
+. Per *Tipo di membro*, seleziona *Utente della directory*.
+. Inserisci l'indirizzo email dell'utente della directory. Deve corrispondere all'indirizzo email presente nella tua directory.
+. Nel pannello *Seleziona risorse*, seleziona l'organizzazione, la cartella o la flotta a cui il membro deve accedere.
++
+** Puoi selezionare solo le cartelle e i fleet per cui hai i permessi.
+** Quando selezioni un'organizzazione o una cartella, il membro ottiene i ruoli su tutto ciò che contiene.
+
+
+. Nel pannello *Seleziona ruoli*, seleziona uno o più ruoli che concedono al membro le autorizzazioni necessarie sulle risorse selezionate. Utilizza *Cerca per nome ruolo* per trovare un ruolo. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+. Seleziona *Aggiungi ruolo*.
++
+Le risorse e i ruoli vengono visualizzati nella tabella *Ruoli selezionati*.
+
+. Facoltativo: per concedere al membro l'accesso a più risorse o ad altri ruoli su un'altra risorsa, seleziona di nuovo le risorse e i ruoli, quindi seleziona *Aggiungi ruolo*.
+. Seleziona *Aggiungi*.
+
+
+
+
+[[add-a-service-account]]
+[[service-account]]
+=== Aggiungi un account di servizio
+
+Aggiungi un account di servizio in modo che l'automazione e le integrazioni possano chiamare le API di deployment locale di Console utilizzando solo i ruoli che concedi.
+
+.Passaggi
+. Seleziona *Amministrazione > Identità e accesso*.
+. Seleziona *Members*.
+. Seleziona *Aggiungi utente*.
 . Per *Tipo di membro*, seleziona *Account di servizio*.
-. Inserisci un nome per l'account di servizio.
-. Utilizza la sezione *Seleziona un'organizzazione, una cartella o un fleet* per scegliere dove l'account di servizio deve accedere.
+. Inserisci un nome per l'account di servizio. Il nome può contenere fino a 40 caratteri: lettere, numeri, trattini bassi (_), punti (.) e trattini (-).
+. Nel pannello *Seleziona risorse*, seleziona l'organizzazione, la cartella o la flotta a cui il membro deve accedere.
 +
-Nota quanto segue:
-
-+
-** Puoi selezionare solo le cartelle e i gruppi per cui hai le autorizzazioni.
-** Selezionando un'organizzazione o una cartella, concedi al membro i permessi su tutti i suoi contenuti.
-** Puoi assegnare il ruolo di *Organization admin* solo a livello di organizzazione.
+** Puoi selezionare solo le cartelle e i fleet per cui hai i permessi.
+** Quando selezioni un'organizzazione o una cartella, il membro ottiene i ruoli su tutto ciò che contiene.
 
 
-. Seleziona una *Categoria* e poi un *Ruolo* che assegna all'account di servizio le autorizzazioni iniziali necessarie per l'organizzazione, la cartella o il fleet che hai selezionato.
+. Nel pannello *Seleziona ruoli*, seleziona uno o più ruoli che concedono al membro le autorizzazioni necessarie sulle risorse selezionate. Utilizza *Cerca per nome ruolo* per trovare un ruolo. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+. Seleziona *Aggiungi ruolo*.
 +
-link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+Le risorse e i ruoli vengono visualizzati nella tabella *Ruoli selezionati*.
 
-. Per concedere l'accesso a più cartelle, fleet o ruoli, seleziona *Aggiungi ruolo*, scegli la cartella, la fleet o la categoria di ruolo e seleziona un ruolo.
-. Scarica o copia l'ID client e il client secret.
+. Facoltativo: per concedere al membro l'accesso a più risorse o ad altri ruoli su un'altra risorsa, seleziona di nuovo le risorse e i ruoli, quindi seleziona *Aggiungi ruolo*.
+. Seleziona *Aggiungi*.
+. Copia o scarica l'ID client e il segreto client.
 +
-La Console mostra il client secret una sola volta. Copialo in modo sicuro; puoi ricrearlo più tardi se lo perdi.
+La distribuzione locale di Console mostra il client secret una sola volta. Copialo in modo sicuro; potrai ricrearlo in seguito se lo perdi.
 
 . Seleziona *Chiudi*.
 
 
 
 
-[[add-a-directory-user-to-your-organization]]
-== Aggiungi un utente della directory alla tua organizzazione
+[[add-a-federated-group-from-active-directory]]
+[[add-a-federated-group]]
+=== Aggiungi un gruppo federato da Active Directory
 
-Aggiungi un utente dal tuo servizio di directory integrato e assegnagli i primi ruoli. Ad esempio, aggiungi un nuovo storage engineer da Active Directory e assegna il ruolo Storage admin sulla  `Production-US-East` fleet così potrà lavorare in quella fleet.
+Assegna ai membri di un gruppo di Active Directory i loro primi ruoli in modo che possano lavorare sulle risorse che assegni.
 
-Devi prima configurare il servizio di directory prima di poter aggiungere utenti della directory. link:task-iam-active-directory-integrate.html["Scopri come integrarti con il tuo servizio di directory"].
+I ruoli sono cumulativi. Un utente della directory che ha un proprio ruolo e appartiene a un gruppo federato che ha un ruolo ottiene entrambi i ruoli al momento dell'accesso.
 
 .Passaggi
 . Seleziona *Amministrazione > Identità e accesso*.
 . Seleziona *Members*.
-. Seleziona *Aggiungi un membro*.
-. Per *Tipo di membro*, seleziona *Utente della directory*.
-. Per *Email dell'utente*, inserisci l'indirizzo email dell'utente della directory che vuoi aggiungere. Questo indirizzo email deve corrispondere all'indirizzo email associato all'accesso dell'utente nella tua directory.
-. Utilizza la sezione *Seleziona un'organizzazione, una cartella o un fleet* per scegliere dove l'utente della directory deve accedere.
+. Seleziona *Aggiungi utente*.
+. Per *Tipo di membro*, seleziona *Gruppo federato*.
+. Inserisci il nome del gruppo di Active Directory che desideri aggiungere. Questo nome deve corrispondere al nome associato all'accesso del gruppo nella tua directory.
+. Nel pannello *Seleziona risorse*, seleziona l'organizzazione, la cartella o la flotta a cui il membro deve accedere.
 +
-Nota quanto segue:
+** Puoi selezionare solo le cartelle e i fleet per cui hai i permessi.
+** Quando selezioni un'organizzazione o una cartella, il membro ottiene i ruoli su tutto ciò che contiene.
 
+
+. Nel pannello *Seleziona ruoli*, seleziona uno o più ruoli che concedono al membro le autorizzazioni necessarie sulle risorse selezionate. Utilizza *Cerca per nome ruolo* per trovare un ruolo. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+. Seleziona *Aggiungi ruolo*.
 +
-** Puoi selezionare solo le cartelle e i gruppi per cui hai le autorizzazioni.
-** Selezionando un'organizzazione o una cartella, concedi al membro i permessi su tutti i suoi contenuti.
-** Puoi assegnare il ruolo di *Organization admin* solo a livello di organizzazione.
+Le risorse e i ruoli vengono visualizzati nella tabella *Ruoli selezionati*.
 
-
-. Seleziona una *Categoria* e poi seleziona un *Ruolo* che dia all'utente della directory le autorizzazioni iniziali di cui ha bisogno per l'organizzazione, la cartella o il fleet che hai selezionato.
-+
-link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
-
-. Per concedere all'utente un accesso aggiuntivo ad altre cartelle, fleet o ruoli, seleziona *Aggiungi ruolo*, scegli la cartella o il fleet, la categoria di ruolo e seleziona un ruolo.
+. Facoltativo: per concedere al membro l'accesso a più risorse o ad altri ruoli su un'altra risorsa, seleziona di nuovo le risorse e i ruoli, quindi seleziona *Aggiungi ruolo*.
+. Seleziona *Aggiungi*.
 

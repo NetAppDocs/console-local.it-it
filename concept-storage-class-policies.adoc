@@ -80,10 +80,10 @@ La distribuzione locale della Console include policy definite dal sistema per tu
 | Nome | Tipo | Riserva di spazio | Modalità di crescita automatica | Policy di tiering | Tipo di volume (NAS) | Riepilogo 
 
 
-| predefinito | Definito dal sistema | Impostazione predefinita di sistema | Impostazione predefinita di sistema | nessuno | Impostazione predefinita di sistema | Da utilizzare per carichi di lavoro generici in cui il comportamento predefinito della piattaforma in termini di capacità è accettabile. 
+| Predefinito | Definito dal sistema | Impostazione predefinita di sistema | Crescere | Nessuno | Impostazione predefinita di sistema | Da utilizzare per carichi di lavoro generici in cui il comportamento predefinito della piattaforma in termini di capacità è accettabile. 
 
 
-| produzione | Definito dal sistema | Impostazione predefinita di sistema | crescere | nessuno | Impostazione predefinita di sistema | Da utilizzare per carichi di lavoro di produzione che devono espandersi automaticamente per evitare errori dovuti all'esaurimento dello spazio. 
+| Produzione | Definito dal sistema | Impostazione predefinita di sistema | Crescere | Nessuno | Impostazione predefinita di sistema | Usalo per i carichi di lavoro di produzione. 
 |===
 
 
@@ -95,13 +95,13 @@ La distribuzione locale della Console include policy definite dal sistema per tu
 | Nome | Tipo | Crittografia | Protezione contro i ransomware | FIPS | Riepilogo 
 
 
-| predefinito | Definito dal sistema | qualsiasi | qualsiasi | qualsiasi | Da utilizzare per carichi di lavoro in cui il comportamento di sicurezza predefinito della piattaforma è accettabile. 
+| Predefinito | Definito dal sistema | Qualunque | Qualunque | Qualunque | Da utilizzare per carichi di lavoro in cui il comportamento di sicurezza predefinito della piattaforma è accettabile. 
 
 
-| anti-ransomware | Definito dal sistema | qualsiasi | su | qualsiasi | Da utilizzare per carichi di lavoro contenenti dati sensibili o business-critical che richiedono una protezione attiva contro i ransomware. 
+| Anti-ransomware | Definito dal sistema | Qualunque | Su | Qualunque | Da utilizzare per carichi di lavoro contenenti dati sensibili o business-critical che richiedono una protezione attiva contro i ransomware. 
 
 
-| produzione | Definito dal sistema | abilitato | qualsiasi | qualsiasi | Usa per carichi di lavoro di produzione in cui la crittografia è richiesta per la conformità. 
+| Produzione | Definito dal sistema | Qualunque | Qualunque | Qualunque | Usalo per i carichi di lavoro di produzione. 
 |===
 
 
@@ -113,8 +113,8 @@ La distribuzione locale della Console include policy definite dal sistema per tu
 | Nome | Tipo | Istantanee orarie | Istantanee giornaliere | Snapshot settimanali | Snapshot mensili | Riepilogo 
 
 
-| predefinito | Definito dal sistema | 6 | 2 | 2 | 0 | Usa per carichi di lavoro standard che richiedono punti di ripristino a breve termine senza l’onere della conservazione a lungo termine. 
+| Predefinito | Definito dal sistema | 6 | 2 | 2 | 0 | Usa per carichi di lavoro standard che richiedono punti di ripristino a breve termine senza l’onere della conservazione a lungo termine. 
 
 
-| orario su 3 mesi | Definito dal sistema | 23 | 6 | 4 | 3 | Da utilizzare per carichi di lavoro regolamentati o critici per l'attività aziendale che richiedono punti di ripristino intraday granulari e tre mesi di conservazione dei dati storici. 
+| 3 mesi - oraria | Definito dal sistema | 23 | 6 | 4 | 3 | Da utilizzare per carichi di lavoro regolamentati o critici per l'attività aziendale che richiedono punti di ripristino intraday granulari e tre mesi di conservazione dei dati storici. 
 |===

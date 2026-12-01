@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: concept-alert-event-rules.html 
+keywords: monitors, alert monitors, event monitors, modified defaults, storage classes, netapp console local 
+summary: Scopri di più sui monitor di avvisi ed eventi nella distribuzione locale di NetApp Console, incluse le impostazioni predefinite modificate e le classi di archiviazione. 
+---
+= Scopri di più sui monitor di avvisi ed eventi nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+La pagina Monitor nella distribuzione locale di NetApp Console ti offre una vista unica di tutti i monitor degli avvisi e degli eventi forniti da NetApp, insieme a tutte le personalizzazioni che hai apportato.
+
+.Ruoli di accesso richiesti
+Super admin, Organization admin o Storage admin possono personalizzare i monitor. Tutti gli altri ruoli possono visualizzare la pagina Monitors. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+
+
+
+[[why-shipped-monitors]]
+== Perché i monitor sono stati spediti
+
+NetApp seleziona, classifica e gestisce le versioni di ogni monitor di avviso e monitor di evento e distribuisce gli aggiornamenti con le release di distribuzione locale di NetApp Console. Non puoi creare nuovi monitor di avviso o monitor di evento da segnali raw di ONTAP EMS o E-Series MEL. Invece:
+
+* Attivare o disattivare un monitor preinstallato.
+* Regola la soglia su un monitor preinstallato che ha un valore di soglia. La soglia si applica all'intera organizzazione.
+* Richiedi al tuo contatto di supporto che NetApp aggiunga la copertura per una condizione non ancora inclusa nella pagina Monitors.
+
+
+Questo approccio mantiene la coerenza tra gravità, associazione agli oggetti e linee guida per la risoluzione dei problemi in tutta l'infrastruttura, garantendo che gli identificativi dei monitor rimangano stabili anche dopo gli aggiornamenti.
+
+
+
+[[tabs]]
+== Schede
+
+La pagina *Monitors* organizza i monitor in schede, filtrate in base al servizio che selezioni (*All services*, *Backup and Recovery*, *Console*, *E-Series*, *ONTAP management* o *StorageGRID*):
+
+* *Monitor degli avvisi*: monitor degli avvisi forniti da NetApp. Ogni riga mostra il nome dell'avviso, il servizio, l'area di impatto, la gravità, l'origine dell'avviso e la soglia. Usa l'interruttore *Stato* per abilitare o disabilitare il monitor.
+* *Impostazioni predefinite modificate*: monitor di avviso le cui impostazioni differiscono da quelle predefinite di NetApp. Ogni riga mostra il nome dell'avviso, il servizio, la gravità, l'origine dell'avviso, il valore predefinito e la soglia.
+* *Classi di storage*: una vista di sola lettura dei monitor di avviso che la distribuzione locale di Console ricava automaticamente dalle definizioni delle tue classi di storage. Questi monitor si aggiornano automaticamente quando salvi una classe di storage, quindi li gestisci dalla classe di storage, non da questa scheda. link:concept-storage-classes.html["Scopri le classi di archiviazione"].
+* *Monitor eventi*: un registro di sola lettura dei tipi di eventi operativi che la distribuzione locale di NetApp Console e i relativi servizi connessi possono emettere.
+
+
+
+
+[[related-information]]
+== Informazioni correlate
+
+* link:concept-console-alerts.html["Scopri avvisi ed eventi"]
+* link:task-console-events-monitor.html["Visualizza eventi"]
+* link:task-alert-rules-manage.html["Crea e gestisci le regole di notifica"]
+* link:concept-storage-classes.html["Scopri le classi di archiviazione"]
+

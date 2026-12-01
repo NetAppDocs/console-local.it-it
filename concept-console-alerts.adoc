@@ -29,6 +29,19 @@ Usa gli avvisi nella distribuzione locale della NetApp Console per:
 
 
 
+[[alerts-and-events]]
+== Avvisi ed eventi
+
+La distribuzione locale della console distingue tra due tipi di segnali:
+
+* Gli *avvisi* sono condizioni con stato e un ciclo di vita da aperto a risolto, come ad esempio un volume che si avvicina a una soglia di capacità. Un avviso rimane attivo finché la condizione sottostante non si risolve o finché non lo risolvi. Risolvere un avviso chiude quell'istanza di avviso: non sposta l'avviso nel feed degli eventi.
+* Gli *eventi* sono occorrenze discrete, point-in-time, senza uno stato aperto o risolto, come l'avvio, il completamento o l'errore di un processo di backup. Un evento potrebbe comunque richiedere un seguito, ma non c'è nulla da chiudere o risolvere nella pagina Events.
+
+
+link:concept-alert-event-rules.html["Scopri di più sui monitor di avvisi ed eventi"] e link:task-console-events-monitor.html["Scopri la pagina degli eventi"].
+
+
+
 [[alert-severity-and-impact-areas]]
 == Gravità dell'allerta e aree di impatto
 
@@ -45,7 +58,7 @@ Ogni allerta include un livello di gravità e un'area di impatto:
 
 * *Gli avvisi ONTAP* provengono dall'Event Management System (EMS) di ONTAP sui cluster on-premises scoperti dalla distribuzione locale della Console, così come dalle metriche di monitoraggio raccolte da ONTAP. link:https://docs.netapp.com/us-en/ontap-ems/acp-auto-events.html["Scopri di più su ONTAP EMS e sugli avvisi disponibili."^]
 * *NetApp Backup and Recovery alert* derivano dalle azioni di Backup and Recovery. link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["Scopri di più sugli avvisi di NetApp Backup and Recovery."^]
-* Le autorizzazioni in tuo possesso determinano quali flotte puoi visualizzare. Limita la visualizzazione all'intera organizzazione, a una flotta specifica o a un singolo sistema. La scheda *Stato di salute dei sistemi* mostra lo stato di ciascun sistema e la scheda *Avvisi* mostra l'elenco degli avvisi correnti per l'ambito selezionato.
+* Le tue autorizzazioni determinano quali flotte puoi visualizzare. Dal selettore di ambito, scegli *Tutte* o una flotta specifica. L'ambito si applica alle schede *Avvisi*, *Eventi* e *Stato di salute del sistema*.
 * L'esportazione in formato CSV riflette l'ambito, il testo di ricerca e i filtri correnti.
 
 
@@ -54,7 +67,9 @@ Ogni allerta include un livello di gravità e un'area di impatto:
 [[notification-rules]]
 == Regole di notifica
 
-Crea regole di notifica per determinare quali avvisi generano notifiche e chi le riceve. Una regola di notifica presenta le seguenti caratteristiche:
+Crea regole di notifica per gli avvisi al fine di determinare quali avvisi generano notifiche e chi le riceve. Una regola di notifica presenta le seguenti caratteristiche:
+
+Gli amministratori dello storage possono visualizzare, creare, modificare ed eliminare le regole di notifica degli avvisi. Gli utenti con ruolo di visualizzazione dello storage possono visualizzare le notifiche, ma non possono gestire le regole di notifica degli avvisi. link:reference-iam-storage-roles.html["Scopri le autorizzazioni dei ruoli storage"].
 
 * Abbina gli avvisi relativi al servizio (come ONTAP management o Backup and Recovery), la gravità, l'area di impatto e il sistema di destinazione.
 * Per l'invio tramite e-mail, invia notifiche agli utenti con i ruoli di accesso specificati. Per l'invio tramite webhook, invia i dati di avviso all'endpoint configurato: l'accesso a tali dati è controllato dall'applicazione ricevente, non dalla distribuzione locale della Console.
@@ -62,12 +77,17 @@ Crea regole di notifica per determinare quali avvisi generano notifiche e chi le
 * Puoi disattivarlo durante una finestra di manutenzione per sopprimere gli avvisi previsti.
 
 
-La distribuzione locale della Console include una regola di notifica predefinita che è attiva immediatamente dopo l'installazione. La regola predefinita monitora tutti i servizi e i sistemi per gli avvisi di gravità critica e invia le notifiche solo al Centro notifiche della Console: nessuna consegna tramite email o webhook viene configurata finché non la imposti tu. Puoi visualizzare e modificare questa regola e creare regole personalizzate per adattarle al tuo ambiente.
+La distribuzione locale di Console include una regola di notifica predefinita attiva subito dopo l'installazione. La regola predefinita monitora tutti i servizi per gli avvisi con gravità Critical e invia le notifiche solo al Console Notification Center; la consegna tramite email o webhook non è configurata finché non la configuri. Puoi visualizzare e modificare questa regola e creare regole personalizzate in base al tuo ambiente.
 
 Gli avvisi di livello Info sono visibili nella pagina Avvisi, ma non vengono recapitati tramite notifica a meno che tu non crei esplicitamente una regola che includa il livello di gravità Info.
 
 .Informazioni correlate
 * link:task-alerts-monitor.html["Monitora e analizza gli avvisi"]
+* link:task-console-events-monitor.html["Visualizza eventi"]
+* link:concept-alert-event-rules.html["Scopri di più sui monitor di avvisi ed eventi"]
 * link:task-alert-rules-manage.html["Crea e gestisci le regole di notifica"]
 * link:reference-ontap-alerts.html["Scopri gli avvisi ONTAP nella distribuzione locale di NetApp Console"]
+* link:reference-e-series-alerts.html["Scopri gli avvisi di E-Series nella distribuzione locale di NetApp Console"]
+* link:reference-storagegrid-alerts.html["Scopri gli avvisi di StorageGRID nella distribuzione locale di NetApp Console"]
+* link:reference-vm-alerts.html["Scopri gli avvisi della VM per la distribuzione locale di Console"]
 

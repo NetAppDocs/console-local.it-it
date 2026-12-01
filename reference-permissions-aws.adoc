@@ -1,0 +1,104 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-aws.html 
+keywords: aws, permissions, iam, amazon s3, backup and recovery, search and restore, datalock 
+summary: 'Esamina le autorizzazioni AWS necessarie all"utente IAM per NetApp Backup and Recovery nella distribuzione locale di NetApp Console.' 
+---
+= Autorizzazioni AWS per NetApp Backup and Recovery nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Concedi le autorizzazioni AWS necessarie a NetApp Backup and Recovery affinché la distribuzione locale di NetApp Console possa gestire le tue risorse di Backup and Recovery in Amazon S3.
+
+Assegna le autorizzazioni all'utente IAM di cui hai aggiunto l'ID della chiave di accesso e la chiave di accesso segreta alla distribuzione locale della Console. La VM di distribuzione locale della Console utilizza queste credenziali per effettuare richieste API AWS.
+
+Backup and Recovery richiede anche le autorizzazioni S3 per il cluster ONTAP. Per i requisiti della policy ONTAP e della destinazione corrente, fai riferimento a https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["Configura le autorizzazioni S3 per NetApp Backup and Recovery"^].
+
+
+
+[[required-aws-permissions-for-backup-and-recovery]]
+== Autorizzazioni AWS necessarie per Backup and Recovery
+
+Concedi queste autorizzazioni per le operazioni standard di Backup and Recovery:
+
+* s3:GetBucketLocation
+* s3:ListAllMyBuckets
+* s3:ListBucket
+* s3:CreateBucket
+* s3:GetLifecycleConfiguration
+* s3:PutLifecycleConfiguration
+* s3:PutBucketTagging
+* s3:ListBucketVersions
+* s3:GetBucketAcl
+* s3:PutBucketPublicAccessBlock
+* s3:GetObject
+* ec2:DescribeVpcEndpoints
+* kms:ListAliases
+* s3:PutEncryptionConfiguration
+
+
+
+
+[[additional-aws-permissions-for-search-and-restore]]
+== Autorizzazioni AWS aggiuntive per la ricerca e il ripristino
+
+Concedi queste autorizzazioni aggiuntive quando utilizzi Search and Restore:
+
+* s3:CreateBucket
+* s3:DeleteObject
+* s3:DeleteObjectVersion
+* s3:GetBucketAcl
+* s3:ListBucket
+* s3:ListBucketVersions
+* s3:ListBucketMultipartUploads
+* s3:PutObject
+* s3:PutBucketAcl
+* s3:PutLifecycleConfiguration
+* s3:PutBucketPublicAccessBlock
+* s3:AbortMultipartUpload
+* s3:ListMultipartUploadParts
+
+
+
+
+[[additional-aws-permissions-for-datalock]]
+== Autorizzazioni AWS aggiuntive per DataLock
+
+Concedi queste autorizzazioni aggiuntive quando utilizzi DataLock:
+
+* s3:GetObjectVersionTagging
+* s3:GetBucketObjectLockConfiguration
+* s3:GetObjectVersionAcl
+* s3:PutObjectTagging
+* s3:DeleteObject
+* s3:DeleteObjectTagging
+* s3:GetObjectRetention
+* s3:DeleteObjectVersionTagging
+* s3:PutObject
+* s3:GetObject
+* s3:PutBucketObjectLockConfiguration
+* s3:GetLifecycleConfiguration
+* s3:ListBucketByTags
+* s3:GetBucketTagging
+* s3:DeleteObjectVersion
+* s3:ListBucketVersions
+* s3:ListBucket
+* s3:PutBucketTagging
+* s3:GetObjectTagging
+* s3:PutBucketVersioning
+* s3:PutObjectVersionTagging
+* s3:GetBucketVersioning
+* s3:GetBucketAcl
+* s3:BypassGovernanceRetention
+* s3:PutObjectRetention
+* s3:GetBucketLocation
+* s3:GetObjectVersion
+
+
+Dopo aver configurato le autorizzazioni, link:task-adding-aws-accounts.html["aggiungi le credenziali AWS alla distribuzione locale di Console"].

@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: Visualizza il feed degli eventi in tempo reale nella distribuzione locale di NetApp Console per vedere singoli eventi operativi nella tua infrastruttura. 
+---
+= Visualizza gli eventi nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Usa la scheda Eventi nella distribuzione locale di NetApp Console per visualizzare un feed in tempo reale di singoli eventi operativi nell'intera infrastruttura, separato dagli avvisi di stato mostrati nella scheda Avvisi.
+
+.Ruolo di accesso richiesto
+Tutti i ruoli. Gli eventi sono mostrati solo per le risorse che sei autorizzato a visualizzare. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+
+Un evento registra che qualcosa è accaduto in un determinato momento, ad esempio il ridimensionamento automatico di un volume o un'azione di Autonomous Engine su un volume. A differenza di un avviso, un evento non ha uno stato aperto o risolto: non c'è nulla da confermare o chiudere nella scheda Eventi. Quando un avviso viene risolto, non compare come evento; viene registrato nella cronologia dell'avviso stesso.
+
+
+NOTE: La scheda Eventi conserva i record per una finestra mobile di 3 giorni. Questa finestra non è configurabile. Gli eventi più vecchi di 3 giorni vengono rimossi automaticamente.
+
+
+
+[[view-the-events-feed]]
+== Visualizza il feed degli eventi
+
+Controlla gli eventi recenti, come i ridimensionamenti automatici dei volumi, per capire cosa è cambiato nelle tue risorse negli ultimi 3 giorni.
+
+.Passaggi
+. Seleziona *Health > Alerts > Overview*.
+. Seleziona la scheda *Eventi*.
+. Controlla il feed. Ogni riga mostra il nome dell'evento, il servizio, l'origine (la risorsa interessata, collegata ai relativi dettagli), la categoria e la gravità (Informativo, Avviso o Critico).
+. Facoltativamente, usa i filtri di colonna su *Servizio*, *Categoria* o *Gravità* per restringere l'elenco, oppure usa l'icona di ricerca per trovare un evento specifico.
+. Seleziona il collegamento sorgente in una riga per visualizzare i dettagli della risorsa interessata.
+
+
+
+
+[[related-information]]
+== Informazioni correlate
+
+* link:concept-console-alerts.html["Scopri avvisi ed eventi"]
+* link:concept-alert-event-rules.html["Scopri di più sui monitor di avvisi ed eventi"]
+* link:task-alerts-monitor.html["Monitora e analizza gli avvisi"]
+* link:task-alert-rules-manage.html["Crea e gestisci le regole di notifica"]
+

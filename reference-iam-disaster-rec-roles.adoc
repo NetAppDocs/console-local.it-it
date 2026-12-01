@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: 'I ruoli di Disaster Recovery separano le responsabilità di amministrazione del ripristino, failover, pianificazione della replica e visualizzazione nell"implementazione locale di NetApp Console.' 
+---
+= Ruoli di Disaster Recovery per la distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+I ruoli di Disaster Recovery nella distribuzione locale di NetApp Console separano le responsabilità di amministrazione del ripristino, failover, pianificazione della replica e visualizzazione, in modo che ogni membro abbia solo l'accesso richiesto dal proprio ruolo.
+
+link:concept-iam-choose-roles.html#data-service-role-examples["Scopri come scegliere i ruoli per i servizi dati"].
+
+NetApp Disaster Recovery ha i seguenti ruoli:
+
+* [[disaster-recovery-admin]]*Amministratore del disaster recovery*: Esegui qualsiasi azione.
+* [[disaster-recovery-failover-admin]]*Amministratore del failover per il disaster recovery*: Esegui failover e migrazioni.
+* [[disaster-recovery-application-admin]]*Amministratore dell'applicazione di ripristino di emergenza*: crea e modifica i piani di replica e avvia i failover di prova.
+* [[disaster-recovery-viewer]]*Visualizzatore di ripristino di emergenza*: Visualizza le informazioni senza eseguire azioni.
+
+
+Ogni ruolo si applica solo alle risorse dell'organizzazione, della cartella o del fleet in cui lo assegni.
+
+link:reference-iam-predefined-roles.html["Confronta tutti i ruoli di accesso documentati"].
+
+
+
+[[disaster-recovery-role-permissions]]
+== Autorizzazioni del ruolo di ripristino di emergenza
+
+Confronta le autorizzazioni dei ruoli di Disaster Recovery per decidere chi amministra il ripristino, chi esegue i failover e le migrazioni, chi pianifica la replica e chi può solo visualizzare.
+
+[cols="28,18,18,18,18"]
+|===
+| Azione | Amministratore del disaster recovery | Amministrazione del failover del disaster recovery | Amministratore dell'applicazione di disaster recovery | Visualizzatore di disaster recovery 
+
+
+5+| *Attivazione e individuazione* 
+
+
+| Attiva licenza | Sì | No | Sì | No 
+
+
+| Inizia la prova gratuita | Sì | No | No | No 
+
+
+| Avvia la scoperta dei carichi di lavoro | Sì | No | No | No 
+
+
+| Visualizza la dashboard e tutte le schede | Sì | Sì | Sì | Sì 
+
+
+| Visualizza le informazioni sulla licenza | Sì | Sì | Sì | Sì 
+
+
+| Visualizza le credenziali | Sì | Sì | No | No 
+
+
+| Crea, aggiorna o elimina le credenziali | Sì | Sì | No | No 
+
+
+5+| *Siti* 
+
+
+| Visualizza i siti | Sì | Sì | Sì | Sì 
+
+
+| Aggiungi, modifica o elimina siti o cluster | Sì | No | No | No 
+
+
+| Visualizza i cluster | Sì | No | No | No 
+
+
+5+| *Piani di replica* 
+
+
+| Visualizza i piani di replica | Sì | Sì | Sì | Sì 
+
+
+| Visualizza i dettagli del piano di replica | Sì | Sì | Sì | Sì 
+
+
+| Crea o modifica i piani di replica | Sì | Sì | Sì | No 
+
+
+| Crea report | Sì | No | No | No 
+
+
+| Visualizza le snapshot | Sì | Sì | Sì | Sì 
+
+
+| Esegui test di failover | Sì | Sì | Sì | No 
+
+
+| Esegui i failover | Sì | Sì | No | No 
+
+
+| Esegui i failback | Sì | Sì | No | No 
+
+
+| Esegui migrazioni | Sì | Sì | No | No 
+
+
+5+| *Impostazioni* 
+
+
+| Crea o modifica AppVaults | Sì | Sì | No | No 
+
+
+| Crea o modifica le trasformazioni delle risorse | Sì | Sì | No | No 
+
+
+5+| *Gruppi di risorse* 
+
+
+| Visualizza i gruppi di risorse | Sì | Sì | Sì | Sì 
+
+
+| Crea, modifica o elimina gruppi di risorse | Sì | No | Sì | No 
+
+
+5+| *Monitoraggio dei job* 
+
+
+| Visualizza le offerte di lavoro | Sì | No | Sì | Sì 
+
+
+| Annulla i processi | Sì | Sì | Sì | No 
+|===

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-users-fleets-assign.html 
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console 
-summary: Verifica o modifica le assegnazioni di accesso dei membri per cartelle e gruppi di archiviazione in NetApp Console distribuzione locale. 
+summary: Esamina o modifica quali membri hanno accesso a una cartella o a una flotta nella distribuzione locale di NetApp Console. 
 ---
 = Visualizza o modifica le assegnazioni di accesso alla flotta nella distribuzione locale di NetApp Console
 :hardbreaks:
@@ -14,7 +14,9 @@ summary: Verifica o modifica le assegnazioni di accesso dei membri per cartelle 
 
 
 [role="lead"]
-Verifica o modifica le assegnazioni di accesso dei membri per cartelle e storage fleet nella distribuzione locale di NetApp Console. Gli admin di cartelle e storage fleet di solito lavorano da questa vista perché mostra solo gli ambiti che amministrano.
+Esamina o modifica quali membri hanno accesso a una cartella o a una flotta nella distribuzione locale di NetApp Console.
+
+Gli admin di cartelle e storage fleet di solito lavorano da questa vista perché mostra solo gli ambiti che amministrano.
 
 .Ruoli di accesso richiesti
 Super amministratore, amministratore dell'organizzazione o amministratore di cartella o di flotta. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
@@ -62,7 +64,7 @@ Per aggiungere un nuovo membro e assegnargli il suo primo ruolo, usa invece l'at
 ** *Modifica il ruolo di un membro*: Per qualsiasi membro con un ruolo diverso da Organization admin, seleziona il ruolo attuale e scegli un nuovo ruolo. La modifica si applica solo a questo livello; i ruoli ereditati da un livello superiore non vengono visualizzati qui.
 ** *Rimuovi l'accesso del membro a questo ambito*: Per un membro a cui è stato assegnato un ruolo direttamente in questa cartella o flotta, rimuovi il ruolo per revocarne l'accesso a questo ambito. Questa operazione non rimuove il membro dall'organizzazione né influisce sui ruoli che ha in altri ambiti.
 +
-link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Rimuovi un membro dalla tua organizzazione"].
+link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Elimina un membro dalla tua organizzazione"].
 
 
 

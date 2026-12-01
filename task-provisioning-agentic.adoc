@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-provisioning-agentic.html 
-keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local 
-summary: 'Utilizza il provisioning assistito dall"IA per richiedere storage, esaminare un piano proposto e approvare la modifica nella distribuzione locale della NetApp Console.' 
+keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local, ask, allow 
+summary: 'Utilizza il provisioning assistito dall"IA per richiedere storage e scegli se rivedere il piano o lasciarlo eseguire nell"implementazione locale di NetApp Console.' 
 ---
 = Esegui il provisioning dello storage con flussi di lavoro assistiti dall'IA (agentici) nella distribuzione locale di NetApp Console
 :hardbreaks:
@@ -33,14 +33,22 @@ Prepara flotte, sistemi, classi di storage e accesso LLM così l'assistente può
 
 * Assicurati che l'integrazione LLM sia configurata e abilitata per la tua distribuzione locale della NetApp Console.
 * Assicurati che la flotta target contenga sistemi di storage rilevati.
-* Assicurati che le classi di archiviazione siano configurate e associate alla flotta così l'assistente può proporre piani allineati alle classi.
+* Assicurati che le classi di storage siano configurate in modo che l'assistente possa proporre piani allineati alle classi.
 
+
+Scegli se rivedere il piano prima che l'assistente crei il volume, la LUN o la condivisione. Quando *Gestisci storage* è impostato su *Chiedi*, approva il piano. Quando *Gestisci storage* è impostato su *Consenti*, l'assistente esegue il provisioning del carico di lavoro senza chiedere conferma. link:task-console-asst-use.html#console-assistant-capabilities["Scopri come scegliere quando l'assistente della Console chiede conferma prima di agire"].
 
 .Passaggi
 . Apri l'assistente NetApp Console.
 . Descrivi in modo semplice ciò di cui hai bisogno (ad esempio, protocollo, dimensioni, ambiente, intento di prestazione e flotta di destinazione, se applicabile).
-. Esamina il piano proposto, inclusi: la flotta selezionata e il posizionamento del sistema di destinazione, se applicabile. La classe di storage selezionata o consigliata. Le impostazioni chiave che verranno applicate, come il comportamento della capacità, la pianificazione della protezione, i requisiti di sicurezza e l'intento relativo alla QoS, se indicato.
-. Conferma o modifica il piano. Se il piano seleziona una classe o un posizionamento imprevisti, specifica la classe, la flotta o i vincoli desiderati e rigenera il piano.
-. Approva l'esecuzione per predisporre il carico di lavoro.
+. Quando l'assistente mostra un piano, esaminalo, inclusi i seguenti aspetti:
++
+** La flotta selezionata e il posizionamento del sistema di destinazione, se applicabile.
+** La classe di storage selezionata o consigliata.
+** Le impostazioni chiave che verranno applicate, come il comportamento della capacità, la pianificazione della protezione, i requisiti di sicurezza e l'intento relativo alla QoS, se indicato.
+
+
+. Se il piano seleziona una classe o un posizionamento imprevisti, specifica la classe, la flotta o i vincoli desiderati e rigenera il piano.
+. Se l'assistente chiede l'approvazione, approva il piano.
 . Verifica la risorsa creata nell'inventario di storage e conferma che sia associata alla classe di storage prevista per il monitoraggio continuo delle derive.
 

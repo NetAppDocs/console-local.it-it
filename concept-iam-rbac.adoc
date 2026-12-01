@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: concept-iam-rbac.html 
 keywords: roles, permissions, role-based access control, rbac, iam, identity and access management, least privilege, access control, NetApp Console local access, organization access, folder access, fleet access, resource access, directory users, AD, Active Directory, directory services 
-summary: 'Gestisci l"accesso degli utenti alla distribuzione locale della NetApp Console con il controllo degli accessi in base al ruolo (RBAC), assegnando ruoli predefiniti a livello di organizzazione, cartella o flotta. Ogni ruolo concede autorizzazioni specifiche che definiscono quali azioni gli utenti possono eseguire nell"ambito assegnato.' 
+summary: 'Gestisci l"accesso alla distribuzione locale di NetApp Console con il controllo degli accessi in base al ruolo (RBAC), assegnando i ruoli a livello di organizzazione, cartella o flotta.' 
 ---
-= Scopri il controllo degli accessi in base al ruolo nella distribuzione locale di NetApp Console
+= Controllo degli accessi in base al ruolo per la distribuzione locale di NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,59 +14,51 @@ summary: 'Gestisci l"accesso degli utenti alla distribuzione locale della NetApp
 
 
 [role="lead"]
-Gestisci l'accesso degli utenti alla distribuzione locale della NetApp Console con il controllo degli accessi in base al ruolo (RBAC), assegnando ruoli predefiniti a livello di organizzazione, cartella o flotta. Ogni ruolo concede autorizzazioni specifiche che definiscono quali azioni gli utenti possono eseguire nell'ambito assegnato.
+Il controllo degli accessi in base al ruolo (RBAC) nella distribuzione locale di NetApp Console associa le autorizzazioni di ciascun membro alle sue responsabilità e all'ambito delle risorse.
 
-NetApp progetta i ruoli di distribuzione locale della Console con il principio del minimo privilegio, così ogni ruolo include solo le autorizzazioni necessarie per le sue attività. Questo approccio migliora la sicurezza limitando l'accesso a ciò di cui ogni membro ha bisogno.
+NetApp progetta i ruoli di distribuzione locale di Console secondo il principio del privilegio minimo, in modo che ogni ruolo includa solo le autorizzazioni necessarie per le sue attività.
 
-Dopo aver organizzato le risorse in cartelle e fleet, assegna ai membri dell'organizzazione uno o più ruoli per cartelle o fleet specifici, che permettono loro di svolgere solo le proprie responsabilità.
+Dopo aver organizzato le risorse in cartelle e flotte, assegna i ruoli che corrispondono alle responsabilità e all'ambito delle risorse di ciascun membro.
 
-Ad esempio, puoi assegnare a un membro il ruolo di Backup and Recovery admin per uno specifico livello di flotta, permettendogli di eseguire operazioni di Backup and Recovery per le risorse all'interno di quella flotta, senza concedergli un accesso più ampio all'intera organizzazione. A questo stesso utente puoi assegnare il ruolo per diverse flotte all'interno della tua organizzazione.
-
-Puoi assegnare ai membri più ruoli per lo stesso ambito o per ambiti diversi, a seconda delle loro responsabilità. Ad esempio, un'organizzazione di piccole dimensioni potrebbe assegnare allo stesso membro sia il ruolo di Storage admin che quello di Backup and Recovery admin a livello di organizzazione, mentre un'organizzazione più grande potrebbe assegnare a membri diversi ciascun ruolo a livello di fleet.
+link:concept-iam-choose-roles.html["Scopri come scegliere i ruoli di accesso"].
 
 
 
-[[types-of-console-organization-members]]
-== Tipi di membri dell'organizzazione Console
+[[member-types-in-netapp-console-local-deployment]]
+== Tipi di membri nella distribuzione locale di NetApp Console
 
-NetApp Console la distribuzione locale supporta i seguenti tipi di membri:
+La distribuzione locale della console supporta i seguenti tipi di membri:
 
-* _Utenti_: I singoli utenti possono essere utenti locali che aggiungi alla distribuzione locale della NetApp Console e che usano credenziali locali, oppure utenti di directory che si autenticano tramite il tuo servizio Active Directory o LDAP integrato. A entrambi i tipi di utenti possono essere assegnati ruoli nella distribuzione locale della NetApp Console per accedere alle risorse.
-* _Account di servizio_: account non umani che applicazioni o servizi utilizzano per interagire con NetApp Console distribuzione locale tramite API. Puoi aggiungere account di servizio direttamente all'organizzazione della distribuzione locale della Console.
+* _Utenti locali_: singoli utenti che aggiungi alla distribuzione locale di Console. Usano credenziali locali.
+* _Utenti della directory_: singoli utenti che si autenticano tramite Active Directory integrato.
+* _Gruppi federati_: gruppi dal tuo Active Directory integrato. Assegna un ruolo a un gruppo per dare a tutti i suoi membri lo stesso accesso.
+* _Account di servizio_: account non umani che applicazioni o servizi usano per interagire con la distribuzione locale di Console tramite API. Puoi aggiungere account di servizio direttamente alla tua organizzazione di distribuzione locale di Console.
 
 
 link:task-iam-manage-members-permissions.html#add-members["Scopri come aggiungere membri alla tua organizzazione."]
 
 
 
-[[predefined-roles-in-netapp-console-local-deployment]]
-== Ruoli predefiniti nella distribuzione locale di NetApp Console
+[[roles-and-scope]]
+== Ruoli e ambito di applicazione
 
-NetApp Console deployment locale include ruoli predefiniti che puoi assegnare ai membri dell'organizzazione. Ogni ruolo include autorizzazioni che specificano quali azioni un membro può eseguire nell'ambito assegnato (organizzazione, cartella o fleet).
+La distribuzione locale di Console include ruoli predefiniti che puoi assegnare ai membri dell'organizzazione. Ogni ruolo include autorizzazioni che specificano quali azioni un membro può eseguire nell'ambito assegnato (organizzazione, cartella o flotta).
 
-NetApp Console
+Puoi assegnare ruoli a livello di organizzazione, cartella o flotta, a meno che un ruolo non abbia una restrizione di ambito documentata. Assegna più ruoli quando le responsabilità di un membro si estendono a diverse aree, come lo storage e la protezione dei dati. Le autorizzazioni derivanti da ogni assegnazione di ruolo sono cumulative.
 
-* Ruoli della piattaforma: Fornisci le autorizzazioni di amministrazione della distribuzione locale della Console
-* Ruoli dei servizi dati: Fornisci le autorizzazioni per gestire servizi dati specifici, come Ransomware Resilience e Backup and Recovery
-* Ruoli dell'applicazione: Fornisci autorizzazioni per gestire lo storage e per controllare nella Console gli eventi e gli avvisi di distribuzione locale
+Per scegliere l'accesso per un membro, abbina i ruoli alle responsabilità del membro, quindi assegna ogni ruolo all'ambito (organizzazione, cartella o fleet) che corrisponde all'ampiezza dell'accesso che il membro deve avere. link:concept-folders-fleets-overview.html#organization-design-examples["Scopri come diverse organizzazioni strutturano ruoli e ambiti nella distribuzione locale di Console"].
 
-
-Puoi assegnare più ruoli a un membro in base alle sue responsabilità. Ad esempio, potresti assegnare a un membro sia il ruolo di Storage admin che quello di Backup and Recovery admin per una specifica fleet.
-
-Per scegliere i permessi di accesso per un membro, associa la categoria di ruolo alle responsabilità del membro, quindi assegna il ruolo all'ambito (organizzazione, cartella o fleet) che corrisponde a quanto ampio dovrebbe essere l'accesso per quel membro. link:concept-folders-fleets-overview.html#organization-design-examples["Scopri come diverse organizzazioni strutturano ruoli e ambiti nella distribuzione locale della NetApp Console"].
-
-link:reference-iam-predefined-roles.html["Scopri i ruoli predefiniti che puoi assegnare ai membri in NetApp Console distribuzione locale"].
+link:concept-iam-choose-roles.html["Scopri come scegliere i ruoli di accesso"]. link:reference-iam-predefined-roles.html["Scopri i ruoli predefiniti che puoi assegnare ai membri in Console local deployment"].
 
 
 
-[[how-role-inheritance-works]]
 [[role-inheritance]]
-== Come funziona l'ereditarietà dei ruoli
+== Ereditarietà dei ruoli
 
 Quando assegni un ruolo a livello di organizzazione o di cartella, quel ruolo viene ereditato dagli ambiti secondari all'interno di quella parte della gerarchia. Questo significa che i ruoli a livello di organizzazione si applicano all'organizzazione, i ruoli a livello di cartella si applicano a tutte le cartelle secondarie e alle flotte in quella cartella, e i ruoli a livello di flotta si applicano solo alle risorse in quella flotta.
 
 Usa l'ambito che corrisponde all'accesso che vuoi che il membro mantenga. Ad esempio, assegna un ruolo a livello di cartella quando il membro ha bisogno dello stesso accesso su più flotte in una regione. Assegna il ruolo a livello di flotta quando il membro deve accedere solo a una flotta.
 
-Non puoi sovrascrivere l'accesso ereditato a un livello inferiore. Se un membro eredita un ruolo dall'organizzazione o da una cartella, modifica quell'assegnazione al livello superiore in cui l'hai concessa originariamente.
+Non puoi sovrascrivere l'accesso ereditato in un ambito inferiore. Le assegnazioni di ruolo aggiuntive aggiungono autorizzazioni; non rimuovono le autorizzazioni ereditate da un ambito superiore. Per rimuovere l'accesso ereditato, devi modificare l'assegnazione nell'ambito superiore in cui l'hai concesso inizialmente.
 
-link:concept-folders-fleets-overview.html["Scopri cartelle e gruppi nella distribuzione locale di NetApp Console"]. link:task-iam-manage-roles.html["Gestisci l'accesso dei membri"]. link:task-iam-users-fleets-assign.html["Gestisci le assegnazioni di accesso alla flotta"].
+link:concept-folders-fleets-overview.html["Scopri di più su cartelle e fleet nella distribuzione locale di Console"]. link:task-iam-manage-roles.html["Gestisci l'accesso dei membri"]. link:task-iam-users-fleets-assign.html["Gestisci le assegnazioni di accesso alla flotta"].

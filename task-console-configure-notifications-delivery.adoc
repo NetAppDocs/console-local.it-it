@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-configure-notifications-delivery.html 
-keywords: console local, SMTP, email server, webhook,  notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
-summary: Configura i canali di recapito delle notifiche per la distribuzione locale di NetApp Console. 
+keywords: console local, SMTP, email server, webhook, webhook destination, audit logs, export audit logs, edit webhook, refresh webhook destination, remove webhook destination, notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
+summary: 'Configura email e webhook per le notifiche di avviso e l"esportazione del file di log di audit, e modifica, aggiorna o rimuovi le destinazioni dei webhook nella distribuzione locale di NetApp Console.' 
 ---
-= Configura i canali di consegna delle notifiche nella distribuzione locale di NetApp Console
+= Configura la consegna tramite e-mail e webhook per le notifiche e i registri di controllo nella distribuzione locale di NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,10 +14,10 @@ summary: Configura i canali di recapito delle notifiche per la distribuzione loc
 
 
 [role="lead"]
-Nella distribuzione locale di NetApp Console, puoi configurare più canali per le notifiche di avviso, inclusi email e webhook.
+Configura i canali e-mail e webhook nella distribuzione locale di NetApp Console in modo che le notifiche di avviso e i file di log di audit raggiungano le persone e gli strumenti che intervengono su di esse.
 
 .Ruoli di accesso richiesti
-Super amministratore o amministratore dell'organizzazione. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
+Super amministratore, amministratore dell'organizzazione o amministratore delle operazioni di Console. link:reference-iam-console-operations-roles.html["Scopri i ruoli operativi di Console"].
 
 Per impostazione predefinita, la distribuzione locale della Console visualizza le notifiche tramite il suo sistema di notifica integrato. Configurando canali di consegna aggiuntivi puoi ricevere le notifiche nel modo che si adatta meglio al tuo flusso di lavoro.
 
@@ -83,10 +83,14 @@ Se il test non va a buon fine, verifica nuovamente le impostazioni inserite e as
 
 Configura i webhook per inviare notifiche dalla distribuzione locale della Console ad altri strumenti o servizi. Puoi configurare più webhook, ognuno dei quali punta a un endpoint diverso. Ad esempio, uno per un SIEM e un altro per un servizio di paging di reperibilità.
 
+I webhook possono anche ricevere i log di controllo. link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Scopri come esportare i log di audit in un webhook"].
+
 Dopo che crei un webhook, gli utenti con il ruolo di Storage admin possono assegnarlo a specifiche regole di avviso. Ad esempio, possono inviare avvisi critici via email mentre inviano tutti gli avvisi a uno strumento di monitoraggio di terze parti tramite un webhook.
 
 
-NOTE: La distribuzione locale della console non impone il controllo degli accessi agli endpoint webhook. Qualsiasi utente o sistema in grado di raggiungere l'URL dell'endpoint riceve i dati di avviso. Assicurati che l'accesso all'applicazione ricevente sia limitato agli utenti autorizzati tramite i controlli di accesso dell'applicazione stessa.
+NOTE: La distribuzione locale di Console non applica il controllo degli accessi agli endpoint webhook. Qualsiasi utente o sistema che può raggiungere l'URL dell'endpoint riceve l'avviso o i dati di audit. Assicurati che l'accesso all'applicazione ricevente sia limitato agli utenti autorizzati tramite i controlli di accesso dell'applicazione stessa.
+
+Le credenziali del webhook, come le intestazioni di autenticazione e i token, sono archiviate nel secrets vault di Console local deployment. Solo gli utenti con il ruolo di Super admin o Organization admin possono visualizzare i valori delle credenziali; gli altri ruoli vedono solo il nome del webhook, l'endpoint e lo stato di consegna. La rotazione delle credenziali di un webhook è un'azione manuale avviata da un admin: Console local deployment non ruota automaticamente le credenziali.
 
 .Prima di iniziare
 Conferma che la distribuzione locale della Console possa raggiungere l'applicazione ricevente tramite la rete e raccogli l'URL dell'endpoint, il metodo HTTP e tutti i dettagli di autenticazione o certificato richiesti da quell'applicazione.
@@ -98,6 +102,7 @@ Conferma che la distribuzione locale della Console possa raggiungere l'applicazi
 . Inserisci i dettagli richiesti per il webhook:
 +
 ** Un nome descrittivo per il webhook.
+** *Descrizione*: A cosa serve il webhook, ad esempio per l'instradamento delle notifiche o dei log di audit.
 ** L'URL dell'endpoint fornito dall'applicazione ricevente.
 ** metodo HTTP
 ** Facoltativo: un certificato autofirmato in formato PEM.
@@ -114,3 +119,61 @@ Utilizza JSON per webhook generici ed endpoint REST personalizzati. Utilizza OTE
 Dopo aver salvato il webhook, è disponibile per gli utenti selezionarlo dove i webhook sono supportati, ad esempio nelle opzioni di invio degli avvisi. link:task-alert-rules-manage.html["Scopri come creare regole di avviso e assegnare webhook per la consegna degli avvisi."]
 
 
+
+Ogni webhook configurato mostra l'ora dell'ultima consegna riuscita, l'ora dell'ultimo errore con un riepilogo degli errori e il tasso di successo delle consegne nelle ultime 24 ore, così puoi verificare che un webhook funzioni correttamente senza uscire dalla pagina Configuration.
+
+
+
+[[edit-a-webhook-destination]]
+[[edit-a-webhook]]
+=== Modifica una destinazione webhook
+
+Aggiorna l'endpoint, il certificato, le intestazioni o il formato di un webhook in modo che l'applicazione ricevente continui a ricevere i log di audit.
+
+.Passaggi
+. Seleziona *Amministrazione > Audit > Webhooks*.
+. Alla fine della riga del webhook, seleziona il menu *...* e poi seleziona *Modifica destinazione*.
+. Modifica l'URL dell'endpoint, il certificato, le intestazioni o il formato.
++
+Non puoi modificare il nome o il metodo HTTP.
+
+. Per verificare che l'applicazione ricevente sia raggiungibile, seleziona *Test webhook*.
+. Seleziona *Salva*.
+
+
+.Risultato
+Torna alla pagina *Webhooks* e la distribuzione locale di Console mostra il messaggio *Updated the webhook configuration.*
+
+
+
+[[refresh-a-webhook-destination]]
+=== Aggiorna una destinazione webhook
+
+Verifica che una destinazione webhook riceva i log di audit aggiornandone lo stato. La pagina *Webhooks* mostra *Stato della connessione*, *Ultimo accodamento riuscito* e *Ultimo errore di accodamento* per ciascuna destinazione.
+
+.Passaggi
+. Seleziona *Amministrazione > Audit > Webhooks*.
+. Alla fine della riga del webhook, seleziona il menu *...* e poi seleziona *Aggiorna destinazione*.
+
+
+.Risultato
+La distribuzione locale di Console mostra il messaggio *Refreshed the webhook destination.* e aggiorna lo stato della destinazione.
+
+
+
+[[remove-a-webhook-destination-from-audit-log-export]]
+=== Rimuovere una destinazione webhook dall'esportazione del log di audit
+
+Smetti di inviare i log di controllo a una destinazione webhook che non utilizzi più, senza eliminare il webhook.
+
+
+CAUTION: L'invio dei log di controllo alla destinazione si interrompe immediatamente. Gli eventi che si verificano mentre la destinazione è rimossa non vengono recapitati, anche se la aggiungi nuovamente in seguito.
+
+.Passaggi
+. Seleziona *Amministrazione > Audit > Webhooks*.
+. Alla fine della riga del webhook, seleziona il menu *...* e poi seleziona *Rimuovi destinazione*.
+. Nella finestra di dialogo *Rimuovi destinazione*, seleziona *Rimuovi*.
+
+
+.Risultato
+La destinazione non riceve più i log di audit. Il webhook non viene eliminato e puoi link:task-audit-console-activity.html#select-existing-webhook-destinations["selezionalo di nuovo come destinazione"].

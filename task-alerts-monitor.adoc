@@ -16,7 +16,7 @@ summary: 'Visualizza gli avvisi attivi in tutta l"organizzazione o per una flott
 [role="lead"]
 Monitora e analizza gli avvisi nella distribuzione locale di NetApp Console per mantenere l'integrità dello storage e ridurre al minimo le interruzioni.
 
-Visualizza gli avvisi attivi in tutta l'organizzazione o in una flotta specifica, assegnagli una priorità in base alla gravità e all'area di impatto e indaga sulle cause principali così puoi risolvere i problemi prima che si aggravino. Quando un avviso include un'azione consigliata o un'opzione "Fix It", puoi passare direttamente dall'indagine alla risoluzione.
+Visualizza gli avvisi attivi in tutta l'organizzazione o in una flotta specifica, assegna loro una priorità in base alla gravità e all'area di impatto e analizza le cause principali per risolvere i problemi prima che si aggravino. Quando un avviso include *Review and fix*, puoi passare direttamente dall'analisi alla risoluzione.
 
 .Ruolo di accesso richiesto
 Tutti i ruoli. Gli avvisi vengono visualizzati solo per le risorse che sei autorizzato a visualizzare. Se non vedi una risorsa nell'elenco delle risorse disponibili, non hai l'autorizzazione per visualizzarne gli avvisi. link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
@@ -36,9 +36,12 @@ NOTE: Puoi anche impostare regole di notifica per ricevere avvisi tramite email 
 [[available-alerts]]
 == Avvisi disponibili
 
-La distribuzione locale di NetApp Console supporta gli avvisi per ONTAP e NetApp Backup and Recovery.
+La distribuzione locale di NetApp Console supporta gli avvisi per ONTAP, E-Series, StorageGRID e NetApp Backup and Recovery.
 
 * link:reference-ontap-alerts.html["Scopri gli avvisi ONTAP nella distribuzione locale di NetApp Console"]
+* link:reference-e-series-alerts.html["Scopri gli avvisi di E-Series nella distribuzione locale di NetApp Console"]
+* link:reference-storagegrid-alerts.html["Scopri gli avvisi di StorageGRID nella distribuzione locale di NetApp Console"]
+* link:reference-vm-alerts.html["Scopri gli avvisi della VM per la distribuzione locale di Console"]
 * link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["Scopri di più sugli avvisi di NetApp Backup and Recovery."^]
 
 
@@ -47,7 +50,7 @@ La distribuzione locale di NetApp Console supporta gli avvisi per ONTAP e NetApp
 [[view-the-alerts-dashboard]]
 == Visualizza la dashboard degli avvisi
 
-Usa la dashboard degli avvisi per avere una panoramica rapida dell'attività di avviso attuale per l'ambito che hai selezionato. La dashboard riassume gli avvisi attivi per gravità e area di impatto e include un grafico che mostra la distribuzione degli avvisi nelle ultime 24 ore, così puoi individuare subito le tendenze.
+Utilizza la dashboard degli avvisi per ottenere una panoramica rapida dell'attività corrente degli avvisi per l'ambito selezionato. La dashboard riassume gli avvisi attivi per gravità e area di impatto, e il grafico *Andamento degli avvisi critici nelle ultime 24 ore* mostra come sono cambiati gli avvisi critici, consentendoti di individuare rapidamente le tendenze.
 
 Puoi filtrare la dashboard per concentrarti sugli avvisi critici o sugli avvisi relativi a una specifica area di impatto.
 
@@ -127,7 +130,7 @@ Quando indaghi su un avviso ONTAP, puoi anche andare direttamente all'interfacci
 ** Una flotta specifica per vedere gli avvisi solo per quella flotta
 
 
-. In una delle due schede, seleziona il nome dell'avviso che vuoi esaminare per visualizzarne i dettagli.
+. Nella scheda *Avvisi*, seleziona il nome dell'avviso. Nella scheda *Stato di salute del sistema*, seleziona *Visualizza avvisi* per il sistema, quindi seleziona il nome dell'avviso.
 +
 image:screenshot-alerts-investigate.png["Visualizza i dettagli dell'avviso"]
 
@@ -142,7 +145,7 @@ image:screenshot-alerts-details.png["Visualizza i dettagli dell'avviso e vai su 
 [[remediate-an-alert]]
 == Risolvi un avviso
 
-Quando un avviso include un'azione consigliata o un'opzione "Correggi", usala per passare dalla fase di indagine a quella di risoluzione senza uscire dai dettagli dell'avviso.
+Quando un avviso include *Rivedi e correggi*, utilizzalo per passare dalla fase di indagine a quella di risoluzione senza uscire dai dettagli dell'avviso.
 
 .Passaggi
 . Seleziona *Health > Alerts > Overview*.
@@ -153,11 +156,26 @@ Quando un avviso include un'azione consigliata o un'opzione "Correggi", usala pe
 
 
 . Seleziona l'avviso che vuoi risolvere.
-. Esamina i dettagli dell'avviso, poi seleziona l'azione consigliata o l'opzione *Fix It* se disponibile.
-. Segui i passaggi guidati per applicare la soluzione e poi torna ai dettagli dell'avviso per confermare lo stato dell'avviso.
+. Esamina i dettagli dell'avviso, quindi seleziona *Rivedi e correggi* se è disponibile.
+. Esamina l'azione proposta, quindi seleziona *Remediate*. Torna ai dettagli dell'avviso per confermare lo stato dell'avviso.
 
 
 Se l'azione risolve il problema, l'avviso non risulta più attivo per quell'ambito. Se l'avviso rimane attivo, rivedi di nuovo i dettagli dell'avviso e continua l'indagine.
+
+
+
+[[apply-bulk-remediation-to-grouped-alerts]]
+== Applica la correzione in blocco agli avvisi raggruppati
+
+Risolvi lo stesso avviso su più oggetti contemporaneamente, in modo da applicare l'azione una sola volta.
+
+.Passaggi
+. Seleziona *Salute > Avvisi > Avvisi risolvibili*.
+. Espandi un gruppo di avvisi, quindi seleziona *Review and fix*.
+. Seleziona gli oggetti da includere, quindi seleziona *Continua*.
+. Completa tutti i campi mostrati dall'azione proposta. Ad esempio, per *Ridimensiona volume*, inserisci una *Nuova dimensione* maggiore della dimensione attuale, che viene applicata a tutti gli oggetti selezionati.
+. Seleziona *Correggi*.
+
 
 
 
@@ -178,8 +196,8 @@ Quando indaghi su un avviso ONTAP, puoi anche andare direttamente all'interfacci
 ** Una flotta specifica per vedere gli avvisi solo per quella flotta
 
 
-. Seleziona la scheda *Systems health* per visualizzare l'elenco completo degli avvisi attivi per l'ambito selezionato.
-. In una delle due schede, seleziona il nome dell'avviso che vuoi esaminare per visualizzarne i dettagli.
+. Seleziona la scheda *Avvisi*.
+. Seleziona il nome dell'avviso che desideri esaminare.
 +
 image:screenshot-alerts-investigate.png["Visualizza i dettagli dell'avviso"]
 

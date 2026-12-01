@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: concept-labels.html 
+keywords: labels, metadata, label catalog, labeling rules, inheritance, labels API, business context, netapp console local 
+summary: Scopri come le etichette nella distribuzione locale di NetApp Console ti consentono di associare il contesto aziendale, come sito, ambiente e applicazione, agli oggetti di storage. 
+---
+= Scopri le etichette nella distribuzione locale di NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Un'etichetta è una coppia chiave-valore, ad esempio `Site=Bangalore`, `Environment=Production` o `Application=ERP`, che associ a un sistema, SVM, volume o LUN per registrare il contesto aziendale di quello storage. Le etichette vengono gestite centralmente in *Administration* e condivise in tutta la tua organizzazione, offrendo alla distribuzione locale di NetApp Console e alle persone che la usano un vocabolario condiviso per rispondere a domande a cui i soli dettagli dell'infrastruttura non possono rispondere, ad esempio quale app supporta un volume, a quale sito appartiene o chi ne è il proprietario.
+
+
+
+[[what-labels-solve]]
+== Che cosa risolvono le etichette
+
+Senza etichette, le informazioni su quale applicazione, sito, ambiente o proprietario appartiene un oggetto di storage si trovano in genere al di fuori di Console local deployment, nelle convenzioni di denominazione, nei fogli di calcolo o nelle conoscenze interne. Le etichette rendono questo contesto parte dell'oggetto di storage stesso, il che significa che è disponibile ovunque lavori in Console local deployment:
+
+* *Gli oggetti di storage portano con sé il proprio contesto.* Quando individui un sistema o crei un volume o una LUN, puoi applicargli etichette come `Application=ERP` o `Environment=Dev` nell'ambito di quel flusso di lavoro.
+* *Le regole di etichettatura applicano quel contesto su larga scala.* Invece di etichettare le risorse una alla volta, puoi definire condizioni, come l'intervallo IP di un sistema o i protocolli consentiti di un SVM, così le risorse corrispondenti vengono etichettate automaticamente, con eccezioni dove necessario.
+
+
+
+
+[[how-labels-work]]
+== Come funzionano le etichette
+
+Le etichette nella distribuzione locale di Console si basano su alcuni concetti correlati:
+
+* *Catalogo delle etichette*: il vocabolario delle chiavi di etichetta disponibili nella tua implementazione. Ogni chiave ha un set definito di valori. Non puoi modificare o eliminare una chiave o un valore mentre è in uso da una regola di etichettatura, un'assegnazione di oggetti o un filtro; rimuovi prima queste dipendenze.
+* *Regole di etichettatura*: regole automatizzate che applicano un'etichetta alle risorse di un determinato tipo (sistema, SVM, volume o LUN) in base a condizioni specifiche per quel tipo di risorsa, ad esempio il nome del sistema o l'indirizzo IP per i sistemi, oppure i protocolli consentiti e il sistema padre per le SVM. Una regola può essere eseguita una sola volta o in modo continuativo e puoi vedere in anteprima quali risorse interesserà prima di salvarla.
+* *Ereditarietà*: un'impostazione facoltativa di una regola di etichettatura, denominata *Applica agli oggetti figlio*, che copia l'etichetta della regola dall'oggetto corrispondente ai relativi oggetti figlio, ad esempio da un sistema agli SVM, ai volumi e ai LUN sottostanti. L'ereditarietà avviene solo tramite una regola; le etichette applicate manualmente, durante il rilevamento o durante il provisioning rimangono su quello specifico oggetto. Un oggetto figlio può sovrascrivere un valore ereditato con il proprio valore e il valore dell'oggetto figlio ha la precedenza. link:task-labels-manage.html["Scopri come creare una regola di etichettatura"].
+* *API delle etichette*: un'API per la creazione, la lettura, l'aggiornamento e l'interrogazione delle etichette, utilizzata da altre funzionalità e integrazioni di distribuzione locale di Console per leggere e scrivere etichette.
+
+
+Definisci e gestisci il catalogo delle etichette e le regole di etichettatura in *Administration*. Il ruolo Label admin gestisce questa configurazione, viene assegnato solo a livello di organization e può applicare etichette alle risorse di storage. Il ruolo Label user può applicare etichette esistenti alle risorse di storage, ma non può creare o gestire etichette o regole di etichettatura. Può essere assegnato a livello di organization, folder o fleet per definire l'ambito dello storage che può etichettare. L'Organization admin assegna ai membri i ruoli Label admin e Label user, ma il solo ruolo di Organization admin non conferisce diritti sul catalogo né di applicazione delle etichette. link:reference-iam-labels-roles.html["Scopri i ruoli di accesso alle etichette"].
+
+
+
+[[where-labels-appear-in-console-local-deployment]]
+== Dove appaiono le etichette nella distribuzione locale di Console
+
+Una volta definite e applicate le etichette, diverse aree della distribuzione locale di Console le utilizzano:
+
+* *Inventory*: visualizza le etichette su una risorsa, incluse quelle applicate durante il rilevamento o il provisioning, e aggiungi o rimuovi etichette manuali su una risorsa nell'ambito.
+* *Rilevamento e provisioning del sistema*: come passaggio facoltativo, puoi applicare etichette a un sistema appena rilevato o a un volume o LUN appena creato.
+
+
+Applichi le etichette alla distribuzione locale di Console tramite l'interfaccia utente o la Labels API. La distribuzione locale di Console non riscrive le etichette in ONTAP, Unified Manager o altri sistemi di origine.
