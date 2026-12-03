@@ -26,7 +26,7 @@ NetApp Console la distribuzione locale crea una fleet predefinita quando crei un
 [[using-folders-and-fleets-to-organize-resources]]
 == Usa cartelle e fleet per organizzare le risorse
 
-Cartelle e flotte sono i due elementi costitutivi che usi per dare alla tua organizzazione una forma che rispecchi il modo in cui i tuoi team lavorano davvero. Ad esempio, una cartella per ogni regione, con una flotta di produzione e una di sviluppo all'interno di ciascuna.
+Cartelle e flotte sono i due elementi fondamentali che utilizzi per modellare la tua organizzazione in modo che rispecchi il modo in cui i tuoi team lavorano davvero. Ad esempio, puoi creare una cartella per ogni regione, con una flotta di produzione e una flotta di sviluppo al suo interno.
 
 * Le cartelle raggruppano flotte correlate e supportano l'amministrazione delegata e l'ereditarietà dei ruoli.
 * Le flotte sono il luogo in cui associ le risorse per la gestione e concedi agli utenti l'accesso operativo.

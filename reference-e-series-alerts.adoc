@@ -160,7 +160,7 @@ Questi avvisi indicano una configurazione di unità, batteria, pool o host non s
 | Firmware dell'unità non verificato | Avvertimento | Rilevato firmware dell'unità con revisione inferiore 
 
 
-| Tecnologia flash dell'unità non supportata | Critico | La tecnologia flash dell'unità non è supportata da questo sistema. Ad esempio, un'unità NVMe QLC in un sistema che non supporta le unità QLC, oppure un'unità non QLC in un sistema che richiede unità QLC. 
+| Tecnologia flash dell'unità non supportata | Critico | La tecnologia flash dell'unità non è supportata su questo sistema. Ad esempio, questo avviso viene visualizzato per un'unità NVMe QLC in un sistema che non supporta le unità QLC oppure per un'unità non QLC in un sistema che richiede unità QLC. 
 
 
 | Allineamento incompatibile per l'unità di emulazione | Critico | Allineamento incompatibile per l'unità di emulazione 

@@ -81,7 +81,7 @@ Ad esempio: netapp%92proxy
 
 Mantieni l'accesso a Internet della distribuzione locale di Console e il recapito di AutoSupport quando cambiano le impostazioni del proxy, aggiornando la configurazione in modo che corrisponda alla tua rete.
 
-Se la configurazione del proxy per la tua rete cambia, la distribuzione locale di Console potrebbe perdere l'accesso a Internet e non riuscire a inviare messaggi AutoSupport. Ad esempio, se qualcuno modifica la password del proxy server o aggiorna il certificato.
+Se la configurazione del proxy per la tua rete cambia, la distribuzione locale di Console potrebbe perdere l'accesso a internet e non riuscire a inviare messaggi AutoSupport. Ad esempio, qualcuno potrebbe modificare la password del proxy server o aggiornare il certificato.
 
 .Passaggi
 . Seleziona *Administration > Console*.
