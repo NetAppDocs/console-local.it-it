@@ -16,8 +16,8 @@ summary: 'Confronta NetApp Console (SaaS) con la distribuzione locale di NetApp 
 [role="lead"]
 Confronta NetApp Console e la distribuzione locale di NetApp Console per decidere quale si adatta meglio al tuo ambiente, ai tuoi sistemi di storage e ai tuoi servizi dati. NetApp Console utilizza agenti Console che distribuisci nel tuo ambiente. La distribuzione locale di Console è una macchina virtuale (VM) senza agenti che gestisce sistemi ONTAP, StorageGRID ed E-Series on-premises con gestione dello storage basata su policy.
 
-
-NOTE: Scegli NetApp Console se gestisci ambienti cloud e on-premises e vuoi che NetApp gestisca l'infrastruttura della piattaforma. Scegli la distribuzione locale di NetApp Console se gestisci un ambiente di storage on-premises di grandi dimensioni e hai bisogno di una gestione dello storage basata su policy e di traffico di gestione che rimanga nella tua infrastruttura.
+[role="lead"]
+Scegli NetApp Console se gestisci ambienti cloud e on-premises e vuoi che NetApp gestisca l'infrastruttura della piattaforma. Scegli la distribuzione locale di NetApp Console se gestisci un ambiente di storage on-premises di grandi dimensioni e hai bisogno di una gestione dello storage basata su policy e di traffico di gestione che rimanga nella tua infrastruttura.
 
 
 

@@ -7,7 +7,13 @@
 [[administration-features]]
 === Funzionalità di amministrazione
 
-Le funzionalità di amministrazione ti aiutano a configurare, proteggere e gestire l'implementazione locale di NetApp Console, inclusi accesso, connessioni di rete, audit, dati di supporto, migrazione e VM. Prima di eseguire l'aggiornamento, controlla la modifica della porta inbound, perché le connessioni sulle porte bloccate smettono di funzionare.
+Le funzionalità di amministrazione ti aiutano a configurare, proteggere e gestire l'implementazione locale di NetApp Console, inclusi accesso, connessioni di rete, audit, dati di supporto, migrazione e VM.
+
+
+
+==== Prima dell'aggiornamento, sposta le connessioni dalle porte in entrata bloccate
+
+La versione 5.1.0 blocca tutto il traffico in entrata verso la distribuzione locale di NetApp Console, ad eccezione delle porte TCP 22, 443 e 6443. Le integrazioni e i processi di gestione che usano altre porte, come l'accesso all'interfaccia web sulla porta TCP 9083, smettono di funzionare dopo l'installazione o l'aggiornamento e l'aggiornamento non ti avvisa. Spostali su una porta consentita, ad esempio HTTPS sulla porta 443, prima di eseguire l'aggiornamento. Tenere aperte solo le porte minime richieste migliora significativamente il tuo livello di sicurezza https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Scopri le porte di rete per NetApp Console in una distribuzione locale"^].
 
 
 
@@ -74,12 +80,6 @@ Ora puoi esportare i registri di controllo dalla distribuzione locale di NetApp 
 ==== Abilita AutoSupport e invia i log all'assistenza NetApp
 
 AutoSupport è ora disponibile ed è abilitato per impostazione predefinita. Puoi attivarlo o disattivarlo e scegliere il giorno della settimana e l'ora in cui i log vengono inviati al NetApp Support. Puoi anche inviare un messaggio AutoSupport su richiesta https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Scopri di più sulla configurazione di AutoSupport"^].
-
-
-
-==== Prima dell'aggiornamento, sposta le connessioni dalle porte in entrata bloccate
-
-La versione 5.1.0 blocca tutto il traffico in entrata verso la distribuzione locale di NetApp Console, ad eccezione delle porte TCP 22, 443 e 6443. Le integrazioni che usano altre porte, come la porta TCP 9083 per l'interfaccia web, smettono di funzionare dopo che installi o aggiorni, quindi spostale su una porta consentita, ad esempio HTTPS sulla porta 443, prima di eseguire l'aggiornamento. Tenere aperte solo le porte minime necessarie migliora notevolmente il tuo livello di sicurezza. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Scopri le porte di rete per NetApp Console in una distribuzione locale"^].
 
 
 

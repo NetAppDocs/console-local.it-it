@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: Configura un proxy server esplicito o trasparente per la distribuzione locale di NetApp Console per instradare il traffico Internet outbound attraverso un proxy. 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: Configura un proxy server esplicito o trasparente per la distribuzione locale di NetApp Console, per instradare il traffico Internet outbound, incluso AutoSupport, attraverso un proxy. 
 ---
 = Configura la distribuzione locale di NetApp Console per utilizzare un proxy server
 :hardbreaks:
@@ -19,6 +19,10 @@ Configura un proxy server esplicito o trasparente per la distribuzione locale di
 .Ruoli di accesso richiesti
 Super amministratore, amministratore dell'organizzazione o amministratore delle operazioni di Console. link:reference-iam-console-operations-roles.html["Scopri i ruoli operativi di Console"].
 
+.Prima di iniziare
+* Configura il tuo proxy per consentire il traffico dalla distribuzione locale di Console verso gli endpoint necessari, come `https://support.netapp.com` e `https://mysupport.netapp.com` per AutoSupport. link:reference-ports-on-prem.html#required-outbound-access["Scopri i requisiti di accesso outbound"].
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ Verifica che il tipo di proxy, il protocollo e la posizione di hosting siano sup
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== Abilita un proxy esplicito per la distribuzione locale di NetApp Console
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== Configura un proxy esplicito o trasparente per la distribuzione locale di NetApp Console
 
 Instrada il traffico Internet outbound della distribuzione locale di Route Console attraverso il proxy della tua organizzazione per rispettare le policy di rete che richiedono l'accesso tramite proxy.
 

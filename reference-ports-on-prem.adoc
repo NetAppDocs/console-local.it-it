@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: reference-ports-on-prem.html 
-keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
-summary: 'Porte in entrata che la distribuzione locale di NetApp Console consente o blocca, e la porta outbound, i domini e l"URL necessari per NTP, le credenziali e AutoSupport.' 
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, endpoints, outbound domains, allow domains, mysupport.netapp.com, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
+summary: Porte in entrata che la distribuzione locale di NetApp Console consente o blocca, e le porte outbound e gli endpoint necessari per NTP, le credenziali e AutoSupport. 
 ---
 = Requisiti di rete per la distribuzione locale di NetApp Console
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 'Porte in entrata che la distribuzione locale di NetApp Console consent
 
 
 [role="lead"]
-Prima dell'installazione o dell'aggiornamento, verifica le porte inbound che la distribuzione locale di NetApp Console consente o blocca e l'accesso outbound necessario, così potrai configurare l'accesso alla rete.
+Esamina le porte in entrata che la distribuzione locale di NetApp Console consente o blocca e le porte in uscita e gli endpoint di cui ha bisogno, in modo da poter configurare l'accesso alla rete prima dell'installazione o dell'aggiornamento.
 
 
 
@@ -66,23 +66,36 @@ Consulta link:reference-local-known-limitations.html["limitazioni note per la di
 
 
 
-[[required-outbound-ntp-port-for-netapp-console-local-deployment]]
+[[required-outbound-access-for-netapp-console-local-deployment]]
+[[required-outbound-access]]
+== Accesso outbound richiesto per la distribuzione locale di NetApp Console
+
+Apri le porte outbound in queste tabelle e assicurati che la VM di distribuzione locale di Console possa raggiungere gli endpoint elencati con esse. Se configuri un proxy server per la distribuzione locale di Console, consenti anche gli endpoint sul proxy.
+
+
+
+[[time-synchronization]]
 [[required-outbound-ntp-port]]
-== Porta NTP outbound richiesta per la distribuzione locale di NetApp Console
+=== Sincronizzazione temporale
 
-Consenti alla VM di distribuzione locale di Console di raggiungere i server Network Time Protocol (NTP) tramite la porta UDP 123 per la sincronizzazione dell'ora.
+[cols="30,10,15,45"]
+|===
+| Destinazione | Porta | Protocollo | Necessario per 
 
 
+| I tuoi server NTP | 123 | UDP | Sincronizza l'ora 
+|===
 
-[[required-outbound-domains-for-aws-and-azure-credentials-in-netapp-console-local-deployment]]
+
+[[aws-and-azure-credentials]]
 [[required-outbound-domains-for-cloud-credentials]]
-== Domini outbound richiesti per le credenziali AWS e Azure nella distribuzione locale di NetApp Console
+=== Credenziali AWS e Azure
 
-Consenti le seguenti connessioni outbound dalla VM di distribuzione locale di Console in modo da poter aggiungere le credenziali AWS o Azure. Se configuri un proxy server per la distribuzione locale di Console, consenti anche i domini sul proxy. Queste regole outbound sono separate dalle porte in entrata consentite dalla distribuzione locale di Console.
+Consenti alla VM di deployment locale di Console di raggiungere questi endpoint così puoi aggiungere le credenziali AWS o Azure.
 
 [cols="30,8,12,20,30"]
 |===
-| Dominio | Porta | Protocollo | Necessario per | Utilizzato per 
+| Punto finale | Porta | Protocollo | Necessario per | Utilizzato per 
 
 
 | `sts.us-east-1.amazonaws.com` | 443 | TCP (HTTPS) | Aggiungi credenziali AWS | Verifica della chiave di accesso e lettura dell'ID dell'account AWS 
@@ -95,8 +108,19 @@ Consenti le seguenti connessioni outbound dalla VM di distribuzione locale di Co
 |===
 
 
-[[required-outbound-url-for-autosupport-in-netapp-console-local-deployment]]
-[[required-outbound-url-for-autosupport]]
-== URL outbound richiesto per AutoSupport nella distribuzione locale di NetApp Console
+[[autosupport-endpoints]]
+[[required-outbound-endpoints-for-autosupport]]
+=== endpoint AutoSupport
 
-Consenti alla VM di distribuzione locale di Console di raggiungere  `https://support.netapp.com/put/AsupPut` tramite HTTPS (TCP 443) in modo che i messaggi AutoSupport raggiungano il supporto NetApp. Se configuri un proxy server per la distribuzione locale di Console, consenti anche l'URL sul proxy.
+[[required-outbound-url-for-autosupport]]Consenti alla VM di distribuzione locale della Console di raggiungere questi endpoint in modo che i messaggi AutoSupport raggiungano l'assistenza NetApp.
+
+[cols="45,10,15,30"]
+|===
+| Punto finale | Porta | Protocollo | Necessario per 
+
+
+| `https://support.netapp.com` | 443 | TCP (HTTPS) | Invia messaggi AutoSupport 
+
+
+| `https://mysupport.netapp.com` | 443 | TCP (HTTPS) | Invia messaggi AutoSupport 
+|===
