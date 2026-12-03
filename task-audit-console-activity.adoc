@@ -16,7 +16,7 @@ summary: 'Cerca nei log di controllo, esamina le richieste API e i flussi di lav
 [role="lead"]
 Scopri chi ha modificato le risorse nella distribuzione locale di NetApp Console cercando, tracciando, scaricando ed esportando i log di controllo per supportare le indagini sugli incidenti e le verifiche di conformità.
 
-.Ruoli richiesti
+.Ruoli di accesso richiesti
 Super admin, Organization admin, Folder or fleet admin, Operations support analyst, Super viewer, or Organization viewer link:reference-iam-predefined-roles.html["Scopri i ruoli di accesso"].
 
 

@@ -5476,8 +5476,6 @@
   <block id="73dfafee0feefafba4f69d4583b67a5e" category="paragraph">Verifica che il tipo di proxy, il protocollo e la posizione di hosting siano supportati per pianificare la connettività outbound per la distribuzione locale di Console.</block>
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">Server proxy trasparenti</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">Proxy server espliciti</block>
-  <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTP e HTTPS.</block>
-  <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">Il proxy server può risiedere nel cloud o nella tua rete.</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">Instrada il traffico Internet outbound della distribuzione locale di Route Console attraverso il proxy della tua organizzazione per rispettare le policy di rete che richiedono l'accesso tramite proxy.</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Modifica* dal riquadro *Proxy*.</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">Seleziona un tipo di proxy. Puoi scegliere tra esplicito o trasparente. Il tipo che scegli determina i passaggi di configurazione successivi.</block>
@@ -5488,7 +5486,6 @@
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">Specifica un nome utente e una password se il server richiede autenticazione di base.</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">Per un utente di dominio, devi inserire il codice ASCII per \ come segue: domain-name%92user-name</block>
   <block id="5596775e1e7017bff2ae389af56efd57" category="paragraph">Ad esempio: netapp%92proxy</block>
-  <block id="d501be4ceca84059df2debf5daf16e11" category="list-text">La Console non supporta password che includono il carattere @.</block>
   <block id="d1b5f137ff63b60243155548810ffc07" category="list-text">Se hai selezionato il proxy trasparente come tipo di proxy:</block>
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">Carica un file di certificato in formato PEM per il proxy server trasparente.</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Aggiorna il proxy server utilizzato per la distribuzione locale di Console</block>
@@ -5761,4 +5758,7 @@
   <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">Scopri i requisiti di accesso outbound</block>
   <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">Configura il tuo proxy per consentire il traffico dalla distribuzione locale di Console verso gli endpoint necessari, come<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block> e<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block> per AutoSupport. <block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>.</block>
   <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">Configura un proxy esplicito o trasparente per la distribuzione locale di NetApp Console</block>
+  <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTP e HTTPS</block>
+  <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">Server proxy nel cloud o nella tua rete</block>
+  <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">La distribuzione locale della console non supporta password che includono il carattere @.</block>
 </blocks>

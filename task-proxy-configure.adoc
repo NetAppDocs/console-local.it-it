@@ -32,8 +32,8 @@ Verifica che il tipo di proxy, il protocollo e la posizione di hosting siano sup
 
 * Server proxy trasparenti
 * Proxy server espliciti
-* HTTP e HTTPS.
-* Il proxy server può risiedere nel cloud o nella tua rete.
+* HTTP e HTTPS
+* Server proxy nel cloud o nella tua rete
 
 
 
@@ -53,21 +53,18 @@ Instrada il traffico Internet outbound della distribuzione locale di Route Conso
 .. Specifica il proxy server HTTP e la porta.
 .. Carica un file di certificato in formato PEM, se richiesto dal proxy server.
 .. Specifica un nome utente e una password se il server richiede autenticazione di base.
-
-
 +
 Nota quanto segue:
 
 +
-+
-
-+
-** L'utente può essere un utente locale o un utente di dominio.
-** Per un utente di dominio, devi inserire il codice ASCII per \ come segue: domain-name%92user-name
+*** L'utente può essere un utente locale o un utente di dominio.
+*** Per un utente di dominio, devi inserire il codice ASCII per \ come segue: domain-name%92user-name
 +
 Ad esempio: netapp%92proxy
 
-** La Console non supporta password che includono il carattere @.
+*** La distribuzione locale della console non supporta password che includono il carattere @.
+
+
 
 
 . Se hai selezionato il proxy trasparente come tipo di proxy:

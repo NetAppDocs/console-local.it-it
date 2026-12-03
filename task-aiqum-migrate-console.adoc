@@ -16,7 +16,7 @@ summary: Esegui la migrazione di cluster, utenti, impostazioni del server e live
 [role="lead"]
 Trasferisci i cluster, gli utenti, le impostazioni del server di directory e del server di posta elettronica, nonché i livelli di servizio delle prestazioni da Active IQ Unified Manager (Unified Manager) alla distribuzione locale di NetApp Console, in modo da poterli gestire in un unico posto. Al termine della migrazione, importa 90 giorni di cronologia di capacità e prestazioni per conservare i dati di tendenza.
 
-.Ruoli richiesti
+.Ruoli di accesso richiesti
 Super amministratore o amministratore delle operazioni di Console. link:reference-iam-console-operations-roles.html["Scopri i ruoli operativi di Console"].
 
 

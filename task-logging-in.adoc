@@ -26,17 +26,14 @@ Se accedi ma non vedi alcuna risorsa, contatta l'amministratore dell'organizzazi
 . A seconda del metodo di autenticazione associato al tuo login, ti verrà richiesto di inserire le tue credenziali.
 +
 ** Un account NetApp Console che utilizza il tuo indirizzo email e una password
-
-
 +
 [NOTE]
 ====
-** Se l'autenticazione a più fattori (MFA) è abilitata: dopo aver inserito la password, ti verrà chiesto di inserire un codice TOTP (dalla tua app authenticator) o di utilizzare un codice di recupero.
-** Se accedi tramite codici di recupero, usali nell'ordine mostrato nell'interfaccia utente durante la richiesta del codice di recupero.
+*** Se l'autenticazione a più fattori (MFA) è abilitata: dopo aver inserito la password, ti verrà chiesto di inserire un codice TOTP (dalla tua app authenticator) o di utilizzare un codice di recupero.
+*** Se accedi tramite codici di recupero, usali nell'ordine mostrato nell'interfaccia utente durante la richiesta del codice di recupero.
 
 
 ====
-+
 ** Un account Active Directory che utilizza il tuo indirizzo email e la tua password
 
 

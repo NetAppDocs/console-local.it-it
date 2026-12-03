@@ -21,7 +21,7 @@ Puoi anche inviare manualmente messaggi AutoSupport secondo necessità. link:tas
 
 NOTE: La distribuzione locale della Console abilita AutoSupport automaticamente. Usa questa attività per rivedere la configurazione o modificare il momento di invio dei messaggi.
 
-.Ruoli richiesti
+.Ruoli di accesso richiesti
 Super amministratore o amministratore delle operazioni di Console. link:reference-iam-console-operations-roles.html["Scopri i ruoli operativi di Console"].
 
 .Prima di iniziare
