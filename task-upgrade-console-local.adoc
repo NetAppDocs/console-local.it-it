@@ -54,7 +54,7 @@ NOTE: Hai impostato la password di manutenzione quando hai distribuito l'OVA. li
 Scarica l'ISO di aggiornamento in modo che la console di manutenzione possa verificarla e applicare la nuova versione.
 
 .Passaggi
-. Scarica l'ISO di distribuzione locale di Console da  https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["Sito di supporto NetApp"^].
+. Scarica l'ISO di distribuzione locale di Console da  https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["Sito di supporto NetApp"^].
 
 
 

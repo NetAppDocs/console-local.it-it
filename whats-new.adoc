@@ -207,7 +207,7 @@ Ora puoi rivedere i gruppi di avvisi che puoi correggere direttamente dalla Home
 
 ==== Pianifica e monitora gli aggiornamenti di ONTAP
 
-Ora puoi visualizzare dalla dashboard Upgrades la preparazione agli aggiornamenti dell'intera flotta, l'esposizione alle CVE e la distribuzione della versione di ONTAP, e pianificare aggiornamenti di singoli sistemi con controlli preliminari e successivi automatizzati. Monitora gli aggiornamenti in corso e consulta la cronologia degli aggiornamenti nell'intera flotta. Gli aggiornamenti di ONTAP sono un'anteprima tecnologica nella distribuzione locale di NetApp Console. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Scopri gli aggiornamenti di ONTAP"^] e https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["Scopri come monitorare gli aggiornamenti"^].
+Ora puoi visualizzare dalla dashboard Aggiornamenti la prontezza agli aggiornamenti dell'intera flotta, l'esposizione alle CVE e la distribuzione delle versioni di ONTAP, e pianificare gli aggiornamenti per un massimo di 10 sistemi in parallelo, con controlli preliminari e successivi automatizzati. Monitora gli aggiornamenti in corso e rivedi la cronologia degli aggiornamenti nell'intera flotta. Gli aggiornamenti di ONTAP sono un'anteprima tecnologica nella distribuzione locale di NetApp Console. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Scopri gli aggiornamenti di ONTAP"^] e https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["Scopri come monitorare gli aggiornamenti"^].
 
 
 

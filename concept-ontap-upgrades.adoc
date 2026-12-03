@@ -26,6 +26,7 @@ Usa gli aggiornamenti di ONTAP nella distribuzione locale di Console per:
 * Visualizza la distribuzione delle versioni di ONTAP e la disponibilità all'aggiornamento in tutti i sistemi della tua flotta.
 * Identifica quali sistemi sono esposti a vulnerabilità note (CVE) e quanti sistemi o flotte sono interessati.
 * Prima di eseguire l'aggiornamento, verifica la preparazione all'aggiornamento di ciascun sistema e risolvi eventuali blocchi.
+* Aggiorna uno o più sistemi contemporaneamente, fino a un massimo di 10 aggiornamenti in parallelo.
 * Monitora lo stato degli aggiornamenti in corso e consulta la cronologia degli aggiornamenti.
 
 

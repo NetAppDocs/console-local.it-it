@@ -76,26 +76,26 @@ Seleziona il nome di un sistema dalla tabella Readiness per esaminare più in de
 
 
 
-[[upgrade-a-single-system]]
-== Aggiorna un singolo sistema
+[[upgrade-one-or-more-systems]]
+== Aggiorna uno o più sistemi
 
-Aggiorna un singolo sistema direttamente dalla scheda Readiness.
+Aggiorna uno o più sistemi direttamente dalla scheda Readiness. Puoi eseguire fino a 10 aggiornamenti di sistema in parallelo.
 
 .Passaggi
 . Seleziona *Storage > Fleets*.
 . Seleziona *Upgrades > ONTAP Inventory*.
 . Seleziona la scheda *Prontezza*.
-. Per il sistema che vuoi aggiornare, seleziona la *versione di destinazione* che vuoi utilizzare. Per impostazione predefinita è selezionata la versione consigliata.
+. Per ogni sistema che vuoi aggiornare, seleziona la *versione di destinazione* che vuoi usare. La versione consigliata è selezionata per impostazione predefinita.
 +
 
 TIP: Seleziona *Visualizza vantaggi* per confrontare in modo più dettagliato le opzioni della versione di destinazione. Il pannello mostra un riepilogo dei punti salienti di ciascuna versione e una scheda *Impatto sulle vulnerabilità* che indica quali rischi risolve ciascuna versione, oltre a un pulsante *Pianifica l'aggiornamento* per scegliere una versione e iniziare la pianificazione dallo stesso pannello.
 
-. Seleziona la casella di controllo per il sistema.
+. Seleziona la casella di controllo per ogni sistema che vuoi aggiornare.
 . Seleziona *Aggiornamento del piano*.
-. La distribuzione locale di Console esegue una convalida preliminare rispetto alla versione di destinazione selezionata e apre un pannello con i risultati.
+. L'implementazione della console locale esegue una convalida preliminare per i sistemi selezionati e apre un pannello con i risultati.
 +
 ** Se non vengono rilevati problemi, seleziona *Aggiorna*.
-** Se vengono rilevati degli avvisi, esamina ciascun avviso, i nodi interessati e l'area di impatto, quindi seleziona *Aggiorna con avvisi* per procedere oppure *Chiudi* per annullare e risolvere prima gli avvisi.
+** Se trovi degli avvisi, esamina ciascun avviso, il relativo sistema, i nodi interessati e l'area di impatto, quindi seleziona *Aggiorna con avvisi* per procedere oppure *Chiudi* per annullare e risolvere prima gli avvisi.
 +
 
 NOTE: I sistemi bloccati non possono essere selezionati per un aggiornamento, quindi la convalida preliminare in questa fase visualizza solo avvisi, non elementi bloccanti. Risolvi gli elementi bloccanti di un sistema prima che diventi selezionabile. <<review-upgrade-readiness,Saperne di più>>.
@@ -103,8 +103,16 @@ NOTE: I sistemi bloccati non possono essere selezionati per un aggiornamento, qu
 
 
 . Nella pagina *Carica immagine*, se vuoi, puoi modificare il *Nome aggiornamento* predefinito.
-. In *ONTAP images*, specifica l'URL di un'immagine self-hosted per la versione di destinazione del sistema. Se l'origine dell'immagine richiede l'autenticazione, abilita *Image source authentication* e fornisci le credenziali.
-. Seleziona *Avanti*.
++
+
+NOTE: Devi confermare la replica, SnapMirror e le dipendenze dell'applicazione prima dell'aggiornamento.
+
+. In *ONTAP images*, specifica un URL di un'immagine ONTAP self-hosted per ciascun sistema. L'URL deve essere un file .tgz. Se l'origine dell'immagine richiede l'autenticazione, abilita *Image source authentication* e fornisci le credenziali.
++
+
+NOTE: Le immagini esistenti con lo stesso nome verranno sovrascritte durante l'aggiornamento. Se aggiorni più sistemi e un'origine dell'immagine richiede credenziali diverse, includi tali sistemi in un aggiornamento separato.
+
+. Seleziona *Avanti* per passare al passaggio di *Revisione*.
 
 
 Per monitorare lo stato di avanzamento dell'aggiornamento, vai alla scheda *Aggiornamento in corso*. <<monitor-upgrades-in-progress,Scopri come monitorare gli aggiornamenti in corso>>.
