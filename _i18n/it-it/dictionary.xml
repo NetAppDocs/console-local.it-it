@@ -808,11 +808,9 @@
   <block id="06587e130f2573d73d4c83b07927ac0a" category="summary">Utilizza l'inventario per monitorare lo stato della flotta e analizzare le risorse di storage nella distribuzione locale di NetApp Console.</block>
   <block id="e56474be30ef1a35f6e451dfc589e00a" category="doc">Monitora le flotte utilizzando l'inventario nella distribuzione locale di NetApp Console</block>
   <block id="5e1ae8951678fa66ac9ad0234257477f" category="section-title">Accesso all'inventario</block>
-  <block id="6eefe6ec902f2dd4b60f82062bd3d595" category="paragraph">Puoi accedere a *Inventario* da diverse aree della distribuzione locale della Console, tra cui:</block>
   <block id="053344bd7bfa9504698192aed30ee67f" category="list-text">La pagina iniziale</block>
   <block id="8f2dbb67d4204ea53303d86e5e75da25" category="list-text">Pagine di panoramica della flotta</block>
   <block id="8587734e760fdaa43d1c5a4b8281b6fe" category="list-text">Schede di stato della flotta e relative visualizzazioni dell'inventario</block>
-  <block id="6c7e3469a42cee98a00b34a53b670e03" category="paragraph">A seconda di dove accedi a *Inventario*, l'ambito visualizzato può essere a livello di organizzazione o a livello di flotta.</block>
   <block id="25257a9223fd29d78403aead226f8849" category="section-title">Visualizzazioni dell'inventario</block>
   <block id="0ff92b7c7f54997022764e54ba8045f0" category="paragraph">*Inventario* offre diverse visualizzazioni che ti aiutano ad analizzare diversi aspetti del tuo ambiente di storage.</block>
   <block id="5fa8031bf6eb0c775e31c6abbbe4eecd" category="list-text">Visualizza l'utilizzo della capacità e identifica sistemi, volumi e altri oggetti di storage che consumano risorse di storage.</block>
@@ -1909,7 +1907,6 @@
   <block id="caf31aad62e1cb6818026d94f0cddefc" category="list-text">Inserisci l'intervallo di tempo che comprende il periodo in cui è stato attivato l'avviso, poi seleziona *Analizza* per vedere i risultati dell'analisi. <block ref="8abfd8e6ef83a7a1339d62c46936fd02" category="inline-link-macro-rx"></block></block>
   <block id="b5476a3332991d6422e9463b2f6caccf" category="section-title">Esporta avvisi in formato CSV</block>
   <block id="8b31001f30769b4338db3f44bc924eb7" category="paragraph">Esporta l'elenco degli avvisi nella distribuzione locale della NetApp Console in un file CSV per l'analisi o la creazione di report offline. L'esportazione riflette l'ambito corrente (organizzazione o flotta), il testo di ricerca e i filtri.</block>
-  <block id="1d95ecbe14ee47d67e205ee33e36a686" category="list-text">Seleziona *Salute &gt; Avvisi* e poi seleziona la scheda *Avvisi*.</block>
   <block id="d6cc7ecaf99ebedc1619694f02484ed1" category="list-text">Imposta l'ambito (organizzazione o flotta) e applica i filtri o il testo di ricerca che vuoi includere nell'esportazione.</block>
   <block id="e63999cd2f19bd68b28ba52d45cdb298" category="list-text">Seleziona l'icona di download per esportare l'elenco degli avvisi in un file CSV.</block>
   <block id="59dc8bb89584be10cae9ffbd4a839df8" category="summary">Analizza la crescita della capacità e degli snapshot su un volume utilizzando Workload Analyzer per capire lo spazio fisico, l'efficienza dello storage e le tendenze delle riserve degli snapshot.</block>
@@ -2000,9 +1997,6 @@
   <block id="5ed73c40c759e235b6776aafe3813777" category="paragraph">Dopo aver configurato i canali di invio delle notifiche, puoi configurare le regole di notifica e assegnarle ai diversi canali. <block ref="7300cc03ff3e804a2fad02a3adcfe081" category="inline-link-macro-rx"></block>.</block>
   <block id="520bcdd4e9c97f976d806d169b2c92c7" category="section-title">Configura un server di posta elettronica</block>
   <block id="52ac57e0f953eeb5df6e0ab4a90de365" category="paragraph">Quando configuri un server di posta elettronica, la distribuzione locale di Console invia notifiche, avvisi e inviti agli utenti tramite quel server. La distribuzione locale di Console supporta i server di posta elettronica SMTP, che possono essere il tuo server di posta elettronica aziendale esistente o un servizio di posta elettronica di terze parti.</block>
-  <block id="e0b35a2102d6acbde6cc6c48c907a9cc" category="list-text">Seleziona *Administration &gt; Console*.</block>
-  <block id="62b62e1ea6d89dd39354ef8d48d8eb85" category="list-text">Seleziona *Configuration* per aprire la pagina delle configurazioni di sistema.</block>
-  <block id="53b0b3180c8d1b71f5bf25972bf2bd21" category="list-text">Nella sezione *Server di posta elettronica*, seleziona *Configura*.</block>
   <block id="5b466741240128b49568655d40d4fa0f" category="list-text">Inserisci i dettagli di connessione per il tuo server di posta elettronica:</block>
   <block id="f46d7dd63b2a152a1cc8571ad0dc9aa4" category="list-text">Aggiungi il nome del mittente e l'indirizzo email del mittente.</block>
   <block id="161cd7899d5d1b9041ea920ea8b157f8" category="list-text">L'host SMTP: nome host o indirizzo IP del tuo server SMTP. Per più server, inserisci quello principale.</block>
@@ -2019,7 +2013,6 @@
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">Configura un webhook</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">Dopo che crei un webhook, gli utenti con il ruolo di Storage admin possono assegnarlo a specifiche regole di avviso. Ad esempio, possono inviare avvisi critici via email mentre inviano tutti gli avvisi a uno strumento di monitoraggio di terze parti tramite un webhook.</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">Conferma che la distribuzione locale della Console possa raggiungere l'applicazione ricevente tramite la rete e raccogli l'URL dell'endpoint, il metodo HTTP e tutti i dettagli di autenticazione o certificato richiesti da quell'applicazione.</block>
-  <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">Nella sezione *Integrazione Webhook*, seleziona *Configura*.</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">Inserisci i dettagli richiesti per il webhook:</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">Un nome descrittivo per il webhook.</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">L'URL dell'endpoint fornito dall'applicazione ricevente.</block>
@@ -4887,8 +4880,6 @@
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">Scopri come inviare manualmente i file di registro da condividere con il supporto di NetApp</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">Puoi anche inviare manualmente messaggi AutoSupport secondo necessità. <block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>.</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">La distribuzione locale della Console abilita AutoSupport automaticamente. Usa questa attività per rivedere la configurazione o modificare il momento di invio dei messaggi.</block>
-  <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">Seleziona *Administration &gt; Console* per visualizzare la pagina delle configurazioni di sistema.</block>
-  <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">Seleziona *Modifica* nel riquadro *messaggi di AutoSupport* per aprire la pagina di configurazione di AutoSupport.</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">Rivedi le impostazioni di AutoSupport.</block>
   <block id="b8ebf6711f4de47683d6355e5000d8d2" category="list-text">Per modificare le impostazioni, aggiorna la check box che abilita i messaggi AutoSupport oppure il giorno e l'ora di invio.</block>
   <block id="c0b8a1574b3725119a11b1b72beb959a" category="list-text">Seleziona *Salva* per salvare la configurazione di AutoSupport.</block>
@@ -4974,8 +4965,6 @@
   <block id="016c9e726d8d0f0f2fb824d2f7a070c0" category="paragraph">I webhook possono anche ricevere i log di controllo. <block ref="d2e0a3d8152d248f898f879b31e346e5" category="inline-link-macro-rx"></block>.</block>
   <block id="4113de2531ea56cfe9b60b237819e58c" category="admonition">La distribuzione locale di Console non applica il controllo degli accessi agli endpoint webhook. Qualsiasi utente o sistema che può raggiungere l'URL dell'endpoint riceve l'avviso o i dati di audit. Assicurati che l'accesso all'applicazione ricevente sia limitato agli utenti autorizzati tramite i controlli di accesso dell'applicazione stessa.</block>
   <block id="f13546ccf9cd2bcfb88ee0f6efa6c874" category="paragraph">Le credenziali del webhook, come le intestazioni di autenticazione e i token, sono archiviate nel secrets vault di Console local deployment. Solo gli utenti con il ruolo di Super admin o Organization admin possono visualizzare i valori delle credenziali; gli altri ruoli vedono solo il nome del webhook, l'endpoint e lo stato di consegna. La rotazione delle credenziali di un webhook è un'azione manuale avviata da un admin: Console local deployment non ruota automaticamente le credenziali.</block>
-  <block id="e9e08b839bc6adaf1efbfcf9835695ce" category="list-text">*Descrizione*: A cosa serve il webhook, ad esempio per l'instradamento delle notifiche o dei log di audit.</block>
-  <block id="ccef0630b9f66d8df2f559be3f13652a" category="paragraph">Ogni webhook configurato mostra l'ora dell'ultima consegna riuscita, l'ora dell'ultimo errore con un riepilogo degli errori e il tasso di successo delle consegne nelle ultime 24 ore, così puoi verificare che un webhook funzioni correttamente senza uscire dalla pagina Configuration.</block>
   <block id="148b41bd458b5a309a4fdd578a74a415" category="paragraph">Aggiorna l'endpoint, il certificato, le intestazioni o il formato di un webhook in modo che l'applicazione ricevente continui a ricevere i log di audit.</block>
   <block id="ca5c197cd7d8a29e70b62eb6148b06ee" category="list-text">Alla fine della riga del webhook, seleziona il menu *...* e poi seleziona *Modifica destinazione*.</block>
   <block id="6483489cea9a5e4874949c5deb05478a" category="list-text">Modifica l'URL dell'endpoint, il certificato, le intestazioni o il formato.</block>
@@ -5243,7 +5232,6 @@
   <block id="bb405ba652d0d1a2ee9da13cad2212af" category="paragraph">Puoi generare una richiesta di firma del certificato (CSR) in Console oppure installare un certificato esistente firmato da una CA.</block>
   <block id="c78e638bcf0018fb4621874e247f81e5" category="section-title">Genera una richiesta di firma del certificato (CSR) e installa un certificato firmato da un'autorità di certificazione (CA)</block>
   <block id="4fbaadd85fbc518c089ec4947c683c68" category="paragraph">Quando generi una richiesta di firma del certificato (CSR) nella Console, la coppia di chiavi viene memorizzata nella distribuzione locale della Console e la chiave privata viene recuperata quando installi il certificato.</block>
-  <block id="8a0af1884ceca11591a68df35f8301a0" category="list-text">Nella pagina *Configurazione*, seleziona *Modifica* dal riquadro *Certificato*.</block>
   <block id="7b0d4c807c96efe64fe9e2f153bf157f" category="list-text">Nella pagina *Configura certificato di sicurezza*, immetti l'host name o il DNS dell'host di distribuzione locale di Console (il suo Common Name), quindi seleziona *Genera CSR*.</block>
   <block id="b3c05dd8a4c3f6c88f019657a79fed51" category="paragraph">La Console visualizza una richiesta di firma del certificato.</block>
   <block id="b8f30cb8519b769ff7f46573bd898cb2" category="list-text">Utilizza il CSR per inviare una richiesta di certificato a una CA.</block>
@@ -5259,7 +5247,6 @@
   <block id="9cffd816b9e9fb7ae773568721480953" category="list-text">Segui i passaggi in <block ref="a64b7311c112ce7514ed8cc1d84856e0" category="inline-xref-macro-rx"></block> o <block ref="d937f292002440c9fb46cc5c8a1034ec" category="inline-xref-macro-rx"></block>.</block>
   <block id="49c0f39343668c71b712a091bc336528" category="section-title">Visualizza i dettagli del certificato firmato dalla CA</block>
   <block id="c5804492e3f80d61627e61ba1b745ecb" category="paragraph">Puoi visualizzare i dettagli del certificato firmato dalla CA per verificare la data di scadenza e altre informazioni pertinenti.</block>
-  <block id="d616915579515ba611c74b97bd87a131" category="list-text">Nella pagina *Configurazione*, seleziona *Visualizza* dal riquadro *Certificato*.</block>
   <block id="4cce1feb59fb7acbc059ad71c9f7d0c3" category="summary">Installa la distribuzione locale di NetApp Console in VMware vCenter distribuendo il file OVA da un sistema locale o dall'archivio di contenuti.</block>
   <block id="8134d1223459058f211e5a6511aa4c3d" category="doc">Installa la distribuzione locale di NetApp Console da un file OVA in VMware vCenter</block>
   <block id="4ca23535cdb5307fc6f8ddcb4c08ee80" category="paragraph">Implementa la distribuzione locale di NetApp Console in VMware vCenter per mantenere le operazioni di gestione dello storage all'interno dell'infrastruttura della tua organizzazione.</block>
@@ -5477,11 +5464,8 @@
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">Server proxy trasparenti</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">Proxy server espliciti</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">Instrada il traffico Internet outbound della distribuzione locale di Route Console attraverso il proxy della tua organizzazione per rispettare le policy di rete che richiedono l'accesso tramite proxy.</block>
-  <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Modifica* dal riquadro *Proxy*.</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">Seleziona un tipo di proxy. Puoi scegliere tra esplicito o trasparente. Il tipo che scegli determina i passaggi di configurazione successivi.</block>
   <block id="f0440f65a65876fb5efcc18a80268319" category="list-text">Se hai selezionato il proxy esplicito come tipo di proxy:</block>
-  <block id="dabc8d2c79f6529ca393b4b3d4f75805" category="list-text">Seleziona *Abilita proxy*.</block>
-  <block id="434e285b9f68e201d6349ad600cd38ad" category="list-text">Specifica il proxy server HTTP e la porta.</block>
   <block id="3eb6820c57a71b9639c0b19f4b90b622" category="list-text">Carica un file di certificato in formato PEM, se richiesto dal proxy server.</block>
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">Specifica un nome utente e una password se il server richiede autenticazione di base.</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">Per un utente di dominio, devi inserire il codice ASCII per \ come segue: domain-name%92user-name</block>
@@ -5490,7 +5474,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">Carica un file di certificato in formato PEM per il proxy server trasparente.</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Aggiorna il proxy server utilizzato per la distribuzione locale di Console</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">Mantieni l'accesso a Internet della distribuzione locale di Console e il recapito di AutoSupport quando cambiano le impostazioni del proxy, aggiornando la configurazione in modo che corrisponda alla tua rete.</block>
-  <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">Aggiorna il tipo di proxy, l'indirizzo del server, la porta o i dettagli di autenticazione secondo necessità.</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">Seleziona *Salva* per applicare le modifiche.</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">Configura la distribuzione locale di NetApp Console installando il software, creando la tua organizzazione, configurando le integrazioni e impostando i servizi dati.</block>
   <block id="442c2b34db4d1c752dc611d257205940" category="doc">Guida rapida alla configurazione della distribuzione locale di NetApp Console</block>
@@ -5761,4 +5744,20 @@
   <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">I sistemi già presenti nella distribuzione locale di Console, più i sistemi che migri, devono essere al di sotto del limite previsto per la dimensione della distribuzione: meno di 10 per Small, meno di 40 per Medium e meno di 80 per Large (Preview). <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
   <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">Assicurati che i sistemi già presenti nella distribuzione locale di Console, più i sistemi che selezioni per la migrazione, siano al di sotto del limite previsto per la dimensione della tua distribuzione: meno di 10 per Piccola, meno di 40 per Media e meno di 80 per Grande (Anteprima). <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
   <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">Nella pagina *Review and validate resources*, esamina ogni sezione e aggiorna le selezioni secondo necessità. Per impostazione predefinita, Console local deployment seleziona tutte le risorse idonee. Se i sistemi già in Console local deployment, più i sistemi che selezioni, raggiungono il limite per la dimensione della tua distribuzione, la sezione *Clusters* mostra un errore e blocca *Validate* e *Next*. Deseleziona la check box per i cluster finché il totale non scende sotto il limite, quindi seleziona *Validate*.</block>
+  <block id="0fc9278ea68e2fab643b9987600caed5" category="paragraph">Per aprire *Inventario*, seleziona *Storage &gt; Fleets &gt; Inventory*. Utilizza il filtro *Fleet* per visualizzare una flotta o tutte le flotte.</block>
+  <block id="48f86d7259ba5f8b09ddc23e76fd28fb" category="paragraph">Puoi anche aprire *Inventario* da diverse altre aree della distribuzione locale di Console, tra cui:</block>
+  <block id="9a9c6a4512e8e21f6234a522529fda0e" category="list-text">Seleziona *Salute &gt; Avvisi &gt; Panoramica*, quindi seleziona la scheda *Avvisi*.</block>
+  <block id="54f88a1e0f77b451b987e349f1f928db" category="list-text">Seleziona *Administration &gt; Console &gt; Configuration*.</block>
+  <block id="6c4c19f9c6b5a876d1d22d6006932782" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Modifica* nel riquadro *AutoSupport* per aprire la pagina *Configura AutoSupport*.</block>
+  <block id="3a7588aa245a5d3f75f945a4b3aa9ad9" category="list-text">Per disattivare i messaggi AutoSupport, seleziona *Delete* nel riquadro *AutoSupport*, quindi seleziona *Delete* nella conferma. In questo modo disattivi i messaggi AutoSupport ed elimini la pianificazione settimanale.</block>
+  <block id="775b4930fb50e980f5070c2db001479a" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Configura* nel riquadro *Server di posta elettronica*.</block>
+  <block id="52b45668765ea94b1b530fa13c94bfc8" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Modifica* nel riquadro *Server di posta elettronica*.</block>
+  <block id="67350c2ec37e255939c92f41e7bcee2d" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Configura* nel riquadro *Webhooks*.</block>
+  <block id="42db73a0658b1ec3ef9c072d80224f8f" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Configura* nel riquadro *Certificato di sicurezza*.</block>
+  <block id="f8f6169f2be8040b72abbef27a6b7015" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Visualizza certificato* nel riquadro *Certificato di sicurezza*.</block>
+  <block id="0e8db7e22ecd7bf3e8753391fd7b20ba" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Configura* nel riquadro *Proxy*.</block>
+  <block id="24297f3de4a3afefa4835e93a930143b" category="list-text">Specifica il proxy di rete e la porta.</block>
+  <block id="c4eb224b20c8201b8b2872700d6ecb90" category="list-text">Seleziona *Configura*.</block>
+  <block id="fd47822c90e3f37a5de782c6f7fa095e" category="list-text">Nella pagina *Configurazioni di sistema*, seleziona *Modifica* nel riquadro *Proxy*.</block>
+  <block id="807c886dc9894a46e3d24c59872523a0" category="list-text">Aggiorna il tipo di proxy, il proxy di rete, la porta o i dettagli di autenticazione secondo necessità.</block>
 </blocks>

@@ -29,9 +29,10 @@ Super amministratore o amministratore delle operazioni di Console. link:referenc
 
 
 .Passaggi
-. Seleziona *Administration > Console* per visualizzare la pagina delle configurazioni di sistema.
-. Seleziona *Modifica* nel riquadro *messaggi di AutoSupport* per aprire la pagina di configurazione di AutoSupport.
+. Seleziona *Administration > Console > Configuration*.
+. Nella pagina *Configurazioni di sistema*, seleziona *Modifica* nel riquadro *AutoSupport* per aprire la pagina *Configura AutoSupport*.
 . Rivedi le impostazioni di AutoSupport.
 . Per modificare le impostazioni, aggiorna la check box che abilita i messaggi AutoSupport oppure il giorno e l'ora di invio.
 . Seleziona *Salva* per salvare la configurazione di AutoSupport.
+. Per disattivare i messaggi AutoSupport, seleziona *Delete* nel riquadro *AutoSupport*, quindi seleziona *Delete* nella conferma. In questo modo disattivi i messaggi AutoSupport ed elimini la pianificazione settimanale.
 

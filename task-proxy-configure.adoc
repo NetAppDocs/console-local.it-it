@@ -44,13 +44,12 @@ Verifica che il tipo di proxy, il protocollo e la posizione di hosting siano sup
 Instrada il traffico Internet outbound della distribuzione locale di Route Console attraverso il proxy della tua organizzazione per rispettare le policy di rete che richiedono l'accesso tramite proxy.
 
 .Passaggi
-. Seleziona *Administration > Console*.
-. Nella pagina *Configurazioni di sistema*, seleziona *Modifica* dal riquadro *Proxy*.
+. Seleziona *Administration > Console > Configuration*.
+. Nella pagina *Configurazioni di sistema*, seleziona *Configura* nel riquadro *Proxy*.
 . Seleziona un tipo di proxy. Puoi scegliere tra esplicito o trasparente. Il tipo che scegli determina i passaggi di configurazione successivi.
 . Se hai selezionato il proxy esplicito come tipo di proxy:
 +
-.. Seleziona *Abilita proxy*.
-.. Specifica il proxy server HTTP e la porta.
+.. Specifica il proxy di rete e la porta.
 .. Carica un file di certificato in formato PEM, se richiesto dal proxy server.
 .. Specifica un nome utente e una password se il server richiede autenticazione di base.
 +
@@ -72,7 +71,7 @@ Ad esempio: netapp%92proxy
 .. Carica un file di certificato in formato PEM per il proxy server trasparente.
 
 
-. Seleziona *Salva*.
+. Seleziona *Configura*.
 
 
 
@@ -85,8 +84,8 @@ Mantieni l'accesso a Internet della distribuzione locale di Console e il recapit
 Se la configurazione del proxy per la tua rete cambia, la distribuzione locale di Console potrebbe perdere l'accesso a internet e non riuscire a inviare messaggi AutoSupport. Ad esempio, qualcuno potrebbe modificare la password del proxy server o aggiornare il certificato.
 
 .Passaggi
-. Seleziona *Administration > Console*.
-. Nella pagina *Configurazioni di sistema*, seleziona *Modifica* dal riquadro *Proxy*.
-. Aggiorna il tipo di proxy, l'indirizzo del server, la porta o i dettagli di autenticazione secondo necessità.
+. Seleziona *Administration > Console > Configuration*.
+. Nella pagina *Configurazioni di sistema*, seleziona *Modifica* nel riquadro *Proxy*.
+. Aggiorna il tipo di proxy, il proxy di rete, la porta o i dettagli di autenticazione secondo necessità.
 . Seleziona *Salva* per applicare le modifiche.
 

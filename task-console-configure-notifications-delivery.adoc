@@ -36,9 +36,8 @@ Dopo aver configurato i canali di invio delle notifiche, puoi configurare le reg
 Quando configuri un server di posta elettronica, la distribuzione locale di Console invia notifiche, avvisi e inviti agli utenti tramite quel server. La distribuzione locale di Console supporta i server di posta elettronica SMTP, che possono essere il tuo server di posta elettronica aziendale esistente o un servizio di posta elettronica di terze parti.
 
 .Passaggi
-. Seleziona *Administration > Console*.
-. Seleziona *Configuration* per aprire la pagina delle configurazioni di sistema.
-. Nella sezione *Server di posta elettronica*, seleziona *Configura*.
+. Seleziona *Administration > Console > Configuration*.
+. Nella pagina *Configurazioni di sistema*, seleziona *Configura* nel riquadro *Server di posta elettronica*.
 . Inserisci i dettagli di connessione per il tuo server di posta elettronica:
 +
 ** Aggiungi il nome del mittente e l'indirizzo email del mittente.
@@ -64,9 +63,8 @@ Se il test non va a buon fine, verifica nuovamente le impostazioni inserite e as
 Puoi aggiornare la configurazione di un server di posta elettronica esistente se vuoi usare un server di posta elettronica diverso.
 
 .Passaggi
-. Seleziona *Administration > Console*.
-. Seleziona *Configuration* per aprire la pagina delle configurazioni di sistema.
-. Nella sezione *Server di posta elettronica*, seleziona *Configura*.
+. Seleziona *Administration > Console > Configuration*.
+. Nella pagina *Configurazioni di sistema*, seleziona *Modifica* nel riquadro *Server di posta elettronica*.
 . Seleziona *Cancella campi* per cancellare la configurazione esistente.
 . Inserisci i nuovi dati di connessione per il tuo server di posta elettronica.
 . Seleziona *Test email* per inviare un'email di prova a un destinatario che specifichi tu.
@@ -96,13 +94,11 @@ Le credenziali del webhook, come le intestazioni di autenticazione e i token, so
 Conferma che la distribuzione locale della Console possa raggiungere l'applicazione ricevente tramite la rete e raccogli l'URL dell'endpoint, il metodo HTTP e tutti i dettagli di autenticazione o certificato richiesti da quell'applicazione.
 
 .Passaggi
-. Seleziona *Administration > Console*.
-. Seleziona *Configuration* per aprire la pagina delle configurazioni di sistema.
-. Nella sezione *Integrazione Webhook*, seleziona *Configura*.
+. Seleziona *Administration > Console > Configuration*.
+. Nella pagina *Configurazioni di sistema*, seleziona *Configura* nel riquadro *Webhooks*.
 . Inserisci i dettagli richiesti per il webhook:
 +
 ** Un nome descrittivo per il webhook.
-** *Descrizione*: A cosa serve il webhook, ad esempio per l'instradamento delle notifiche o dei log di audit.
 ** L'URL dell'endpoint fornito dall'applicazione ricevente.
 ** Il metodo HTTP da utilizzare.
 ** Facoltativo: un certificato autofirmato in formato PEM.
@@ -119,8 +115,6 @@ Utilizza JSON per webhook generici ed endpoint REST personalizzati. Utilizza OTE
 Dopo aver salvato il webhook, è disponibile per gli utenti selezionarlo dove i webhook sono supportati, ad esempio nelle opzioni di invio degli avvisi. link:task-alert-rules-manage.html["Scopri come creare regole di avviso e assegnare webhook per la consegna degli avvisi."]
 
 
-
-Ogni webhook configurato mostra l'ora dell'ultima consegna riuscita, l'ora dell'ultimo errore con un riepilogo degli errori e il tasso di successo delle consegne nelle ultime 24 ore, così puoi verificare che un webhook funzioni correttamente senza uscire dalla pagina Configuration.
 
 
 

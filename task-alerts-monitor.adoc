@@ -216,7 +216,7 @@ image:screenshot-alerts-analyze.png["Visualizza i dettagli dell'avviso e vai su 
 Esporta l'elenco degli avvisi nella distribuzione locale della NetApp Console in un file CSV per l'analisi o la creazione di report offline. L'esportazione riflette l'ambito corrente (organizzazione o flotta), il testo di ricerca e i filtri.
 
 .Passaggi
-. Seleziona *Salute > Avvisi* e poi seleziona la scheda *Avvisi*.
+. Seleziona *Salute > Avvisi > Panoramica*, quindi seleziona la scheda *Avvisi*.
 . Imposta l'ambito (organizzazione o flotta) e applica i filtri o il testo di ricerca che vuoi includere nell'esportazione.
 . Seleziona l'icona di download per esportare l'elenco degli avvisi in un file CSV.
 

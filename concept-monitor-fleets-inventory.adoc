@@ -23,14 +23,14 @@ L'inventario è principalmente un'area di lavoro informativa e diagnostica. Dall
 [[access-inventory]]
 == Accesso all'inventario
 
-Puoi accedere a *Inventario* da diverse aree della distribuzione locale della Console, tra cui:
+Per aprire *Inventario*, seleziona *Storage > Fleets > Inventory*. Utilizza il filtro *Fleet* per visualizzare una flotta o tutte le flotte.
+
+Puoi anche aprire *Inventario* da diverse altre aree della distribuzione locale di Console, tra cui:
 
 * La pagina iniziale
 * Pagine di panoramica della flotta
 * Schede di stato della flotta e relative visualizzazioni dell'inventario
 
-
-A seconda di dove accedi a *Inventario*, l'ambito visualizzato può essere a livello di organizzazione o a livello di flotta.
 
 
 
